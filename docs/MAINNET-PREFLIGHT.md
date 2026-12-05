@@ -75,3 +75,11 @@ At gas price `20,000,001 wei`, the expanded estimate is **0.002191962551598127 O
 | Buyer and recipient | `0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6` | 0.000035787501789375 | 0.00014 OKB + 0.45 native USDC |
 
 Maximum envelope **0.00250 OKB + 0.45 native USDC**, with **0.000308037448401873 OKB** reserve. Recheck the credited balances and current fees before requesting separate broadcast approval. Stop on unexpected state or estimates.
+
+## Shutdown recovery
+
+Two official X Layer RPCs agreed at block 77743240. Each release signer had zero latest and pending nonces and the deployer held zero NAND. The three incoming OKB credits have successful receipts. The native balances were 0.00220 OKB (deployer), 0.00018 OKB (holder), and 0.00015 OKB (buyer). The buyer's exact Circle native USDC balance was zero. The funded OKB balances cover each role's estimate within the previously approved expenditure cap. [Recovery snapshot](../evidence/tapeout/mainnet-recovery.json)
+
+The next unsigned action remains `mint(0,495)` on `0xe45D5a9B01582204f597eB0BE44d6e0a335CA6db` with nonce 0 and 0.00066 OKB value. Both official endpoints simulated it from the actual funded sender and estimated 90,119 gas at a quote of 20,000,001 wei per gas. Estimated total including mint value is 0.000661802380090119 OKB. Subsequent transactions require their receipt prerequisites and fresh checks.
+
+Follow-up token reads at block 77743719 found zero native USDC and zero on both documented bridged USDC contracts for the buyer. Reconcile the original USDC funding receipt before repeating a transfer. This blocks resale settlement but does not block the first OKB-only mint.

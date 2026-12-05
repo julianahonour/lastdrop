@@ -30,4 +30,4 @@ Before finalizing, confirm organizer rules and multiple-entry eligibility, autho
 
 [Desktop preview](evidence/visual/landing-desktop.png) · [Laptop preview](evidence/visual/landing-laptop.png) · [Tablet preview](evidence/visual/landing-tablet.png) · [Mobile preview](evidence/visual/landing-mobile.png) · [Video readiness](docs/VIDEO-READINESS.md)
 
-The expanded [22-step fork rehearsal](evidence/tapeout/fork-expanded-receipts.json) covers prepaid recovery, a separate no-payment gift and merchant policy protection. Public exploration includes `/cases`, `/activity` and `/proof`. Mainnet samples and the Render URL remain pending. [Render release](docs/RENDER.md)
+The expanded [22-step fork rehearsal](evidence/tapeout/fork-expanded-receipts.json) covers prepaid recovery, a separate no-payment gift and merchant policy protection. Public exploration includes `/cases`, `/activity` and `/proof`. Mainnet samples and the Vercel URL remain pending. [Vercel release](docs/VERCEL.md)

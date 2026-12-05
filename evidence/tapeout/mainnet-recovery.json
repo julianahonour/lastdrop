@@ -1,0 +1,102 @@
+{
+  "chainId": 196,
+  "block": "77743240",
+  "blockHash": "0x9a033ef0d011e69750548088af05fe0056a1ce58ae67abfc3f6693e664f72bd6",
+  "endpoints": [
+    "https://rpc.xlayer.tech",
+    "https://xlayerrpc.okx.com"
+  ],
+  "wallets": [
+    {
+      "role": "operator",
+      "address": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+      "okb": "0.0022",
+      "usdc": "0",
+      "nonce": 0,
+      "latestNonces": [
+        0,
+        0
+      ],
+      "pendingNonces": [
+        0,
+        0
+      ],
+      "noOutgoing": true,
+      "funding": [
+        {
+          "asset": "OKB",
+          "firstCreditBlock": "77716730",
+          "balanceIncrease": "0.0022",
+          "receipts": [
+            {
+              "hash": "0x694e7e5801a432c1e503c68a4a3189e9336b92e1c4bcd90a2d269d85602b857c",
+              "value": "0.0022",
+              "status": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "holder",
+      "address": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+      "okb": "0.00018",
+      "usdc": "0",
+      "nonce": 0,
+      "latestNonces": [
+        0,
+        0
+      ],
+      "pendingNonces": [
+        0,
+        0
+      ],
+      "noOutgoing": true,
+      "funding": [
+        {
+          "asset": "OKB",
+          "firstCreditBlock": "77716814",
+          "balanceIncrease": "0.00018",
+          "receipts": [
+            {
+              "hash": "0x825594a077279ccec3f962e020771d81bd6bb14eab8298dec4e8e382338406d7",
+              "value": "0.00018",
+              "status": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "role": "recipient",
+      "address": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+      "okb": "0.00015",
+      "usdc": "0",
+      "nonce": 0,
+      "latestNonces": [
+        0,
+        0
+      ],
+      "pendingNonces": [
+        0,
+        0
+      ],
+      "noOutgoing": true,
+      "funding": [
+        {
+          "asset": "OKB",
+          "firstCreditBlock": "77716850",
+          "balanceIncrease": "0.00015",
+          "receipts": [
+            {
+              "hash": "0xd790e211245a87c6a5cb006b5ac602e33977b590f7a94b6353662cfc27cdd677",
+              "value": "0.00015",
+              "status": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deployerNand": "0"
+}

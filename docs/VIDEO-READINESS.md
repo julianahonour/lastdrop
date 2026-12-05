@@ -7,3 +7,7 @@ The event page recommends a demo of no more than three minutes covering the prob
 ## Expanded-release tool check
 
 The shared studio remains intact. A temporary isolated install at `/tmp/lastdrop-release-video` verified Remotion CLI and media packages 4.0.548, the official Remotion markup guidance, Chromium rendering, and two free local eSpeak NG voices. FFmpeg concatenated the two generic voice clips and FFprobe verified the six-second H.264/AAC render. This was a technical calibration with no LastDrop footage. The temporary install can be rebuilt from its lockfile while the directory remains available. Kokoro remains unavailable. No final video or paid service was started.
+
+## Natural local narration candidates
+
+Piper is a local neural TTS option that can run without API usage. Shortlist two voices with compatible model-card and training-data terms before auditioning. Avoid voices derived from restricted datasets for the public demo. No new audio or video was produced in this checkpoint. [Piper voice licensing guidance](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md)

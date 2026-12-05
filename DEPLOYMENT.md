@@ -16,7 +16,7 @@ Enter the existing deployment passphrase at the hidden prompt and a distinct dem
 
 Run `npm run contracts:abi` and `node scripts/prepare-mainnet-release.mjs` to print the complete unsigned sequence and funding status. The deployment wallet is also the controlled merchant. It receives OKB for deployment and merchant actions. The holder needs separate OKB for redemption, transfer and offer creation. The buyer needs separate OKB and 0.45 native USDC for redemption, approval and purchase. Funding only the deployment wallet leaves the other two unable to act. Direct funding avoids separate distribution transactions. Keep funding and approval separate from broadcasts.
 
-The owner selected Render Static Sites. Follow the [Render release runbook](docs/RENDER.md) after separate publication approval.
+The owner selected Vercel. Follow the [Vercel release runbook](docs/VERCEL.md) after separate publication approval.
 
 ## Owner approval required
 

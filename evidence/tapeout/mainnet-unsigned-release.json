@@ -1,8 +1,8 @@
 {
   "status": "Unsigned preparation only. No broadcast.",
   "chainId": 196,
-  "block": "77702111",
-  "quoteBlock": "77701808",
+  "block": "77743245",
+  "quoteBlock": "77743239",
   "gasPriceWei": "20000001",
   "nativeUsdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
   "expectedDistributionUsdc": {
@@ -18,7 +18,7 @@
       "targetOkb": "0.00220",
       "withinEnvelope": true,
       "targetUsdc": "0",
-      "currentOkb": "0",
+      "currentOkb": "0.0022",
       "currentUsdc": "0",
       "nonce": 0
     },
@@ -29,7 +29,7 @@
       "targetOkb": "0.00016",
       "withinEnvelope": true,
       "targetUsdc": "0",
-      "currentOkb": "0",
+      "currentOkb": "0.00018",
       "currentUsdc": "0",
       "nonce": 0
     },
@@ -40,7 +40,7 @@
       "targetOkb": "0.00014",
       "withinEnvelope": true,
       "targetUsdc": "0.45",
-      "currentOkb": "0",
+      "currentOkb": "0.00015",
       "currentUsdc": "0",
       "nonce": 0
     }

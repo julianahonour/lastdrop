@@ -1,0 +1,8 @@
+/keystores
+/.env*
+/scripts/create-signer*
+/scripts/prepare-release-signers.py
+/scripts/sign-release-*
+/broadcast
+/test-results
+/evidence/visual
