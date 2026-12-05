@@ -1,5 +1,4 @@
 src/main.tsx
   WARN 70 :1 a script prints success ("ticket confirmed") with no request behind it | fix: No success state until the form posts somewhere; an empty data-endpoint and a handoff note
-  WARN F4 :54 two filled buttons side by side in the hero: "Open my wallet" and "Explore a pass" | fix: One filled primary per screen; the second action is outlined or a typographic link
+  WARN F4 :56 two filled buttons side by side in the hero: "Open my wallet" and "Explore a pass" | fix: One filled primary per screen; the second action is outlined or a typographic link
 sloplint: 0 FAIL, 2 WARN across 3 file(s) and 1 URL(s).
-render tier not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER

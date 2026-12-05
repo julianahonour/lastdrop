@@ -1,0 +1,234 @@
+{
+  "transactionCount": 22,
+  "denials": [
+    {
+      "label": "Restricted buyer enforced",
+      "errorName": "Unauthorized",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Insufficient balance with a remaining transfer",
+      "errorName": "PolicyDenied",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Root transfer budget spent",
+      "errorName": "PolicyDenied",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Purchased redemption replay",
+      "errorName": "Invalid",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Per-transfer cap exceeded with enough balance",
+      "errorName": "PolicyDenied",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Zero quantity",
+      "errorName": "PolicyDenied",
+      "execution": "read-only fork simulation"
+    },
+    {
+      "label": "Expired entitlement cannot move",
+      "errorName": "Expired",
+      "execution": "read-only fork simulation"
+    }
+  ],
+  "verification": "Local fork transactions only",
+  "block": "77680227",
+  "circuitId": "21",
+  "forkLedger": "0xa5c8b688a3f12b0e431d112e813d465edf0c4b3c",
+  "chainId": 196,
+  "liveGasPriceWei": "20000001",
+  "rows": [
+    {
+      "action": "Mint 495 NAND",
+      "signingRole": "operator",
+      "forkTransaction": "0x2731eea03837e5d246ec1bf602481570dc8d5c9b267bb7c8423bde26fb19eb4a",
+      "gasUsed": "83611",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Register LastDrop netlist",
+      "signingRole": "operator",
+      "forkTransaction": "0x6c37bf4da405ed48e9fea6f3f668f87129a12621782f50140eb1c6349f9c13bf",
+      "gasUsed": "1626163",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Deploy LastDrop and its policy adapter",
+      "signingRole": "operator",
+      "forkTransaction": "0x04a267c841499e1c6326d5961bcb23013df96ee5009c653e42cd1d3b16182979",
+      "gasUsed": "2956775",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Register controlled merchant",
+      "signingRole": "operator",
+      "forkTransaction": "0x825fad5149e85707e79952164af29b97eeee9827a0c1866893efbb55f7104fc4",
+      "gasUsed": "47276",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Create coworking service",
+      "signingRole": "operator",
+      "forkTransaction": "0x75d7ed3eecb5bfe6ddbd9051c7f92c0282032e526cd474f0a717cc0c093548d0",
+      "gasUsed": "93315",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Create ten-day package",
+      "signingRole": "operator",
+      "forkTransaction": "0x33e2387358e41b37ddd55f3b9d966ef9758a505bfb9ed18cbe5dde8960bea5d0",
+      "gasUsed": "97221",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Issue ten days",
+      "signingRole": "operator",
+      "forkTransaction": "0x82d49352c0640177539de24eefa7df25f34d8f589ba4316bb3dd4648137ff83e",
+      "gasUsed": "188708",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Holder requests four-day redemption",
+      "signingRole": "holder",
+      "forkTransaction": "0x80b00fe663afa4dfd6d935d0748c86111bd8eaa6eeab3a0f010d8d0a6a10c928",
+      "gasUsed": "99417",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Merchant redeems four days",
+      "signingRole": "operator",
+      "forkTransaction": "0xf9d9e97ff10be69fc4a70fd6afb96de4c79d6057859d0ab4dc788c47d1b8e3da",
+      "gasUsed": "72971",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Holder transfers three of six",
+      "signingRole": "holder",
+      "forkTransaction": "0x5e1cab247456827e5b2acd4813dfdc4c36efa69540ee85597768560688baee61",
+      "gasUsed": "1399600",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Recipient requests redemption",
+      "signingRole": "recipient",
+      "forkTransaction": "0x47c5fd64e2eafd23dbf36d7e113b3219288443bb57dcb55155d1fab0ce4742bc",
+      "gasUsed": "82317",
+      "l1FeeWei": "0"
+    },
+    {
+      "action": "Merchant redeems recipient day",
+      "signingRole": "operator",
+      "forkTransaction": "0xebc3de9d8103d879edd6a39de22018c927cf26070538979152b522ab0a2d5389",
+      "gasUsed": "55871",
+      "l1FeeWei": "0"
+    }
+  ],
+  "finalState": {
+    "sourceDays": 3,
+    "recipientDays": 2,
+    "redeemedDays": 5,
+    "transfers": 1
+  },
+  "gasUsed": "6803245",
+  "gasAtReadPriceOkb": "0.000136064906803245",
+  "oracleCode": true,
+  "quotedOracleFeesOkb": "0",
+  "oracleQuotesComplete": true,
+  "gift": {
+    "original": 5,
+    "senderAfter": 3,
+    "recipientBeforeRedemption": 2,
+    "recipientAfter": 1,
+    "redeemed": 1,
+    "rows": [
+      {
+        "action": "Create five-day transfer-only package",
+        "signingRole": "operator",
+        "forkTransaction": "0x201c142826ff0361e9b54213f404d8b97424f5ac30ab7d07c603cc1983751b9c",
+        "gasUsed": "80052",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Issue five days to original holder",
+        "signingRole": "operator",
+        "forkTransaction": "0x52fac8106a380b5e0b9960975a4a5e1c63dcfa69cf47f436b07064085ead791c",
+        "gasUsed": "154508",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Gift two days without payment",
+        "signingRole": "holder",
+        "forkTransaction": "0x6e885cc5144baea90e3192ac547b5c7bef086997f965fc06e1a6d6d885f881de",
+        "gasUsed": "1399353",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Recipient requests gift redemption",
+        "signingRole": "recipient",
+        "forkTransaction": "0x08a56bd7a896d9b76106876c711a83690775e54106138f30a3352e8dff9132aa",
+        "gasUsed": "82317",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Merchant redeems one gifted day",
+        "signingRole": "operator",
+        "forkTransaction": "0xc5451e7828695a54dd1e80ee08d6924f24080212943aa8805ddb421b144b4f16",
+        "gasUsed": "55871",
+        "l1FeeWei": "0"
+      }
+    ]
+  },
+  "optionalSale": {
+    "purchasedDaysAfterRedemption": 2,
+    "quoteUsdc": "0.45",
+    "sellerUsdc": "0.405",
+    "merchantUsdc": "0.045",
+    "units": 3,
+    "gasUsed": "3022781",
+    "gasAtReadPriceOkb": "0.000060455623022781",
+    "quotedOracleFeesOkb": "0",
+    "rows": [
+      {
+        "action": "Holder offers three remaining days",
+        "signingRole": "holder",
+        "forkTransaction": "0x28f807483038b9ad542e3e25c3896f7d05c497d7a20fa0dd464f391bdf1da223",
+        "gasUsed": "1342169",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Recipient grants exact USDC allowance",
+        "signingRole": "recipient",
+        "forkTransaction": "0xc36500ed96d67cc3878155b0eb3b42812041a9e62426413c9c31cc11deb3e9cd",
+        "gasUsed": "55437",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Recipient buys the three days",
+        "signingRole": "recipient",
+        "forkTransaction": "0x426193ee21d5965243639f1f8bcdc3cfdc10a8e72affbb2baf62b4c6dc49e196",
+        "gasUsed": "1486987",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Buyer requests redemption of a purchased day",
+        "signingRole": "recipient",
+        "forkTransaction": "0x87b7586f122103edc38b4c955786ba93131e3ff0a1cc1fd82293ff2072f79ce1",
+        "gasUsed": "82317",
+        "l1FeeWei": "0"
+      },
+      {
+        "action": "Merchant redeems purchased day",
+        "signingRole": "operator",
+        "forkTransaction": "0x57785e84aab813a64260eb39a967db3f3b6dec0ab75817e9dd4613062e7eb03c",
+        "gasUsed": "55871",
+        "l1FeeWei": "0"
+      }
+    ]
+  }
+}

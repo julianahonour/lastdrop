@@ -57,3 +57,21 @@ The three extra wallet transactions consumed 2,884,593 gas, or **0.0000576918628
 3. Any on-chain USDC demonstration requires separate approval. Public hosting, explorer source verification, production smoke testing, organizer multiple-submission confirmation, final video and entry remain open.
 
 The [15-step unsigned plan](../evidence/tapeout/mainnet-unsigned-release.json) records the refreshed chain price, fee split, individual wallet envelopes and transaction dependencies. Its core mint and registration have exact calldata. Later calldata requires actual receipt IDs, the ledger address, or deadlines. The price snapshot and measurements are estimates.
+
+## Expanded approved-scope proposal
+
+The 15-transaction rehearsal was extended to **22 successful fork transactions**, with two actions to redeem one purchased day and five to create, issue, gift, request and redeem a separate five-day entitlement. The 22 include the two TapeOut setup transactions and the ledger deployment. The release measurement excludes synthetic USDC mint setup and seven read-only rejection simulations. [Expanded receipt evidence](../evidence/tapeout/fork-expanded-receipts.json) · [Unsigned sequence](../evidence/tapeout/mainnet-unsigned-release.json)
+
+- **Recovery.** Ten issued, four redeemed initially, three moved and three sold. The buyer paid 0.45 USDC, with 0.405 to the seller and 0.045 to the merchant. The original holder finished with zero, the recipient held two on each child, and six across the original issuance were redeemed. Both children retain the original package.
+- **Gift.** A separate five-day package allows one transfer of up to two days and disables resale. The holder kept three, and the recipient received two and redeemed one under the original expiry.
+- **Protection.** Successful fork moves reached the real evaluator. Seven read-only simulations rejected wrong buyer, insufficient balance, exhausted transfer budget, redemption replay, per-transfer cap, zero quantity and expiry. Mainnet expiry verification will require actual expired state. The release plan excludes broadcasts that are expected to revert.
+
+At gas price `20,000,001 wei`, the expanded estimate is **0.002191962551598127 OKB**, including the unchanged 0.00196 OKB TapeOut fee. All three wallets had zero OKB and zero native USDC at block 77702111. No additional funding above the existing envelope or additional USDC is needed.
+
+| Role | Public funding destination | Estimated OKB | Maximum allocation |
+| --- | --- | ---: | ---: |
+| Deployer and merchant | `0x2dFA9a152F2C9441e96Ed5307733F717E3165426` | 0.002071364265568213 | 0.00220 OKB |
+| Holder and seller | `0x9F543006fe7F1E38af4117692768A21ff40C87d9` | 0.000084810784240539 | 0.00016 OKB |
+| Buyer and recipient | `0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6` | 0.000035787501789375 | 0.00014 OKB + 0.45 native USDC |
+
+Maximum envelope **0.00250 OKB + 0.45 native USDC**, with **0.000308037448401873 OKB** reserve. Recheck the credited balances and current fees before requesting separate broadcast approval. Stop on unexpected state or estimates.

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { decodeEventLog, formatUnits, getAddress, parseAbi, parseUnits, zeroAddress, type Address, type Hash, type Abi } from 'viem'
+import { decodeEventLog, formatUnits, getAddress, isHash, parseAbi, parseUnits, zeroAddress, type Address, type Hash, type Abi } from 'viem'
 import { chain, contract, date, deployment, message, provider, reader, short, tokenAbi, wallet } from './chain'
 import { abi } from './ledger-abi'
 import proof from '../evidence/tapeout/xlayer-cerebr-1.json'
 import circuit from '../evidence/tapeout/lastdrop-policy.json'
+import expandedFork from '../evidence/tapeout/fork-expanded-receipts.json'
+import { activityMetrics, activityPage, caseReceipts, type ActivityItem } from './activity-data'
 import './styles.css'
 
 type Send = (name: string, args: readonly unknown[], approval?: {value: bigint; token: Address}) => Promise<void>
@@ -297,34 +299,114 @@ function RedeemPage({account, revision, send, busy}: {account?:Address; revision
   </Section>
 }
 
+function EvidenceRows({items}: {items:ActivityItem[]}) {
+  const explorer = chain.blockExplorers?.default.url
+  return <ol className="evidence-list">{items.map(item=><li key={item.key}>
+    <div className="evidence-time"><time dateTime={item.timestamp === undefined ? undefined : new Date(Number(item.timestamp)*1000).toISOString()}>{item.timestamp === undefined ? 'Timestamp unavailable' : date(item.timestamp)}</time>
+      <span>Block {String(item.block)} · {chain.id===196 ? 'Confirmed' : 'Local rehearsal'}</span></div>
+    <div><h3>{item.title}</h3><p>{item.description}</p>
+    {item.related.length > 0 && <div className="related-passes">{[...new Set(item.related)].map(id=><a key={String(id)} href={'/passes/'+id}>Pass #{String(id)}</a>)}</div>}
+    {explorer ? <a className="receipt-hash" href={explorer+'/tx/'+item.hash}>{item.hash}</a> : <code className="receipt-hash">{item.hash}</code>}</div>
+  </li>)}</ol>
+}
+
 function Activity({revision}: {revision:number}) {
-  const state = useQuery(async () => {
-    const latest = await reader.getBlockNumber({cacheTime:0})
-    const before = params.get('through') || ''
-    const toBlock = /^\d{1,18}$/.test(before) && BigInt(before) < latest ? BigInt(before) : latest
-    const fromBlock = toBlock > 99n ? toBlock-99n : 0n
-    const events = abi.filter(event => event.type === 'event')
-    const logs = await reader.getLogs({address:contract().address,events,fromBlock,toBlock,strict:true})
-    const filter = params.get('lot')
-    return {fromBlock,toBlock,logs:logs.reverse().filter(log => {
-      if (!filter) return true
-      const args = (log.args || {}) as Record<string,unknown>
-      return ['lotId','source','destination'].some(key => String(args[key]) === filter)
-    })}
-  },[revision])
-  return <Section title="Public activity" intro="Read receipts for issuance, movement, sales and redemption from the configured ledger.">
-    <Query state={state}>{({logs,fromBlock,toBlock}) => <>
-      <p>Blocks {String(fromBlock)} to {String(toBlock)}{params.get('lot') ? ` for pass #${params.get('lot')}` : ''}.</p>
-      {logs.length === 0 && <p>No matching events in this window.</p>}
-      <ul className="activity">{logs.map(log=><li key={log.transactionHash+':'+log.logIndex}>
-        <strong>{log.eventName}</strong><span>Block {String(log.blockNumber)}</span>
-        {chain.blockExplorers ? <a href={chain.blockExplorers.default.url+'/tx/'+log.transactionHash}>{log.transactionHash}</a>
-          : <code>{log.transactionHash}</code>}
-      </li>)}</ul>
-      {fromBlock > 0n && <a className="button secondary" href={'/activity?'+new URLSearchParams({
-        through:String(fromBlock-1n), ...(params.get('lot') ? {lot:params.get('lot')!} : {}),
-      })}>Earlier blocks</a>}
-    </>}</Query>
+  const [refresh,setRefresh] = useState(0)
+  const through = params.get('through') || ''
+  const lot = params.get('lot') || ''
+  const page = useQuery(()=>activityPage(through,lot),[revision,refresh])
+  const totals = useQuery(()=>lot ? Promise.resolve(null) : activityMetrics(),[revision,refresh,lot])
+  const asset = chain.id === 196 ? 'USDC' : 'test USDC'
+  return <Section title="Live activity" intro="Inspect the ledger’s issuance, redemption, transfer and resale receipts.">
+    {!deployment ? <p className="evidence-note">Mainnet activity will appear after the ledger is deployed and verified. The fork rehearsal is available in Verified cases.</p> : <>
+      <div className="evidence-toolbar"><p>{chain.id===196 ? 'X Layer mainnet · 12-block confirmation threshold' : 'Local rehearsal · test wallets and assets'}</p>
+        <button className="button secondary" onClick={()=>setRefresh(value=>value+1)}>Refresh activity</button></div>
+      {!lot && <Query state={totals}>{data=>data===null
+        ? <p className="evidence-note">Lifetime totals are unavailable outside the bounded full-history read. Individual receipts remain available.</p>
+        : <section className="protocol-totals" aria-labelledby="protocol-totals"><h2 id="protocol-totals">Ledger totals</h2>
+          <dl>{([
+            ['Days issued',data.balances ? String(data.balances.issued) : 'Unavailable'],
+            ['Days outstanding',data.balances ? String(data.balances.issued-data.balances.redeemed) : 'Unavailable'],
+            ['Days redeemed',data.balances ? String(data.balances.redeemed) : 'Unavailable'], ['Days gifted',String(data.transferred)],
+            ['Days resold',String(data.resold)], ['Resale volume',formatUnits(data.gross,6)+' '+asset],
+            ['Seller proceeds',formatUnits(data.gross-data.fee,6)+' '+asset], ['Merchant fees',formatUnits(data.fee,6)+' '+asset],
+            ['Confirmed application transactions',String(data.customerTransactions)],
+          ]).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <p>{data.fullHistory ? 'All metrics cover the ledger history' : 'Transfers, resale and transaction counts cover the latest 100 confirmed blocks'}. Blocks {String(data.from)} to {String(data.through)}.
+            {' '}Outstanding includes expired, unredeemed days. Gifted and resold count moved units. Resale volume is gross buyer payment.
+            {' '}Application transactions count distinct issuance, movement, sale, offer and redemption actions.</p></section>}</Query>}
+      <Query state={page}>{data=><>
+        <h2>{lot ? `Pass #${lot} activity` : 'Recent receipts'}</h2>
+        {data.from!==undefined && <p>Blocks {String(data.from)} to {String(data.to)}. Network head {String(data.head)}.</p>}
+        {data.items.length ? <EvidenceRows items={data.items}/> : <p>No matching confirmed receipts in this window.</p>}
+        <div className="actions">
+          {data.earlier!==undefined && <a className="button secondary" href={'/activity?'+new URLSearchParams({through:String(data.earlier),...(lot?{lot}:{})})}>Earlier blocks</a>}
+          {through && <a className="button secondary" href={'/activity'+(lot?'?'+new URLSearchParams({lot}):'')}>Latest blocks</a>}
+        </div>
+      </>}</Query>
+    </>}
+    <p className="evidence-note">Every successful production move requires the configured TapeOut adapter to allow it. Ledger events record the resulting move. The policy inputs and pinned circuit are available on the proof page.</p>
+    <div className="actions"><a className="button secondary" href="/cases">Verified cases</a><a className="button secondary" href="/proof">Technical proof</a></div>
+  </Section>
+}
+
+const cases = [
+  {id:'recovery',title:'Recover unused prepaid value',problem:'A holder redeems four of ten prepaid coworking days and offers part of the remaining balance to a named buyer.',
+    fork:'After four redemptions, six days remained. Three moved directly and three sold for 0.45 USDC. The seller received 0.405 USDC and the merchant received 0.045 USDC. The recipient redeemed one purchased day.'},
+  {id:'gift',title:'Give two days to another holder',problem:'A five-day package lets a holder share access before it expires.',
+    fork:'The original holder kept three days. Two moved under the original expiry, with a two-day transfer cap, a one-transfer budget, and resale disabled. The recipient redeemed one day.'},
+  {id:'protection',title:'Keep the merchant’s rules enforceable',problem:'The merchant needs transfers and redemptions to respect the original policy.',
+    fork:'Valid moves completed. Read-only fork simulations rejected overdraw, transfer-cap and transfer-budget violations, an expired pass, double redemption, and a wallet outside the offer restriction.'},
+] as const
+
+function VerifiedCase({entry}:{entry: typeof cases[number]}) {
+  const forkRows = entry.id==='recovery'
+    ? [...expandedFork.rows.slice(3),...expandedFork.optionalSale.rows]
+    : entry.id==='gift' ? expandedFork.gift.rows : []
+  const verification = useQuery(async ()=>{
+    const raw = import.meta.env.VITE_VERIFIED_CASES || ''
+    if (!raw || !deployment || chain.id!==196) return null
+    const manifest = JSON.parse(raw)
+    if(manifest.chainId!==196 || typeof manifest.ledger!=='string' || manifest.ledger.toLowerCase()!==deployment.toLowerCase()) {
+      throw Error('The case manifest does not match this deployment.')
+    }
+    const published = manifest.cases?.[entry.id]
+    if (!published) return null
+    const hashes:unknown = published.transactions
+    if(!Array.isArray(hashes) || !hashes.length || hashes.length>24 || !hashes.every(isHash)) throw Error('Case transaction hashes are invalid.')
+    const rows = await caseReceipts([...new Set(hashes)])
+    const rootId = published.rootId===undefined ? undefined : BigInt(published.rootId)
+    const issued = rows.find(row=>row.metric==='issued' && row.related[0]===rootId)
+    if(rootId!==undefined && !issued) throw Error('The case is missing its root issuance receipt.')
+    if(!issued || rootId===undefined) return {rows}
+    const blockNumber = rows.reduce((latest,row)=>row.block>latest?row.block:latest,issued.block)
+    const related = [...new Set(rows.flatMap(row=>row.related))]
+    const lots = await Promise.all(related.map(async id=>({id,lot:await reader.readContract({...contract(),functionName:'lots',args:[id],blockNumber})})))
+    const root = lots.find(row=>row.id===rootId)?.lot
+    if(!root || lots.some(row=>row.lot[2]!==rootId || row.lot[1]!==root[1])) throw Error('Case lots do not share the original issuance and policy.')
+    const terms = await reader.readContract({...contract(),functionName:'packages',args:[root[1]],blockNumber})
+    return {rows,summary:{lots,terms,blockNumber}}
+  },[entry.id])
+  return <section className="verified-case" id={entry.id}><h2>{entry.title}</h2><p>{entry.problem}</p>
+    <Query state={verification}>{live=>live ? <>
+      <p className="evidence-label">Confirmed X Layer activity · controlled verification wallets</p>
+      {live.summary && <p>Original package: {live.summary.terms[2]} days, expires {date(live.summary.terms[1])}. Policy: max {live.summary.terms[3]} days per move, {live.summary.terms[5]} total moves, {live.summary.terms[4]/100}% merchant resale fee.
+        {' '}At block {String(live.summary.blockNumber)}, {live.summary.lots.map(row=>`pass #${row.id} held ${row.lot[5]} days`).join('; ')}.</p>}
+      <EvidenceRows items={live.rows}/></> : <>
+      <p className="evidence-label">X Layer fork rehearsal · no mainnet case published</p><p>{entry.fork}</p>
+      <details className="fork-details"><summary>{forkRows.length ? 'Show fork transaction hashes' : 'Show fork rejection checks'}</summary>
+        {forkRows.length ? <ol>{forkRows.map(row=><li key={row.forkTransaction}>{row.action}<br/><code className="receipt-hash">{row.forkTransaction}</code></li>)}</ol>
+          : <ul>{expandedFork.denials.map(row=><li key={row.label}>{row.label} <code>{row.errorName}</code></li>)}</ul>}
+      </details>
+      <a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/fork-expanded-receipts.json">Fork evidence and checks</a></>}</Query>
+  </section>
+}
+
+function CasesPage() {
+  return <Section title="Verified cases" intro="Follow three controlled verification journeys. Mainnet receipts and fork rehearsals are labeled separately.">
+    <nav className="actions" aria-label="Case navigation">{cases.map((entry,index)=><a key={entry.id} className="button secondary" href={'#'+entry.id}>Case {index+1}</a>)}</nav>
+    {cases.map(entry=><VerifiedCase key={entry.id} entry={entry}/>)}
+    <a href="/activity">View live activity</a>
   </Section>
 }
 
@@ -443,7 +525,7 @@ function App() {
 
   const wrongNetwork = network !== undefined && network !== chain.id
   const actionBusy = busy || wrongNetwork
-  const needsDeployment = path !== '/' && path !== '/proof'
+  const needsDeployment = !['/','/proof','/activity','/cases'].includes(path)
   let content
   if (needsDeployment && !deployment) content=<Section title="Live workspace unavailable" intro="LastDrop’s ledger address has not been configured."><div className="actions"><a href="/#tour" className="button primary">Explore a pass</a><a href="/proof" className="button secondary">View technical proof</a></div></Section>
   else if (path==='/') content=<Home/>
@@ -454,11 +536,12 @@ function App() {
   else if (path==='/redeem') content=<RedeemPage {...{account,revision,send}} busy={actionBusy}/>
   else if (path==='/activity') content=<Activity revision={revision}/>
   else if (path==='/proof') content=<ProofPage/>
+  else if (path==='/cases') content=<CasesPage/>
   else content=<Section title="Page not found"><a href="/">Return to LastDrop</a></Section>
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="shell"><div className="wrap nav"><Mark/><nav aria-label="Main navigation">
-    {[['/wallet','Wallet'],['/merchant','For operators'],['/proof','Proof']].map(([href,label])=><a aria-current={path===href ? 'page':undefined} key={href} href={href}>{label}</a>)}</nav>
+    {[['/wallet','Wallet'],['/merchant','For operators'],['/cases','Cases'],['/proof','Proof']].map(([href,label])=><a aria-current={path===href ? 'page':undefined} key={href} href={href}>{label}</a>)}</nav>
     <button className="button secondary connect" onClick={()=>void connect(wrongNetwork)}>{wrongNetwork ? 'Switch network' : account ? short(account) : 'Connect wallet'}</button></div></header>
     <main id="main" tabIndex={-1}>
       {deployment && chain.id !== 196 && <div className="notice">Local rehearsal · test wallets and assets</div>}
@@ -467,7 +550,7 @@ function App() {
         {status.link && <a href={status.link}>Open confirmed record</a>}</div>}
       {content}
     </main>
-    <footer className="shell"><div className="wrap footer"><Mark/><p>Use it. Transfer it. Don’t lose it.</p><a href="/activity">Activity</a><a href="/redeem">Redeem</a></div></footer>
+    <footer className="shell"><div className="wrap footer"><Mark/><p>Use it. Transfer it. Don’t lose it.</p><a href="/activity">Live activity</a><a href="/redeem">Redeem</a></div></footer>
   </>
 }
 

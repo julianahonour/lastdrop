@@ -1,8 +1,8 @@
 {
   "status": "Unsigned preparation only. No broadcast.",
   "chainId": 196,
-  "block": "77698785",
-  "quoteBlock": "77698778",
+  "block": "77702111",
+  "quoteBlock": "77701808",
   "gasPriceWei": "20000001",
   "nativeUsdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
   "expectedDistributionUsdc": {
@@ -13,8 +13,8 @@
   "funding": {
     "operator": {
       "address": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
-      "gasUnits": "5221911",
-      "estimatedOkb": "0.002064438225221911",
+      "gasUnits": "5568213",
+      "estimatedOkb": "0.002071364265568213",
       "targetOkb": "0.00220",
       "withinEnvelope": true,
       "targetUsdc": "0",
@@ -24,8 +24,8 @@
     },
     "holder": {
       "address": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
-      "gasUnits": "2841186",
-      "estimatedOkb": "0.000056823722841186",
+      "gasUnits": "4240539",
+      "estimatedOkb": "0.000084810784240539",
       "targetOkb": "0.00016",
       "withinEnvelope": true,
       "targetUsdc": "0",
@@ -35,8 +35,8 @@
     },
     "recipient": {
       "address": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
-      "gasUnits": "1624741",
-      "estimatedOkb": "0.000032494821624741",
+      "gasUnits": "1789375",
+      "estimatedOkb": "0.000035787501789375",
       "targetOkb": "0.00014",
       "withinEnvelope": true,
       "targetUsdc": "0.45",
@@ -45,8 +45,9 @@
       "nonce": 0
     }
   },
-  "totalGasUnits": "9687838",
-  "estimatedTotalOkb": "0.002153756769687838",
+  "transactionCount": 22,
+  "totalGasUnits": "11598127",
+  "estimatedTotalOkb": "0.002191962551598127",
   "targetTotalOkb": "0.00250",
   "targetBuyerUsdc": "0.45",
   "receiptResolution": "Resolve references from successful mainnet receipts and authenticated state, then ABI-encode and simulate each transaction with the actual wallet before requesting broadcast approval.",
@@ -54,7 +55,7 @@
     "Verify TapeOut netlist, dimensions and allow/deny vectors before deploying",
     "Check three days each after the split and unchanged expiry",
     "Confirm seller and merchant native USDC balance deltas and buyer allowance after sale",
-    "Simulate a reverted overdraw, consumed request replay and used offer replay without broadcasting"
+    "Before sale or gift, simulate a wrong buyer, overdraw and cap rejection. After transfers or redemptions, simulate exhausted budget and consumed request replay. Check expiration against real expired state when available. No invalid action will be broadcast."
   ],
   "transactions": [
     {
@@ -286,6 +287,126 @@
           "receiptReference": "OfferCreated.offerId"
         },
         "450000"
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "recipient",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "requestRedemption",
+      "args": [
+        {
+          "receiptReference": "Sold.lotId from resale receipt"
+        },
+        1,
+        {
+          "receiptReference": "request or offer preparation block.timestamp + 3600, capped at original expiry"
+        }
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "operator",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "redeem",
+      "args": [
+        {
+          "receiptReference": "purchased-day RedemptionRequested.requestId"
+        }
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "operator",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "createPackage",
+      "args": [
+        {
+          "service": {
+            "receiptReference": "ServiceCreated.serviceId"
+          },
+          "expiry": {
+            "receiptReference": "package transaction preparation block.timestamp + 259200"
+          },
+          "units": 5,
+          "maxPerTransfer": 2,
+          "feeBps": 0,
+          "transferLimit": 1,
+          "transferable": true,
+          "resale": false
+        }
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "operator",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "issue",
+      "args": [
+        {
+          "receiptReference": "five-day PackageCreated.packageId"
+        },
+        "0x9F543006fe7F1E38af4117692768A21ff40C87d9"
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "holder",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "transfer",
+      "args": [
+        {
+          "receiptReference": "five-day Issued.lotId"
+        },
+        "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+        2
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "recipient",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "requestRedemption",
+      "args": [
+        {
+          "receiptReference": "two-day gift Moved.destination"
+        },
+        1,
+        {
+          "receiptReference": "request or offer preparation block.timestamp + 3600, capped at original expiry"
+        }
+      ]
+    },
+    {
+      "to": {
+        "receiptReference": "deployment receipt.contractAddress"
+      },
+      "signer": "operator",
+      "chainId": 196,
+      "valueWei": "0",
+      "functionName": "redeem",
+      "args": [
+        {
+          "receiptReference": "gift RedemptionRequested.requestId"
+        }
       ]
     }
   ]

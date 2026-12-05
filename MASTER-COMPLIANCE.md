@@ -17,3 +17,5 @@ Suggested question for the organizer
 ## Launch diligence
 
 Nigeria is an operational hypothesis. The FCCPC lists disclosure, advance-booking cancellation and service rights relevant to prepaid passes. Pilot terms need review for cancellation and refunds, expiry disclosures, the distinction between merchant service obligations and transferable cash value, and any compliance obligations for USDC settlement. Jurisdiction, merchant terms and payment design need qualified local review before public consumer use. [FCCPC consumer rights](https://fccpc.gov.ng/consumers/consumer-rights-responsibilities/rights-responsibilities/)
+
+The published organizer page was rechecked for the expanded release. It still lists December 7, 2026 at 23:59 UTC. The page did not resolve whether one participant can submit Revora and LastDrop independently. Organizer confirmation remains outstanding. [Organizer page](https://web3.okx.com/xlayer/build-x-series)

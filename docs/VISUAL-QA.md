@@ -17,3 +17,11 @@ Reviewed the incumbent hero and the updated desktop, laptop, tablet, and mobile 
 [Before](../evidence/visual/landing-before.png) · [Desktop](../evidence/visual/landing-desktop.png) · [Laptop](../evidence/visual/landing-laptop.png) · [Tablet](../evidence/visual/landing-tablet.png) · [Mobile](../evidence/visual/landing-mobile.png)
 
 Hallmark's current source run produced zero failures. Its two warnings flag the outlined secondary action and the receipt-gated confirmation animation. The optional Puppeteer driver was absent after the restart, so visual rendering and inspection used Chromium through Playwright. Impeccable's source detector returned no findings. Manual review addressed control placement, tablet density, allocation clarity and fee visibility. No separate formal two-reviewer critique was run.
+
+## Expanded evidence surfaces
+
+Activity uses timestamped editorial receipt rows and an on-chain ledger summary. Cases use separately labeled fork and mainnet evidence, with fork hashes and negative simulations available through accessible disclosure controls. The browser tests exercised event decoding, outstanding days, distinct gift and resale quantities, exact settlement lines, and no-wallet case navigation at four sizes.
+
+[Activity desktop](../evidence/visual/activity-desktop.png) · [Activity laptop](../evidence/visual/activity-laptop.png) · [Activity tablet](../evidence/visual/activity-tablet.png) · [Activity mobile](../evidence/visual/activity-mobile.png) · [Cases desktop](../evidence/visual/cases-desktop.png) · [Cases laptop](../evidence/visual/cases-laptop.png) · [Cases tablet](../evidence/visual/cases-tablet.png) · [Cases mobile](../evidence/visual/cases-mobile.png)
+
+Hallmark's rendered review flagged a wrapping link at 320 px. The fork evidence label was shortened. Impeccable's source scan returned no findings. The two existing Hallmark warnings refer to the outlined secondary action and the receipt-gated success animation. Local Playwright used controlled wallets and test assets. Production rendering and RPC checks await publication.

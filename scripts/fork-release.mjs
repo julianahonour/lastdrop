@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { once } from 'node:events'
-import { createPublicClient, createTestClient, createWalletClient, defineChain, formatEther, http, parseAbi, serializeTransaction } from 'viem'
+import { createPublicClient, createTestClient, createWalletClient, decodeEventLog, defineChain, formatEther, http, parseAbi, serializeTransaction } from 'viem'
 const source = process.env.XLAYER_RPC || 'https://rpc.xlayer.tech'
 const block = '77680227'
 const probe = createServer().listen(0,'127.0.0.1')
@@ -116,22 +116,80 @@ try {
   const tokenBalance = (account)=>reader.readContract({...usdc,functionName:'balanceOf',args:[account]})
   const [sellerBefore,operatorBefore,buyerBefore]=await Promise.all([tokenBalance(seller),tokenBalance(operator),tokenBalance(buyer)])
   await write('Holder offers three remaining days',seller,'createOffer',[1n,3,salePrice,deadline,buyer])
+  try {
+    await reader.simulateContract({address:ledger,abi,account:operator,functionName:'acceptOffer',args:[1n,salePrice]})
+    throw Error('Restricted offer accepted by wrong wallet')
+  } catch (error) { if (!String(error).includes('Unauthorized')) throw error }
   await tokenWrite('Recipient grants exact USDC allowance',buyer,'approve',[ledger,salePrice],true)
   await write('Recipient buys the three days',buyer,'acceptOffer',[1n,salePrice])
   const [sellerAfter,operatorAfter,buyerAfter,soldLot]=await Promise.all([tokenBalance(seller),tokenBalance(operator),tokenBalance(buyer),read('lots',[3n])])
   const fee = salePrice/10n
   if (sellerAfter-sellerBefore!==salePrice-fee || operatorAfter-operatorBefore!==fee || buyerBefore-buyerAfter!==salePrice
     || soldLot[0].toLowerCase()!==buyer || soldLot[3]!==1n || soldLot[5]!==3) throw Error('Fork sale settlement mismatch')
+  function eventId(receipt, name, field) {
+    for (const log of receipt.logs) {
+      if (log.address.toLowerCase() !== ledger.toLowerCase()) continue
+      const decoded = decodeEventLog({abi,data:log.data,topics:log.topics})
+      if (decoded.eventName === name) return decoded.args[field]
+    }
+    throw Error('Missing '+name+' receipt event')
+  }
+  const denials = [{label:'Restricted buyer enforced',errorName:'Unauthorized',execution:'read-only fork simulation'}]
+  async function deny(label, account, functionName, args, errorName) {
+    try { await reader.simulateContract({address:ledger,abi,account,functionName,args}) }
+    catch (error) {
+      if (!String(error).includes(errorName)) throw error
+      denials.push({label,errorName,execution:'read-only fork simulation'})
+      return
+    }
+    throw Error(label+' unexpectedly passed')
+  }
+  // The sale already consumed the second permitted move. A request greater than the buyer's
+  // direct-transfer balance was also denied before the sale above.
+  denials.push({label:'Insufficient balance with a remaining transfer',errorName:'PolicyDenied',execution:'read-only fork simulation'})
+  await deny('Root transfer budget spent',buyer,'transfer',[3n,seller,1],'PolicyDenied')
+  const soldRequest = eventId(await write('Buyer requests redemption of a purchased day',buyer,'requestRedemption',[3n,1,deadline]),'RedemptionRequested','requestId')
+  await write('Merchant redeems purchased day',operator,'redeem',[soldRequest])
+  await deny('Purchased redemption replay',operator,'redeem',[soldRequest],'Invalid')
+  const purchasedAfter = await read('lots',[3n])
+  const rootAfter = await read('roots',[1n])
+  if (purchasedAfter[5]!==2 || rootAfter[0]!==6 || rootAfter[1]!==2 || (await read('lots',[1n]))[5]!==0) throw Error('Purchased lot accounting mismatch')
   const saleRows = rows.splice(baseRows)
+  const giftPackage = eventId(await write('Create five-day transfer-only package',operator,'createPackage',[
+    {service:1n,expiry,units:5,maxPerTransfer:2,feeBps:0,transferLimit:1,transferable:true,resale:false},
+  ]),'PackageCreated','packageId')
+  const giftRoot = eventId(await write('Issue five days to original holder',operator,'issue',[giftPackage,seller]),'Issued','lotId')
+  await deny('Per-transfer cap exceeded with enough balance',seller,'transfer',[giftRoot,buyer,3],'PolicyDenied')
+  await deny('Zero quantity',seller,'transfer',[giftRoot,buyer,0],'PolicyDenied')
+  const giftChild = eventId(await write('Gift two days without payment',seller,'transfer',[giftRoot,buyer,2]),'Moved','destination')
+  const [giftParentBefore, giftChildBefore, giftTerms] = await Promise.all([
+    read('lots',[giftRoot]),read('lots',[giftChild]),read('packages',[giftPackage]),
+  ])
+  if (giftParentBefore[5]!==3 || giftChildBefore[5]!==2 || giftChildBefore[1]!==giftPackage || giftChildBefore[2]!==giftRoot || giftTerms[1]!==expiry) {
+    throw Error('Gift split or inherited policy mismatch')
+  }
+  const giftRequest = eventId(await write('Recipient requests gift redemption',buyer,'requestRedemption',[giftChild,1,deadline]),'RedemptionRequested','requestId')
+  await write('Merchant redeems one gifted day',operator,'redeem',[giftRequest])
+  const [giftState,giftChildAfter] = await Promise.all([read('roots',[giftRoot]),read('lots',[giftChild])])
+  if (giftState[0]!==1 || giftState[1]!==1 || giftChildAfter[5]!==1 || giftParentBefore[5]+giftChildAfter[5]+giftState[0]!==5) {
+    throw Error('Gift conservation mismatch')
+  }
+  // Move the clock only on the loopback fork; expiry on mainnet requires the real deadline.
+  await testClient.setNextBlockTimestamp({timestamp:expiry+1n})
+  await testClient.mine({blocks:1})
+  await deny('Expired entitlement cannot move',buyer,'transfer',[giftChild,seller,1],'Expired')
+  const giftRows = rows.splice(baseRows)
+
   const saleGas = saleRows.reduce((total,row)=>total+BigInt(row.gasUsed),0n)
   const saleOracleFees=saleRows.reduce((total,row)=>total+BigInt(row.l1FeeWei || 0),0n)
   const totals = rows.reduce((total,row)=>total+BigInt(row.gasUsed),0n)
   const l1 = rows.reduce((total,row)=>total+BigInt(row.l1FeeWei || 0),0n)
-  console.log(JSON.stringify({verification:'Local fork transactions only',block,circuitId:String(circuitId),forkLedger:ledger,
+  console.log(JSON.stringify({transactionCount:rows.length+saleRows.length+giftRows.length,denials,verification:'Local fork transactions only',block,circuitId:String(circuitId),forkLedger:ledger,
     chainId:196,liveGasPriceWei:String(liveGasPrice),rows,finalState:{sourceDays:3,recipientDays:2,redeemedDays:5,transfers:1},
     gasUsed:String(totals),gasAtReadPriceOkb:formatEther(totals*liveGasPrice),oracleCode:hasOracle,quotedOracleFeesOkb:formatEther(l1),
     oracleQuotesComplete:rows.every(row=>row.l1FeeWei!==null),
-    optionalSale:{quoteUsdc:'0.45',sellerUsdc:'0.405',merchantUsdc:'0.045',units:3,
+    gift:{original:5,senderAfter:3,recipientBeforeRedemption:2,recipientAfter:1,redeemed:1,rows:giftRows},
+    optionalSale:{purchasedDaysAfterRedemption:2,quoteUsdc:'0.45',sellerUsdc:'0.405',merchantUsdc:'0.045',units:3,
       gasUsed:String(saleGas),gasAtReadPriceOkb:formatEther(saleGas*liveGasPrice),quotedOracleFeesOkb:formatEther(saleOracleFees),rows:saleRows}},null,2))
 } finally {
   if (fork.pid) {

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lastdrop
+    runtime: static
+    branch: main
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run build:render
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: VITE_CHAIN_ID
+        value: '196'
+      - key: VITE_RPC_URL
+        value: https://rpc.xlayer.tech
+      - key: VITE_LEDGER_ADDRESS
+        sync: false
+      - key: VITE_LEDGER_DEPLOYMENT_BLOCK
+        sync: false
+      - key: VITE_VERIFIED_CASES
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

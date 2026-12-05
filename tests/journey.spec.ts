@@ -78,8 +78,15 @@ test('local merchant, customer and recipient complete the 3-of-6 journey',async 
   await recipient.reload()
   await expect(recipient.locator('.balance strong')).toHaveText('2')
   await operator.goto('/activity')
-  await expect(operator.getByRole('listitem').filter({hasText:'Moved'})).toHaveCount(1)
-  await expect(operator.getByRole('listitem').filter({hasText:'Redeemed'})).toHaveCount(2)
+  await expect(operator.getByRole('listitem').filter({hasText:'Days transferred'})).toHaveCount(1)
+  await expect(operator.getByRole('listitem').filter({hasText:'Days redeemed'})).toHaveCount(2)
+  await expect(operator.locator('.protocol-totals dl div').filter({hasText:'Days outstanding'})).toContainText('5')
+  await expect(operator.locator('.evidence-list time').first()).toContainText('UTC')
+  for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['tablet',768,1024],['mobile',390,844]] as const) {
+    await operator.setViewportSize({width,height})
+    expect(await operator.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await operator.screenshot({path:`evidence/visual/activity-${label}.png`,fullPage:true})
+  }
 })
 
 for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['tablet',768,1024],['mobile',390,844]] as const) {
@@ -105,6 +112,10 @@ for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['t
     expect(await page.locator('html').evaluate(element=>getComputedStyle(element).scrollBehavior)).toBe('auto')
     await page.getByRole('link',{name:'View technical proof'}).click()
     await expect(page.getByRole('heading',{name:'Public X Layer read'})).toBeVisible()
+    await page.getByRole('link',{name:'Cases',exact:true}).click()
+    await expect(page.getByText('X Layer fork rehearsal · no mainnet case published')).toHaveCount(3)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await page.screenshot({path:`evidence/visual/cases-${label}.png`,fullPage:true})
   })
 }
 
@@ -154,4 +165,15 @@ test('restricted buyer can accept a fixed-price sale and receive the original pa
   await expect(recipient.getByText('Package #'+packageId,{exact:true})).toBeVisible()
   await recipient.goto(offer!)
   await expect(recipient.getByRole('button',{name:'Approve and buy'})).toBeDisabled()
+  await operator.goto('/activity')
+  await expect(operator.getByRole('heading',{name:'Resale settled'})).toHaveCount(1)
+  await expect(operator.getByText(/Buyer paid 0.45 test USDC/)).toContainText('merchant received 0.045')
+  await expect(operator.locator('.protocol-totals dl div').filter({hasText:'Days issued'})).toContainText('20')
+  await expect(operator.locator('.protocol-totals dl div').filter({hasText:'Days gifted'})).toContainText('3')
+  await expect(operator.locator('.protocol-totals dl div').filter({hasText:'Days resold'})).toContainText('6')
+  for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['tablet',768,1024],['mobile',390,844]] as const) {
+    await operator.setViewportSize({width,height})
+    expect(await operator.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await operator.screenshot({path:`evidence/visual/activity-${label}.png`,fullPage:true})
+  }
 })
