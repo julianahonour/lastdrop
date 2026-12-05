@@ -1,8 +1,8 @@
 {
   "status": "Unsigned preparation only. No broadcast.",
   "chainId": 196,
-  "block": "77685491",
-  "quoteBlock": "77685284",
+  "block": "77697762",
+  "quoteBlock": "77697756",
   "gasPriceWei": "20000001",
   "nativeUsdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
   "expectedDistributionUsdc": {

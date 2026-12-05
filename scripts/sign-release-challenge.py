@@ -24,6 +24,11 @@ with os.fdopen(os.memfd_create("lastdrop-passphrase"), "w+b") as secret:
         capture_output=True,
         check=False,
     )
+    if result.returncode and password.decode() != password.decode().strip():
+        result = subprocess.run(
+            ["node", "scripts/sign-release-exact.mjs", path, challenge],
+            input=password, capture_output=True, check=False,
+        )
     if result.returncode:
-        raise SystemExit("Foundry could not sign the local challenge")
+        raise SystemExit("Could not sign the local challenge")
     sys.stdout.buffer.write(result.stdout)

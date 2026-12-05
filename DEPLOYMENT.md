@@ -6,7 +6,13 @@ Use [the mainnet preflight](docs/MAINNET-PREFLIGHT.md) for the selected processo
 
 ## Complete release with resale
 
-Run `LASTDROP_SETUP_PORT=4178 node scripts/create-signer-local.mjs --release --open-windows` on the owner machine to sign one harmless local challenge and prepare the encrypted holder and buyer wallets. Use the existing deployment passphrase and a distinct passphrase for the demo wallets. The setup uses loopback and checks the recovered public addresses.
+Open a separate interactive Ubuntu terminal on the owner machine and run:
+
+```sh
+cd /home/angela/projects/lastdrop && python3 scripts/prepare-release-signers.py
+```
+
+Enter the existing deployment passphrase at the hidden prompt and a distinct demo passphrase of at least 16 characters. The command verifies the deployment signature first, then verifies or creates the holder and buyer. Existing keystores are preserved. An encrypted demo keystore left without its address file can recover the address from a successful local signature without replacing the key.
 
 Run `npm run contracts:abi` and `node scripts/prepare-mainnet-release.mjs` to print the complete unsigned sequence and funding status. The deployment wallet is also the controlled merchant. It receives OKB for deployment and merchant actions. The holder needs separate OKB for redemption, transfer and offer creation. The buyer needs separate OKB and 0.45 native USDC for redemption, approval and purchase. Funding only the deployment wallet leaves the other two unable to act. Direct funding avoids separate distribution transactions. Keep funding and approval separate from broadcasts.
 
