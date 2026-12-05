@@ -322,7 +322,7 @@ function ProofPage() {
       <section><h2>LastDrop entitlement policy</h2><p>{circuit.gateCount} NAND gates evaluate quantity, current balance, the per-transfer cap, and remaining transfer budget. The adapter pins the exact netlist and evaluator implementation. Expiry and accounting are enforced by the ledger.</p>
       <p className="hash"><code>{circuit.netlistHash}</code></p>
       <dl><dt>Production ledger</dt><dd>{deployment && chain.id === 196 ? deployment : 'Awaiting authorized deployment'}</dd>
-      <dt>Fork verification</dt><dd>TapeID, circuit #5 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd></dl>
+      <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd></dl>
       <Query state={state}>{live => live && <dl><dt>Production adapter</dt><dd>{live.engine}</dd><dt>Processor</dt><dd>{live.processor}</dd>
       <dt>Circuit ID</dt><dd>{String(live.circuitId)}</dd></dl>}</Query></section>
     </div>

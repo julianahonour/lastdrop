@@ -36,4 +36,4 @@ XLAYER_BLOCK=77680227 node scripts/tapeout-probe.mjs
 npm run test:fork
 ```
 
-The fork tests use public read RPCs and synthetic funds. They do not broadcast. See [TapeOut integration](docs/TAPEOUT-INTEGRATION.md), [deployment](DEPLOYMENT.md), [architecture](ARCHITECTURE.md), and [build status](BUILD-STATUS.md).
+The fork tests use public read RPCs and synthetic funds. They do not broadcast. See [TapeOut integration](docs/TAPEOUT-INTEGRATION.md), [deployment](DEPLOYMENT.md), [mainnet preflight](docs/MAINNET-PREFLIGHT.md), [architecture](ARCHITECTURE.md), and [build status](BUILD-STATUS.md).

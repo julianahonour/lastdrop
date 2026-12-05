@@ -2,6 +2,8 @@
 
 ## Verified local and fork checkpoint
 
+The initial product and fork checkpoint is `2be6ae8`, pushed to `origin/main`. The [release preflight](docs/MAINNET-PREFLIGHT.md) records the separately validated lower-cost processor, protocol recipients, exact unsigned calldata, an isolated native-USDC sale, and the core and optional funding envelopes.
+
 - Phase 0: controlling directive preserved verbatim. Competition terms checked, multiple submissions unresolved. Market policy samples and competitor leads recorded. Public signed-free RPC reads verified Cerebr AND vectors at block 77680227.
 - Phases 1–3: immutable entitlement packages, partial transfer, owner-authorized redemption and atomic exact-token resale implemented. Foundry local unit, fuzz and root conservation tests, plus real TapeOut fork gating and rollback checks.
 - Phases 4–5: public tour, wallet, pass detail, merchant issuance, buyer link, redemption, activity and proof. Browser journey with three controlled wallets and desktop, tablet and mobile captures. The app uses React, Vite and viem.

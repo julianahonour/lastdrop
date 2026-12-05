@@ -9,8 +9,8 @@ LastDrop gives independent coworking operators a way to issue time-limited prepa
 ## Technical evidence
 
 - Chain and payment asset: X Layer chain ID 196 with Circle native USDC. [Deployment details](DEPLOYMENT.md)
-- Fork processor: `0xA93E807fAB41431827EBBa57443Fb687a95E2AA3`.
-- Circuit ID: 5 in the fork. Public LastDrop circuit ID pending.
+- Selected processor verified on a fork: `0x7335a50819d44402e3D5E00239bBB80A13E7308F`.
+- Circuit ID: 21 for the selected processor in the fork. Public LastDrop circuit ID pending.
 - Circuit specification: 65 pins and 495 NAND gates comparing requested units against the balance, a per-transfer cap and the available transfer budget. The immutable ledger requires a canonical allow bit plus its own access and accounting checks. [Specification and reproducibility](docs/TAPEOUT-INTEGRATION.md)
 - LastDrop public contracts and transaction hashes: pending authorized deployment.
 - Public checks available now: deployed Cerebr AND evaluation used to establish the ABI, plus LastDrop-policy fork logs. [RPC evidence](evidence/tapeout/xlayer-cerebr-1.json) · [Fork evidence](evidence/tapeout/fork-test.txt)
@@ -22,7 +22,7 @@ LastDrop gives independent coworking operators a way to issue time-limited prepa
 
 Start with the no-wallet tour and change the number of days in the preview. Inspect `/proof` for public Circuit #1 outputs and the distinct LastDrop authorization proof. Use the [local walkthrough](README.md) to run the controlled issuer, holder and recipient journey. [Desktop](evidence/visual/landing-desktop.png) · [Tablet](evidence/visual/landing-tablet.png) · [Mobile](evidence/visual/landing-mobile.png)
 
-The repository includes unit, fuzz, invariant and X Layer fork tests with 3-of-6 partial transfer. Browser coverage exercises controlled issuance, consumption, transfer and redemption plus responsive and keyboard checks. The implementation has no independent audit. Resale is verified locally with a controlled payment token. Public activity requires a deployed ledger. Merchant adoption and regulatory review remain open.
+The repository includes unit, fuzz, invariant and X Layer fork tests with 3-of-6 partial transfer. Browser coverage exercises controlled issuance, consumption, transfer and redemption plus responsive and keyboard checks. The implementation has no independent audit. Resale is verified in the local browser rehearsal and with synthetic native USDC on the isolated X Layer fork. Public activity requires a deployed ledger. Merchant adoption and regulatory review remain open.
 
 Third-party runtime packages are pinned in the lockfile. Original assets include an AI-generated coworking illustration and the LastDrop pass mark. Repository materials use the license preserved in [LICENSE](LICENSE). Reference implementations are credited in [the TapeOut notes](docs/TAPEOUT-INTEGRATION.md).
 

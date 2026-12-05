@@ -1,11 +1,24 @@
 {
   "chainId": 196,
-  "blockNumber": "77680978",
+  "blockNumber": "77681885",
   "processor": "0xA93E807fAB41431827EBBa57443Fb687a95E2AA3",
+  "processorName": "TapeID",
   "transistors": "0xD346843f023a63770f6f2c2d729920Eaa1de2A96",
   "payment": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
   "netlistHash": "0x74c60980dd72a8555fcefa863f60058b4ea7f6ee357ad9a3f8a9d9712c5133f0",
   "gasPriceWei": "20000001",
+  "destinations": {
+    "creator": "0xC9059E0F59F40920E5BD24307eaa4DeFd81Df145",
+    "protocolWallet": "0x571d447f4f24688eC35Ccf07f1D6993655F6aF15",
+    "treasury": "0xEBeceDeA36e598b64E17f8d519EB77441C539F76",
+    "factoryProtocolWallet": "0x571d447f4f24688eC35Ccf07f1D6993655F6aF15",
+    "treasuryCodeHash": null,
+    "protocolWalletCodeHash": null
+  },
+  "unitPriceWei": "100000000000000",
+  "creatorAccrualWei": "49500000000000000",
+  "mintProtocolFeeWei": "660000000000000",
+  "remainingSupply": "988950",
   "protocolTotalOkb": "0.05146",
   "calls": [
     {

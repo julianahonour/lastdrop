@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
-import { createPublicClient, createWalletClient, http } from 'viem'
+import { createPublicClient, createWalletClient, http, parseAbi } from 'viem'
 import { foundry } from 'viem/chains'
 
 const rpc = 'http://127.0.0.1:18545'
@@ -30,6 +30,9 @@ try {
   const policy=await deploy('LastDrop.t.sol','LocalPolicy')
   const token=await deploy('LastDrop.t.sol','LocalToken')
   const ledger=await deploy('LastDrop.sol','LastDropLedger',[policy,token])
+  const tokenAbi=parseAbi(['function mint(address,uint256)'])
+  const testFaucet=await writer.writeContract({account,address:token,abi:tokenAbi,functionName:'mint',args:[accounts[5],10_000_000n]})
+  if ((await client.waitForTransactionReceipt({hash:testFaucet})).status !== 'success') throw Error('Test token funding failed.')
   web=spawn('vite',['--host','127.0.0.1','--port','4174','--strictPort'],{
     stdio:'inherit',env:{...process.env,VITE_LEDGER_ADDRESS:ledger,VITE_CHAIN_ID:'31337',VITE_RPC_URL:rpc}
   })

@@ -6,6 +6,7 @@ import {ITransferPolicy, ITapeOut, TapeOutPolicy} from "../src/TapeOutPolicy.sol
 
 interface Vm {
     function prank(address) external;
+    function envOr(string calldata key, address defaultValue) external view returns (address);
     function warp(uint256) external;
     function deal(address, uint256) external;
     function expectRevert() external;
@@ -218,41 +219,17 @@ contract LocalTest is Journey {
 
 contract XLayerForkTest is Journey {
     IRegisterCircuit private constant cerebr = IRegisterCircuit(0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF);
-    IRegisterCircuit private constant processor = IRegisterCircuit(0xA93E807fAB41431827EBBa57443Fb687a95E2AA3);
-    IMint private constant transistors = IMint(0xD346843f023a63770f6f2c2d729920Eaa1de2A96);
+    IRegisterCircuit private constant tapeId = IRegisterCircuit(0xA93E807fAB41431827EBBa57443Fb687a95E2AA3);
+    IMint private constant tapeIdTransistors = IMint(0xD346843f023a63770f6f2c2d729920Eaa1de2A96);
 
     function testActualTapeOut() public {
         require(block.chainid == 196);
+        IRegisterCircuit processor = IRegisterCircuit(vm.envOr("LASTDROP_PROCESSOR", address(tapeId)));
+        IMint transistors = IMint(vm.envOr("LASTDROP_TRANSISTORS", address(tapeIdTransistors)));
         require(keccak256(cerebr.eval(1, hex"03")) == keccak256(hex"01"));
         require(keccak256(cerebr.eval(1, hex"01")) == keccak256(hex"00"));
-        bytes memory netlist = vm.parseJsonBytes(vm.readFile("evidence/tapeout/lastdrop-policy.json"), ".netlist");
-        address circuitAuthor = address(0xD09);
-        vm.deal(circuitAuthor, 1 ether);
-        uint256 nandCost = transistors.mintPrice() * 495 + transistors.protocolFee();
-        uint256 tapeOutCost = processor.TAPEOUT_FEE();
-        emit log_named_uint("NAND purchase value in wei", nandCost);
-        emit log_named_uint("TapeOut registration value in wei", tapeOutCost);
-        address treasury = processor.TREASURY();
-        uint256 treasuryBefore = treasury.balance;
-        address creator = transistors.creator();
-        address protocolWallet = transistors.protocolWallet();
-        uint256 creatorBefore = transistors.owed(creator);
-        uint256 protocolBefore = transistors.owed(protocolWallet);
+        uint256 id = register(processor, transistors);
         uint256 gasBefore = gasleft();
-        vm.prank(circuitAuthor);
-        transistors.mint{value: nandCost}(0, 495);
-        emit log_named_uint("mint gas measured inside test", gasBefore - gasleft());
-        require(creator != protocolWallet);
-        require(transistors.owed(creator) - creatorBefore == 495 * transistors.mintPrice());
-        require(transistors.owed(protocolWallet) - protocolBefore == transistors.protocolFee());
-        gasBefore = gasleft();
-        vm.prank(circuitAuthor);
-        uint256 id = processor.tapeout{value: tapeOutCost}(netlist, 65, 1);
-        emit log_named_uint("registration gas measured inside test", gasBefore - gasleft());
-        emit log_named_uint("fork-only circuit ID", id);
-        require(treasury.balance - treasuryBefore == tapeOutCost);
-
-        gasBefore = gasleft();
         ledger = new LastDrop(address(processor), id);
         emit log_named_uint("ledger creation gas measured inside test", gasBefore - gasleft());
         start(2, true);
@@ -291,6 +268,37 @@ contract XLayerForkTest is Journey {
         require(used == 1);
         vm.clearMockedCalls();
     }
+
+    function register(IRegisterCircuit processor, IMint transistors) private returns (uint256 id) {
+        bytes memory netlist = vm.parseJsonBytes(vm.readFile("evidence/tapeout/lastdrop-policy.json"), ".netlist");
+        address circuitAuthor = address(0xD09);
+        vm.deal(circuitAuthor, 1 ether);
+        uint256 nandCost = transistors.mintPrice() * 495 + transistors.protocolFee();
+        uint256 tapeOutCost = processor.TAPEOUT_FEE();
+        emit log_named_uint("NAND purchase value in wei", nandCost);
+        emit log_named_uint("TapeOut registration value in wei", tapeOutCost);
+        address treasury = processor.TREASURY();
+        uint256 treasuryBefore = treasury.balance;
+        address creator = transistors.creator();
+        address protocolWallet = transistors.protocolWallet();
+        uint256 creatorBefore = transistors.owed(creator);
+        uint256 protocolBefore = transistors.owed(protocolWallet);
+        uint256 gasBefore = gasleft();
+        vm.prank(circuitAuthor);
+        transistors.mint{value: nandCost}(0, 495);
+        emit log_named_uint("mint gas measured inside test", gasBefore - gasleft());
+        require(creator != protocolWallet);
+        require(transistors.owed(creator) - creatorBefore == 495 * transistors.mintPrice());
+        require(transistors.owed(protocolWallet) - protocolBefore == transistors.protocolFee());
+        gasBefore = gasleft();
+        vm.prank(circuitAuthor);
+        id = processor.tapeout{value: tapeOutCost}(netlist, 65, 1);
+        emit log_named_uint("registration gas measured inside test", gasBefore - gasleft());
+        emit log_named_uint("fork-only circuit ID", id);
+        require(treasury.balance - treasuryBefore == tapeOutCost);
+
+    }
+
 }
 
 contract LifecycleHandler {

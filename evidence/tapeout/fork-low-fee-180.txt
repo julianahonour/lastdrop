@@ -1,0 +1,22 @@
+
+> lastdrop@0.1.0 test:fork
+> forge test --fork-url https://rpc.xlayer.tech --fork-block-number 77680227 --match-contract XLayerForkTest -vv
+
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 1.98s
+Compiler run successful!
+
+Ran 1 test for contracts/test/LastDrop.t.sol:XLayerForkTest
+[PASS] testActualTapeOut() (gas: 15792624)
+Logs:
+  NAND purchase value in wei: 660000000000000
+  TapeOut registration value in wei: 1300000000000000
+  mint gas measured inside test: 53613
+  registration gas measured inside test: 1562860
+  fork-only circuit ID: 21
+  ledger creation gas measured inside test: 2715502
+  split gas measured inside test: 1356093
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 14.78s (14.78s CPU time)
+
+Ran 1 test suite in 15.23s (14.78s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

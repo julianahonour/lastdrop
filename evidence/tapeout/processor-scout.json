@@ -1,0 +1,415 @@
+{
+  "blockNumber": "77680227",
+  "netlistHash": "0x74c60980dd72a8555fcefa863f60058b4ea7f6ee357ad9a3f8a9d9712c5133f0",
+  "inputCount": 65,
+  "gateCount": 495,
+  "registeredProcessors": "485",
+  "decodedProcessors": 485,
+  "candidatesWithHeadroom": 429,
+  "lowestPublishedPrices": [
+    {
+      "processor": "0xf70d324Da8C1C4Cb0dE3FF147E53E7E9db543c4e",
+      "index": 419,
+      "transistors": "0x92DFda52386386Be40EFd7becB545139372C7139",
+      "nextId": "25",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x550992f2dC407BfFDd82c516C0984dc5e00B37d3",
+      "index": 422,
+      "transistors": "0x2F9156799711385cf6f09d80bbaa4879F3C1403e",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x0f096F9669b082Df098Db16157Aeb848BD59d504",
+      "index": 423,
+      "transistors": "0xE3D05dea04d5058eac631bE7DEC59173D583D2b9",
+      "nextId": "8",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x9C5BDCB1b6c2AFFc3863b08CDe0D2bbb2D7B7fCE",
+      "index": 434,
+      "transistors": "0x278B48AE9a2c4a9415E0A372694457B9E93CA967",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x3728a5dfE596F6bF7309cA911e61ecaC9b0b6813",
+      "index": 435,
+      "transistors": "0x849346d74307258175d6319E3468E7FD63cac012",
+      "nextId": "2",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xCc42b53B967F341534F285010F4ffF67107B958a",
+      "index": 436,
+      "transistors": "0x168B2f9Bd80444b85783202455EFb54C7D80feD6",
+      "nextId": "10",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xDd6BB6fbda8ee867EF838bbE56ebA7d1EcC2c2f4",
+      "index": 437,
+      "transistors": "0x96bCbd899f9D422b7051C492213DBEC68699B798",
+      "nextId": "2",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xd47C1A47d809438d66fd472cd2A30392ace4e581",
+      "index": 438,
+      "transistors": "0x32D7B2566D1Ef037621a97bc854D5bCA963e8848",
+      "nextId": "8",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x2AADaaab1Fc7881374B1Fc20229d8Fb00AeFa581",
+      "index": 439,
+      "transistors": "0x6B48c68457976550560590B5a0417694913B080a",
+      "nextId": "10",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x523db7bacD35a6EFc384367D66AEC1CBA07a4A05",
+      "index": 440,
+      "transistors": "0x9d3Cf72bf9d080689bf97d54FF00758A7597caAc",
+      "nextId": "4",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x64De6eA63Eb3AFe65E4026BF03911cb7aAa6e43f",
+      "index": 442,
+      "transistors": "0x8762a4A69Cf4c7Ae9A373409eFedC7DF5EFeFf63",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x78e0E9f8898161792b34118c966A5674c3960f49",
+      "index": 443,
+      "transistors": "0xCbc0CEDc1804a4949cEC62106845F15148C20457",
+      "nextId": "11",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xfa26a54869bDFAfD084b281fbb74f9C980fd5b85",
+      "index": 446,
+      "transistors": "0xCb29D6fc42698CCc767B8E97d283e27a9574dE58",
+      "nextId": "0",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xc849714d70A5c1bE8A456C47c644fe90D5B1625C",
+      "index": 448,
+      "transistors": "0xf275D53E291552E030976c89Df2ad2408e614d04",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x06Ba166258a89a26801C57193c4c3bb21bBeaCDb",
+      "index": 449,
+      "transistors": "0xcb18Ec3A37f9FCe5461457a09fbc537fB70c6776",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x215a67c3495BdAAaA9D7294399c9635582d6FfcB",
+      "index": 453,
+      "transistors": "0x9927D1BDE878121C0ADF3F673c9451ffB50b1875",
+      "nextId": "1",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0x099004AAf7142FB7AD849C4714Cf943583Bca773",
+      "index": 461,
+      "transistors": "0x50d561bF40a06332b6A65d3F9A3e7E826ecacCee",
+      "nextId": "6",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    },
+    {
+      "processor": "0xC24719a7F476898a72080B03aB77FF609114f8b5",
+      "index": 464,
+      "transistors": "0x1920CE660Ffb9C6c75dE3cd09A2745422693435E",
+      "nextId": "3",
+      "mintValue": "1000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001300000001"
+    }
+  ],
+  "lowestLegacyPrices": [
+    {
+      "processor": "0x7335a50819d44402e3D5E00239bBB80A13E7308F",
+      "index": 180,
+      "transistors": "0xe45D5a9B01582204f597eB0BE44d6e0a335CA6db",
+      "nextId": "20",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0xAa13ae45b0B2D52f210Ad7Ef12997113a0ebAF21",
+      "index": 212,
+      "transistors": "0xBdfaCbDdD158EaC441a5C4F721D88C6B242CD39b",
+      "nextId": "6",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x244fA5B479096A8f3493b3Dbb9122b7DB18D15c8",
+      "index": 215,
+      "transistors": "0xaFB261D2b3b1E443A6EE127d9c31fBA6d15440C5",
+      "nextId": "7",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x0952Bf12F53419eB8AbB986d16974486b43603C9",
+      "index": 289,
+      "transistors": "0x1301c33dBD89434ae2Dcac30De58955002B9B36B",
+      "nextId": "2",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x34fd3c870DEd61b264e3E7062163EA4539F79998",
+      "index": 397,
+      "transistors": "0xE19f6F9d10e85a1EF2F3aa753F65EF24bCe2018A",
+      "nextId": "1",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0xdd7F8983f80B77AE3a49FA94f0096B9c6baa6398",
+      "index": 398,
+      "transistors": "0x2276c82B08B93d9Fa00BA309BDE80C5F06fe03c4",
+      "nextId": "1",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x2C078e46aa9fF9dc01aa2B8D0a53f06206654608",
+      "index": 404,
+      "transistors": "0xe5f3665645602f83662c4568C0d4Ad1e9E4Aa27A",
+      "nextId": "1",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x39E44DbA62811E87fDe122CA4d6c082568a384D0",
+      "index": 409,
+      "transistors": "0x5d7E99C4d1b71f4D24c9D53F41AED8196064A61F",
+      "nextId": "12",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x423446EEFAa885B804C7bD9B0bdD130cE2Ee00B5",
+      "index": 410,
+      "transistors": "0x3896076BE165d6a7eC2a70CCF6876673fE245007",
+      "nextId": "6",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0xfdBAb05882Fad8556e4f64f74e8532e95CcE7CAc",
+      "index": 413,
+      "transistors": "0x3C854Dc8022f9D7e45cFf795b8Ea04C80578dDbF",
+      "nextId": "1",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x9e2849c04A513FE64db07521cBE52d078d905c0E",
+      "index": 414,
+      "transistors": "0xD0faafc5b9149cae7BD9aF64070Fee33C46ed619",
+      "nextId": "13",
+      "mintValue": "660000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196"
+    },
+    {
+      "processor": "0x9709332cBa11b0e533bCA68fCcc7DC6E5F489EE8",
+      "index": 181,
+      "transistors": "0xBe077e04A26e38572d40Ef42cc42B1780f202a70",
+      "nextId": "2",
+      "mintValue": "660049500000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.0019600495"
+    },
+    {
+      "processor": "0xd9966c71E49Db41cf74Cca0c5555936857208C32",
+      "index": 384,
+      "transistors": "0x800844e4c503348929BA1780eEa4F50c9eC36ACa",
+      "nextId": "0",
+      "mintValue": "660326700000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.0019603267"
+    },
+    {
+      "processor": "0xc2ce8FB18029dB07F12F650a13f8C6288D882EaB",
+      "index": 164,
+      "transistors": "0x1057d16087a30e38EE43BD16a203eA0472D70A73",
+      "nextId": "0",
+      "mintValue": "660495000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.001960495"
+    },
+    {
+      "processor": "0xeD3D6856B9187C25d5f51e2f85291D4362BcC61D",
+      "index": 304,
+      "transistors": "0x7837b10FB7910A784CC864dc36089C88D9d73132",
+      "nextId": "1",
+      "mintValue": "664950000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00196495"
+    },
+    {
+      "processor": "0xb99C7388B6426367e496e902174a631F640729AA",
+      "index": 374,
+      "transistors": "0x6775171eC2327175Ee1894AE20ab862D9Aa1D323",
+      "nextId": "9",
+      "mintValue": "674850000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00197485"
+    },
+    {
+      "processor": "0xDa659F36172E644424D4C009BdCEC23818F0a2F9",
+      "index": 224,
+      "transistors": "0xF8192924a95754EfCA2Ba850DD79c2CF488A0D3c",
+      "nextId": "7",
+      "mintValue": "692670000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.00199267"
+    },
+    {
+      "processor": "0x73153e5fd2Acac604D49d6ca9fea27b750718F22",
+      "index": 101,
+      "transistors": "0xBf0B72e195Ea4FC40E8d474dA1B579601100ae54",
+      "nextId": "12",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0x6210B404273246c7b1635d8f1a23E195a2Bf1858",
+      "index": 133,
+      "transistors": "0xb54c8Ea04dB0327B1d785bEBEc1A71d654B82Af9",
+      "nextId": "0",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0xB00f10BB4b2f32c561BF90e205e543d0a2395971",
+      "index": 206,
+      "transistors": "0xb1bD14D8D364BA0672208FCa8AEf6aab5eF1b744",
+      "nextId": "11",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0x985e7978ea2BDF291de9F7Db34A9c7a881a8Cc0B",
+      "index": 209,
+      "transistors": "0xee39fF8f5ED37aa3c7aE99663215daC0cDaF427F",
+      "nextId": "1",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0x50f7857e8D0a04438F14fb2F134912e043F4a63a",
+      "index": 219,
+      "transistors": "0x72d3acbFfeFB9C6226B565980946c9065B4CdE37",
+      "nextId": "1",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0x0754e5b2496DdF7FFE5B1058897316CA90404C7F",
+      "index": 220,
+      "transistors": "0x5a3c8d10AE4790BFF99f95aF44333ADC8AAdD99f",
+      "nextId": "1",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    },
+    {
+      "processor": "0x60918C204F3c94630D3D793738Fc36293c8405D6",
+      "index": 222,
+      "transistors": "0x0F7E9ed401Fe35010eBC4d021a204bA031A23194",
+      "nextId": "1023",
+      "mintValue": "1155000000000000",
+      "registerValue": "1300000000000000",
+      "totalOkb": "0.002455"
+    }
+  ],
+  "references": [
+    {
+      "title": "Cerebr AND",
+      "address": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+      "id": "1",
+      "shape": [
+        2,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "title": "Tape Pool loan policy",
+      "address": "0xdc76f123838b5398A173D215a2c8338Ad189C9a8",
+      "id": "1",
+      "shape": [
+        12,
+        1,
+        0,
+        44
+      ]
+    }
+  ]
+}
