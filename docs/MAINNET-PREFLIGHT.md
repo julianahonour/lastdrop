@@ -83,3 +83,9 @@ Two official X Layer RPCs agreed at block 77743240. Each release signer had zero
 The next unsigned action remains `mint(0,495)` on `0xe45D5a9B01582204f597eB0BE44d6e0a335CA6db` with nonce 0 and 0.00066 OKB value. Both official endpoints simulated it from the actual funded sender and estimated 90,119 gas at a quote of 20,000,001 wei per gas. Estimated total including mint value is 0.000661802380090119 OKB. Subsequent transactions require their receipt prerequisites and fresh checks.
 
 Follow-up token reads at block 77743719 found zero native USDC and zero on both documented bridged USDC contracts for the buyer. Reconcile the original USDC funding receipt before repeating a transfer. This blocks resale settlement but does not block the first OKB-only mint.
+
+## Approved mint and native USDC credit
+
+Both official RPCs agreed at block 77745358 on balances of 0.00220 OKB for the deployer, 0.00018 OKB for the holder, and 0.00015 OKB for the buyer. Buyer native USDC was 0.461324. The issued token and successful incoming receipt were independently checked at block 77745035. The release requires only 0.45 USDC and stays under the 0.00250 OKB spending cap. [Native USDC receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x1a232ad5507dfb1adccc91a37221cb5908cf37348089b1b766a49a2526c8b195) · [Funding inventory](../evidence/tapeout/mainnet-recovery.json)
+
+Owner approval covers the exact 495-NAND mint only. The interactive local signer flow checks live simulation, gas, both nonces, processor pins, fee and the recovered sender. The command records only the expected public transaction hash before any network submission. Use the journal to verify uncertain submissions before any repeat action.

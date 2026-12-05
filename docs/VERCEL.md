@@ -29,3 +29,7 @@ node scripts/package-vercel.mjs /tmp/lastdrop-approved-vercel
 The staging directory contains only `.vercel/output/config.json` and `.vercel/output/static`. Connect that staging directory to the approved Vercel project after authorization, then publish with `vercel deploy --prebuilt --prod` from the staging directory. Keep Git-driven publication disabled when using this artifact-only workflow. The tracked Vite configuration also documents the dashboard settings. [Vercel Build Output API](https://vercel.com/docs/build-output-api)
 
 After publication, compare `/build-info.json` with the approved commit and ledger. Run `node scripts/production-smoke.mjs https://<site>.vercel.app <full-commit-sha> <ledger-address>`. Verify controlled receipt links and wallet flows, inspect desktop, tablet and mobile screenshots, and reconcile case balances with mainnet receipts. The production site remains unpublished.
+
+## Account check
+
+Vercel CLI authentication succeeded in the accessible Hobby workspace. The checkout has no local project link and the workspace project inventory contains no LastDrop project. No project was linked, created or deployed. Confirm the intended project or authorize creating it when approving publication.
