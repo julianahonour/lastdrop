@@ -82,7 +82,7 @@ test('local merchant, customer and recipient complete the 3-of-6 journey',async 
   await expect(operator.getByRole('listitem').filter({hasText:'Redeemed'})).toHaveCount(2)
 })
 
-for (const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]] as const) {
+for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['tablet',768,1024],['mobile',390,844]] as const) {
   test(`public experience is usable on ${label}`, async({page})=>{
     await page.setViewportSize({width,height})
     await page.emulateMedia({reducedMotion:'reduce'})
@@ -91,11 +91,16 @@ for (const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['m
     await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused()
     await page.keyboard.press("Tab")
     await expect(page.getByRole('heading',{name:'Good days don’t go to waste.'})).toBeVisible()
+    await page.locator("main").focus()
     await page.screenshot({path:`evidence/visual/landing-${label}.png`,fullPage:true})
+    await page.getByRole('button',{name:'Select one more day'}).click()
+    await expect(page.getByRole('img',{name:'4 used or moved, 2 retained, 4 selected'})).toBeVisible()
     await page.getByRole('link',{name:'Explore a pass'}).click()
     await page.getByRole('slider',{name:'Days to pass on'}).focus()
     await page.keyboard.press('End')
     await expect(page.getByText('You keep 0. The recipient gets 6')).toBeVisible()
+    await expect(page.getByText('$40.50',{exact:true})).toBeVisible()
+    await expect(page.getByText('$4.50',{exact:true})).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
     expect(await page.locator('html').evaluate(element=>getComputedStyle(element).scrollBehavior)).toBe('auto')
     await page.getByRole('link',{name:'View technical proof'}).click()
@@ -133,6 +138,7 @@ test('restricted buyer can accept a fixed-price sale and receive the original pa
   await holder.goto(pass!)
   await holder.getByLabel('Days to sell').fill('6')
   await holder.getByLabel('Total price').fill('0.45')
+  await expect(holder.getByLabel('Offer settlement preview')).toContainText('0.405 USDC')
   await holder.getByLabel('Offer deadline').fill(localDate(1))
   await holder.getByLabel('Restricted buyer wallet').fill(buyer)
   await holder.getByRole('button',{name:'Create resale offer'}).click()

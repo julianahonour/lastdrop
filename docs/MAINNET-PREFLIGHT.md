@@ -52,7 +52,7 @@ The three extra wallet transactions consumed 2,884,593 gas, or **0.0000576918628
 
 ## Outstanding preconditions
 
-1. The deployment wallet exists and is the controlled merchant. The separate owner-authorized local challenge and demo wallet verification are handled by the hidden-input terminal setup in the [deployment runbook](../DEPLOYMENT.md). Only confirmed public addresses are eligible for funding. Signer files are Git-ignored.
+1. The hidden-input terminal workflow verified the deployment, holder and buyer signatures. The [unsigned plan](../evidence/tapeout/mainnet-unsigned-release.json) records the verified funding destinations. All three wallets held zero OKB and native USDC at block 77698785. The encrypted keystores remain Git-ignored.
 2. Before broadcasting, authorize the signer budget and each actual transaction. Recheck live price and addresses, confirm the actual wallet chain and balance, simulate calldata and record estimates. Mint and registration use the unsigned calls already captured. Ledger deployment uses the actual registration receipt ID and pinned Foundry artifact.
 3. Any on-chain USDC demonstration requires separate approval. Public hosting, explorer source verification, production smoke testing, organizer multiple-submission confirmation, final video and entry remain open.
 

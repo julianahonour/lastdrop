@@ -1,10 +1,11 @@
 
-(node:9966) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:4035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✓  1 tests/journey.spec.ts:31:1 › local merchant, customer and recipient complete the 3-of-6 journey (7.6s)
-  ✓  2 tests/journey.spec.ts:86:3 › public experience is usable on desktop (1.3s)
-  ✓  3 tests/journey.spec.ts:86:3 › public experience is usable on tablet (1.2s)
-  ✓  4 tests/journey.spec.ts:86:3 › public experience is usable on mobile (1.1s)
-  ✓  5 tests/journey.spec.ts:106:1 › restricted buyer can accept a fixed-price sale and receive the original pass policy (4.7s)
+  ✓  1 tests/journey.spec.ts:31:1 › local merchant, customer and recipient complete the 3-of-6 journey (7.4s)
+  ✓  2 tests/journey.spec.ts:86:3 › public experience is usable on desktop (1.7s)
+  ✓  3 tests/journey.spec.ts:86:3 › public experience is usable on laptop (1.4s)
+  ✓  4 tests/journey.spec.ts:86:3 › public experience is usable on tablet (1.4s)
+  ✓  5 tests/journey.spec.ts:86:3 › public experience is usable on mobile (1.3s)
+  ✓  6 tests/journey.spec.ts:111:1 › restricted buyer can accept a fixed-price sale and receive the original pass policy (5.5s)
 
-  5 passed (20.5s)
+  6 passed (23.6s)

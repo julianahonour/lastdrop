@@ -27,3 +27,5 @@ The repository includes unit, fuzz, invariant and X Layer fork tests with 3-of-6
 Third-party runtime packages are pinned in the lockfile. Original assets include an AI-generated coworking illustration and the LastDrop pass mark. Repository materials use the license preserved in [LICENSE](LICENSE). Reference implementations are credited in [the TapeOut notes](docs/TAPEOUT-INTEGRATION.md).
 
 Before finalizing, confirm organizer rules and multiple-entry eligibility, authorize deployment and the final demo, and fill all pending fields with independently inspectable evidence.
+
+[Desktop preview](evidence/visual/landing-desktop.png) · [Laptop preview](evidence/visual/landing-laptop.png) · [Tablet preview](evidence/visual/landing-tablet.png) · [Mobile preview](evidence/visual/landing-mobile.png) · [Video readiness](docs/VIDEO-READINESS.md)

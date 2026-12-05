@@ -1,8 +1,8 @@
 {
   "status": "Unsigned preparation only. No broadcast.",
   "chainId": 196,
-  "block": "77697762",
-  "quoteBlock": "77697756",
+  "block": "77698785",
+  "quoteBlock": "77698778",
   "gasPriceWei": "20000001",
   "nativeUsdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
   "expectedDistributionUsdc": {
@@ -23,20 +23,26 @@
       "nonce": 0
     },
     "holder": {
-      "address": null,
+      "address": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
       "gasUnits": "2841186",
       "estimatedOkb": "0.000056823722841186",
       "targetOkb": "0.00016",
       "withinEnvelope": true,
-      "targetUsdc": "0"
+      "targetUsdc": "0",
+      "currentOkb": "0",
+      "currentUsdc": "0",
+      "nonce": 0
     },
     "recipient": {
-      "address": null,
+      "address": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
       "gasUnits": "1624741",
       "estimatedOkb": "0.000032494821624741",
       "targetOkb": "0.00014",
       "withinEnvelope": true,
-      "targetUsdc": "0.45"
+      "targetUsdc": "0.45",
+      "currentOkb": "0",
+      "currentUsdc": "0",
+      "nonce": 0
     }
   },
   "totalGasUnits": "9687838",
@@ -151,9 +157,7 @@
         {
           "receiptReference": "PackageCreated.packageId"
         },
-        {
-          "receiptReference": "confirmed holder public address"
-        }
+        "0x9F543006fe7F1E38af4117692768A21ff40C87d9"
       ]
     },
     {
@@ -200,9 +204,7 @@
         {
           "receiptReference": "Issued.lotId"
         },
-        {
-          "receiptReference": "confirmed buyer public address"
-        },
+        "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
         3
       ]
     },
@@ -255,9 +257,7 @@
         {
           "receiptReference": "request or offer preparation block.timestamp + 3600, capped at original expiry"
         },
-        {
-          "receiptReference": "confirmed buyer public address"
-        }
+        "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6"
       ]
     },
     {

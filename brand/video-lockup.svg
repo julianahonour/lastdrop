@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#183d30"/>
+  <g transform="translate(182 430)">
+    <rect width="168" height="168" rx="28" fill="#f4e8cd"/>
+    <path fill="#183d30" d="M32 45h104v26a14 14 0 0 0 0 28v26H32V99a14 14 0 0 0 0-28z"/>
+    <path stroke="#f4e8cd" stroke-width="6" stroke-dasharray="8 10" d="M98 47v76"/>
+    <path fill="#f4e8cd" d="M53 82h32v7H53z"/>
+  </g>
+  <text x="395" y="570" fill="#f4e8cd" font-family="system-ui,sans-serif" font-size="144" font-weight="750" letter-spacing="-8">LastDrop</text>
+  <text x="405" y="665" fill="#d9e9a9" font-family="Georgia,serif" font-size="52">Use it. Transfer it. Don't lose it.</text>
+</svg>

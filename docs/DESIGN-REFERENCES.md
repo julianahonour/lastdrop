@@ -7,3 +7,9 @@ Both sites rendered in Chromium after the web retrieval tool failed. OpenRail pa
 Reference links [OpenRail](https://openrail.incepture.dev/) · [OpenRail repository](https://github.com/deyoungjohn/openrail) · [Pokter](https://pokter.xyz/) · [Hallmark](https://github.com/Nutlope/hallmark) · [Impeccable](https://github.com/pbakaus/impeccable) · [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 
 A name search found a similarly named US filing in another product context. LastDrop remains a working name pending appropriate screening. [Trademark lead](https://trademarks.justia.com/987/50/lastdrop-98750439.html)
+
+## Release refinement
+
+Opened OpenRail and Pokter in desktop Chromium alongside the incumbent LastDrop hero. OpenRail gave the main action and demo different weights and positioned proof in the primary navigation. Pokter made its chain status and verified activity easy to locate. The release keeps LastDrop's original serif composition, warm paper and perforated pass. It moves quantity selection into the first screen and connects the selected allocation to an itemized sale estimate. Framer's public template catalogue informed editorial spacing. shadcn/ui informed control clarity and focus treatment. No reference code, artwork or brand marks were copied.
+
+The installed Hallmark pass supplied source checks and a single-object hero review. Impeccable's source detector and manual rendered critique checked affordances. UI UX Pro Max's feedback guidance informed the preview response and receipt states. The brand and design-system skills informed the light and dark lockups, shared colors, repeatable receipt styling and stock-free video title plate. UI Styling guided the focusable controls, responsive reflow and reduced-motion behavior.

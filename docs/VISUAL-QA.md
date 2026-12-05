@@ -9,3 +9,11 @@ The first mobile capture exposed missing spaces between desktop-only line breaks
 The Chromium tests use the local rehearsal. Vendor wallet extensions and a publicly hosted ledger have not been tested. [Hallmark source and browser results](../evidence/visual/hallmark.txt) show zero failures. The remaining findings concern a centered hero with open canvas, a short public page, and scanner false positives for an outlined secondary button and a confirmed state reached only after an awaited receipt. Impeccable’s source detector reported no findings. The separate browser sale test exercised an exact payment and inherited pass terms. The formal two-reviewer Impeccable critique requires the requested permission. The visual checks above were completed independently of the formal critique.
 
 The complete-release refinement shows the specific reason a pass cannot transfer, including expiry, an exhausted issuance transfer budget and a disabled original package. Static-host rewrites are prepared for direct pass and claim links.
+
+## Premium release pass
+
+Reviewed the incumbent hero and the updated desktop, laptop, tablet, and mobile rendering. The static ticket now updates from the hero control and the tour slider. The holder and recipient counts stay paired with the original expiry, a sample merchant cap and itemized proceeds. The tablet review revealed a cramped two-column composition at 768 px. The pass and tour now stack there. The sale journey checks the live seller proceeds preview and the confirmed buyer allocation.
+
+[Before](../evidence/visual/landing-before.png) · [Desktop](../evidence/visual/landing-desktop.png) · [Laptop](../evidence/visual/landing-laptop.png) · [Tablet](../evidence/visual/landing-tablet.png) · [Mobile](../evidence/visual/landing-mobile.png)
+
+Hallmark's current source run produced zero failures. Its two warnings flag the outlined secondary action and the receipt-gated confirmation animation. The optional Puppeteer driver was absent after the restart, so visual rendering and inspection used Chromium through Playwright. Impeccable's source detector returned no findings. Manual review addressed control placement, tablet density, allocation clarity and fee visibility. No separate formal two-reviewer critique was run.

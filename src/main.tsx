@@ -41,8 +41,12 @@ function Ticket({title, total, remaining, reserved = 0, detail, label, confirmed
   </article>
 }
 
+const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+
 function Home() {
   const [quantity, setQuantity] = useState(3)
+  const total = quantity * 750
+  const fee = total / 10
   return <>
     <section className="hero wrap">
       <div className="hero-copy"><h1>Good days <br/>don’t go to <br/>waste.</h1>
@@ -50,24 +54,36 @@ function Home() {
         <div className="actions"><a className="button primary" href="/wallet">Open my wallet</a><a className="button secondary" href="#tour">Explore a pass</a></div>
       </div>
       <div className="hero-pass">
-        <Ticket title="Coworking day pass" total={10} remaining={6} reserved={0} detail="Illustrative pass" label="Workspace access"/>
         <div className="hero-photo" role="img" aria-label="Sunlit shared coworking desk"/>
+        <Ticket title="Coworking day pass" total={10} remaining={6} reserved={quantity} detail="Illustrative pass" label="Workspace access"/>
+        <div className="hero-quantity"><div><strong>{quantity} of 6 days</strong><br/><span>Selected to pass on</span></div>
+          <div className="quantity-buttons" role="group" aria-label="Preview quantity">
+            <button type="button" aria-label="Select one fewer day" disabled={quantity===1} onClick={()=>setQuantity(quantity-1)}>−</button>
+            <button type="button" aria-label="Select one more day" disabled={quantity===6} onClick={()=>setQuantity(quantity+1)}>+</button>
+          </div>
+        </div>
       </div>
     </section>
     <section className="tour" id="tour">
       <div className="wrap tour-grid"><div>
         <h2>Six days.<br/>Still yours to use.</h2>
-        <p>Start with ten days for $100. Use four. If you move away, you can offer the rest to someone else when your operator allows it.</p>
+        <p>Start with ten days for $100. Use four. If your plans change, pass on the days you have left when your operator allows it.</p>
         <div className="tour-control"><label htmlFor="preview-quantity">Days to pass on <strong>{quantity}</strong></label>
           <input id="preview-quantity" type="range" min="1" max="6" value={quantity} onChange={e => setQuantity(Number(e.target.value))}/>
         </div>
         <p className="preview-result" aria-live="polite">You keep <strong>{6 - quantity}</strong>. The recipient gets <strong>{quantity}</strong> with the same expiry.</p>
+        <dl className="preview-policy"><div><dt>Original expiry</dt><dd>30 December 2026</dd></div><div><dt>Example policy</dt><dd>Up to 6 days per transfer</dd></div></dl>
       </div><div>
-        <Ticket title="Coworking day pass" total={10} remaining={6} reserved={quantity} detail="Illustrative preview" label="Transfer preview"/>
-        <div className="receipt"><span>Example resale for all six days</span><strong>$45.00</strong><span>Seller receives</span><strong>$40.50</strong><span>Operator receives at 10%</span><strong>$4.50</strong></div>
+        <div className="split-preview" role="group" aria-label="Illustrative pass allocation">
+          <div><span>Your pass</span><strong>{6 - quantity}</strong><span>days retained</span></div>
+          <div><span>Recipient pass</span><strong>{quantity}</strong><span>days received</span></div>
+        </div>
+        <div className="receipt" aria-label="Illustrative resale estimate"><span>Estimated buyer payment</span><strong>{dollars.format(total/100)}</strong><span>Seller receives</span><strong>{dollars.format((total-fee)/100)}</strong><span>Operator receives at 10%</span><strong>{dollars.format(fee/100)}</strong></div>
+        <p className="receipt-note">Illustrative pricing at $7.50 per day, before gas.</p>
       </div></div>
     </section>
-    <section className="wrap proof-call"><h2>Follow the pass.</h2><p>Inspect the public X Layer circuit calls and the fork rehearsal of LastDrop’s authorization policy.</p><a className="button secondary" href="/proof">View technical proof</a></section>
+    <section className="wrap proof-call proof-home"><div><h2>Good for the space, too.</h2><p>Operators set the transfer limits and expiry, and can earn a share of each resale. A transfer moves existing days between holders.</p><a className="button secondary" href="/merchant">Merchant workspace</a></div>
+      <div><h2>Follow the pass.</h2><p>TapeOut checks whether the requested days can move. View the public evaluator reads and the LastDrop fork rehearsal on X Layer.</p><a className="button secondary" href="/proof">View technical proof</a></div></section>
   </>
 }
 
@@ -119,10 +135,10 @@ function Form({title, fields, submit, busy}: {title:string; fields:ReactNode; su
   }}><h2>{title}</h2>{fields}{validation && <p className="error" role="alert">{validation}</p>}<button className="button primary" disabled={busy}>{title}</button></form>
 }
 
-function Field({name, label, type = 'text', min, max, step, value, optional=false}: {
-  name:string; label:string; type?:string; min?:number; max?:number; step?:string; value?:string; optional?:boolean
+function Field({name, label, type = 'text', min, max, step, value, optional=false, onValue}: {
+  name:string; label:string; type?:string; min?:number; max?:number; step?:string; value?:string; optional?:boolean; onValue?:(value:string)=>void
 }) {
-  return <label>{label}<input name={name} type={type} min={min} max={max} step={step} defaultValue={value} required={!optional}/></label>
+  return <label>{label}<input name={name} type={type} min={min} max={max} step={step} defaultValue={value} required={!optional} onChange={onValue ? e=>onValue(e.currentTarget.value) : undefined}/></label>
 }
 
 const field = (data:FormData, key:string) => String(data.get(key) ?? '').trim()
@@ -144,7 +160,9 @@ function WalletPage({account, revision, connect}: {account?:Address; revision:nu
       {!lots.length && <p>No passes on this page.</p>}
       <div className="pass-list">{lots.map(lot => <div key={String(lot.id)}>
         <Ticket title={lot.service} total={lot.initial} remaining={lot.remaining} label={lot.merchantName} detail={lot.now >= lot.expiry ? 'Expired' : date(lot.expiry)}/>
-        <a className="button secondary" href={'/passes/'+lot.id}>View pass #{String(lot.id)}</a>
+        <div className="wallet-pass-actions"><span>{lot.now >= lot.expiry ? 'Expired' : lot.remaining === 0 ? 'No days left'
+          : lot.transferable && lot.used < lot.limit ? 'Transfer available' : 'Redemption only'}</span>
+          <a className="button secondary" href={'/passes/'+lot.id}>View pass #{String(lot.id)}</a></div>
       </div>)}</div>
       <div className="actions">{offset > 0 && <button className="button secondary" onClick={() => setOffset(offset-10n)}>Previous passes</button>}
       {lots.length === 10 && <button className="button secondary" onClick={() => setOffset(offset+10n)}>More passes</button>}</div>
@@ -155,6 +173,7 @@ function WalletPage({account, revision, connect}: {account?:Address; revision:nu
 function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Address; revision:number; send:Send; busy:boolean}) {
   const state = useQuery(() => readLot(id),[id,revision])
   const [quantity, setQuantity] = useState(1)
+  const [offerPrice, setOfferPrice] = useState('')
   return <Section title={'Day pass #' + id}><Query state={state}>{lot => {
     const active = lot.now < lot.expiry && lot.remaining > 0
     const movable = active && lot.transferable && lot.used < lot.limit
@@ -163,11 +182,13 @@ function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Addr
     const cap = Math.min(lot.remaining, lot.maximum)
     const selected = Math.min(quantity, cap)
     const owner = same(account,lot.owner)
+    const gross = /^\d+(?:\.\d{1,6})?$/.test(offerPrice) ? parseUnits(offerPrice,6) : 0n
+    const merchantShare = gross * BigInt(lot.feeBps) / 10000n
     return <div className="workspace-grid"><div>
       <Ticket title={lot.service} total={lot.initial} remaining={lot.remaining} reserved={owner && movable ? selected : 0}
         label={lot.merchantName} detail={lot.now >= lot.expiry ? 'Expired' : date(lot.expiry)} confirmed={revision}/>
       <dl><dt>Holder</dt><dd>{short(lot.owner)}</dd><dt>Merchant wallet</dt><dd>{short(lot.merchant)}</dd>
-      <dt>Original package</dt><dd>{lot.units} days</dd><dt>Outstanding across issuance</dt><dd>{lot.units-lot.redeemed} days</dd><dt>Policy version</dt><dd>Package #{String(lot.packageId)}</dd>
+      <dt>Original package</dt><dd>{lot.units} days</dd><dt>Redeemed across issuance</dt><dd>{lot.redeemed} days</dd><dt>Outstanding across issuance</dt><dd>{lot.units-lot.redeemed} days</dd><dt>Policy version</dt><dd>Package #{String(lot.packageId)}</dd>
       <dt>Issued as</dt><dd>Root #{String(lot.root)}{lot.parent ? `, split from #${lot.parent}` : ''}</dd>
       <dt>Transfers used</dt><dd>{lot.used} of {lot.limit} across this issuance</dd>
       <dt>Transfer eligibility</dt><dd>{movable ? `Up to ${cap} days per transfer` : transferStatus}</dd>
@@ -182,7 +203,9 @@ function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Addr
       {owner && movable && lot.resale && <Form title="Create resale offer" busy={busy} submit={data => {
         const buyer = field(data,'buyer')
         void send('createOffer',[id,num(data,'units'),parseUnits(field(data,'price'),6),epoch(data,'deadline'),buyer ? getAddress(buyer) : zeroAddress])
-      }} fields={<><Field name="units" label="Days to sell" type="number" min={1} max={cap}/><Field name="price" label="Total price (USDC on X Layer)" type="number" min={0.000001} step="0.000001"/>
+      }} fields={<><Field name="units" label="Days to sell" type="number" min={1} max={cap}/><Field name="price" label="Total price (USDC on X Layer)" type="number" min={0.000001} step="0.000001" onValue={setOfferPrice}/>
+      {gross > 0n && <div className="receipt" aria-label="Offer settlement preview"><span>You receive</span><strong>{formatUnits(gross-merchantShare,6)} USDC</strong>
+        <span>Merchant receives</span><strong>{formatUnits(merchantShare,6)} USDC</strong></div>}
       <Field name="deadline" label="Offer deadline (your local time)" type="datetime-local"/><Field name="buyer" label="Restricted buyer wallet (optional)" optional/></>}/>}
       {owner && active && <Form title="Request redemption" busy={busy} submit={data => {
         const oneHour = BigInt(Math.floor(Date.now()/1000)+3600)
@@ -242,6 +265,8 @@ function ClaimPage({id, account, revision, send, busy}: {id:bigint; account?:Add
       <dt>Inherited conditions</dt><dd>Package #{String(lot.packageId)}, expires {date(lot.expiry)}, {lot.limit} total transfers per issuance, {lot.maximum} days per transfer</dd></dl>
       <button className="button primary" disabled={!valid || !canBuy || busy} onClick={()=>void send('acceptOffer',[id,price],{value:price,token})}>Approve and buy</button>
       {!account && <p>Connect a wallet to accept this offer.</p>}
+      {account && valid && !canBuy && !same(account,seller) && <p className="receipt-note">This wallet is ineligible. Check the named buyer and connect the correct wallet.</p>}
+      {canBuy && valid && <p className="receipt-note">Your wallet will ask for two confirmations, one for the exact payment allowance and one for the purchase.</p>}
       {same(account,seller) && !closed && <button className="button secondary" disabled={busy} onClick={()=>void send('cancelOffer',[id])}>Cancel offer</button>}
       </div></div>
   }}</Query></Section>
@@ -324,7 +349,8 @@ function ProofPage() {
       <section><h2>LastDrop entitlement policy</h2><p>{circuit.gateCount} NAND gates evaluate quantity, current balance, the per-transfer cap, and remaining transfer budget. The adapter pins the exact netlist and evaluator implementation. Expiry and accounting are enforced by the ledger.</p>
       <p className="hash"><code>{circuit.netlistHash}</code></p>
       <dl><dt>Production ledger</dt><dd>{deployment && chain.id === 196 ? deployment : 'Awaiting authorized deployment'}</dd>
-      <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd></dl>
+      <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd>
+      <dt>Replay evidence</dt><dd><a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/fork-release-receipts.json">Inspect fork receipts and USDC settlement</a></dd></dl>
       <Query state={state}>{live => live && <dl><dt>Production adapter</dt><dd>{live.engine}</dd><dt>Processor</dt><dd>{live.processor}</dd>
       <dt>Circuit ID</dt><dd>{String(live.circuitId)}</dd></dl>}</Query></section>
     </div>
