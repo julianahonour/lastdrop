@@ -1,0 +1,14 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/wallet", "destination": "/index.html" },
+    { "source": "/merchant", "destination": "/index.html" },
+    { "source": "/proof", "destination": "/index.html" },
+    { "source": "/activity", "destination": "/index.html" },
+    { "source": "/redeem", "destination": "/index.html" },
+    { "source": "/passes/:id", "destination": "/index.html" },
+    { "source": "/claim/:id", "destination": "/index.html" }
+  ]
+}

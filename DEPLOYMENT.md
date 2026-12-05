@@ -4,6 +4,14 @@ X Layer mainnet chain ID 196 uses OKB gas. Public RPC used here is `https://rpc.
 
 Use [the mainnet preflight](docs/MAINNET-PREFLIGHT.md) for the selected processor, live fee destinations, unsigned calldata and funding envelope.
 
+## Complete release with resale
+
+Run `LASTDROP_SETUP_PORT=4178 node scripts/create-signer-local.mjs --release --open-windows` on the owner machine to sign one harmless local challenge and prepare the encrypted holder and buyer wallets. Use the existing deployment passphrase and a distinct passphrase for the demo wallets. The setup uses loopback and checks the recovered public addresses.
+
+Run `npm run contracts:abi` and `node scripts/prepare-mainnet-release.mjs` to print the complete unsigned sequence and funding status. The deployment wallet is also the controlled merchant. It receives OKB for deployment and merchant actions. The holder needs separate OKB for redemption, transfer and offer creation. The buyer needs separate OKB and 0.45 native USDC for redemption, approval and purchase. Funding only the deployment wallet leaves the other two unable to act. Direct funding avoids separate distribution transactions. Keep funding and approval separate from broadcasts.
+
+The selected hosted build is a Vite static deployment using the checked-in [SPA rewrites](vercel.json). After receiving publishing authorization, set `VITE_CHAIN_ID=196`, `VITE_RPC_URL=https://rpc.xlayer.tech`, and `VITE_LEDGER_ADDRESS` to the verified ledger. Smoke-test direct access to `/proof`, `/passes/<id>`, `/claim/<id>` and `/redeem` before handing the URL to judges. No hosting project or charge has been created.
+
 ## Owner approval required
 
 - For WSL2, run `node scripts/create-signer-local.mjs --open-windows` from the repo to check Windows localhost forwarding and open the default browser. The loopback-only form expires after 30 minutes and closes after creating one encrypted signer. If Windows forwarding fails, run `./scripts/create-signer.sh` from an interactive Ubuntu terminal for Foundry’s hidden passphrase prompt. Both paths refuse to overwrite a signer and print only the resulting public address.
@@ -15,3 +23,11 @@ Use [the mainnet preflight](docs/MAINNET-PREFLIGHT.md) for the selected processo
 - Request separate approval for issuance, redemption and split transactions and any scaled USDC example. Each test identity will need a deliberate, scoped budget. Record actual gas, receipts, token amounts, network, contract addresses and transaction hashes in the submission evidence.
 
 No transactions in this runbook have been broadcast.
+
+## Explorer input prepared
+
+The standard JSON exports were checked with Solidity `0.8.28+commit.7893614a`, optimizer enabled with 200 runs, and only the two production source files. The command below prints the input locally. Substitute the actual ledger address only after deployment. The standalone policy adapter was created by the ledger constructor and uses its own constructor inputs.
+
+```sh
+forge verify-contract --compiler-version v0.8.28+commit.7893614a --show-standard-json-input "$LEDGER_ADDRESS" contracts/src/LastDrop.sol:LastDrop
+```

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { once } from 'node:events'
-import { createPublicClient, createTestClient, createWalletClient, defineChain, formatEther, http, parseAbi, serializeTransaction, zeroAddress } from 'viem'
+import { createPublicClient, createTestClient, createWalletClient, defineChain, formatEther, http, parseAbi, serializeTransaction } from 'viem'
 const source = process.env.XLAYER_RPC || 'https://rpc.xlayer.tech'
 const block = '77680227'
 const probe = createServer().listen(0,'127.0.0.1')
@@ -115,7 +115,7 @@ try {
   await tokenWrite('Fund synthetic fork buyer',operator,'mint',[buyer,salePrice],false)
   const tokenBalance = (account)=>reader.readContract({...usdc,functionName:'balanceOf',args:[account]})
   const [sellerBefore,operatorBefore,buyerBefore]=await Promise.all([tokenBalance(seller),tokenBalance(operator),tokenBalance(buyer)])
-  await write('Holder offers three remaining days',seller,'createOffer',[1n,3,salePrice,deadline,zeroAddress])
+  await write('Holder offers three remaining days',seller,'createOffer',[1n,3,salePrice,deadline,buyer])
   await tokenWrite('Recipient grants exact USDC allowance',buyer,'approve',[ledger,salePrice],true)
   await write('Recipient buys the three days',buyer,'acceptOffer',[1n,salePrice])
   const [sellerAfter,operatorAfter,buyerAfter,soldLot]=await Promise.all([tokenBalance(seller),tokenBalance(operator),tokenBalance(buyer),read('lots',[3n])])

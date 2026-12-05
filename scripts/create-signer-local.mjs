@@ -2,12 +2,19 @@ import { spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { getAddress } from 'viem'
+import { getAddress, recoverMessageAddress } from 'viem'
 
 const directory = 'keystores'
 const account = 'lastdrop-mainnet'
 const path = directory + '/' + account
-if (existsSync(path)) throw Error('The LastDrop signer already exists.')
+const release = process.argv.includes('--release')
+const expected = '0x2dFA9a152F2C9441e96Ed5307733F717E3165426'
+if (!release && existsSync(path)) throw Error('The LastDrop signer already exists.')
+if (release && (!existsSync(path) || getAddress(readFileSync(path+'.address','utf8').trim()) !== expected)) {
+  throw Error('The confirmed LastDrop signer is required.')
+}
+const roles = ['lastdrop-holder','lastdrop-buyer']
+const challenge = 'LastDrop local signer check only. No transaction, permit or approval. Nonce: ' + randomBytes(24).toString('hex')
 process.umask(0o077)
 mkdirSync(directory,{recursive:true,mode:0o700})
 chmodSync(directory,0o700)
@@ -17,6 +24,40 @@ const listenPort = Number(process.env.LASTDROP_SETUP_PORT ?? 4176)
 const route = '/' + randomBytes(32).toString('hex')
 const csrf = randomBytes(32).toString('hex')
 let creating = false
+function run(command,args,options) {
+  return new Promise((resolve,reject) => {
+    const child = spawn(command,args,{stdio:[options.input ? 'pipe' : 'ignore','pipe','ignore'],env:options.env ?? process.env})
+    let output = ''
+    child.stdout.setEncoding('utf8').on('data',chunk=>{ output += chunk })
+    child.once('error',reject)
+    child.once('close',code=>code===0 ? resolve(output.trim()) : reject(Error('Local Foundry operation failed.')))
+    if (options.input) child.stdin.end(options.input)
+  })
+}
+
+function assertKeystore(file) {
+  const key = JSON.parse(readFileSync(file,'utf8'))
+  if (key.version !== 3 || !key.crypto?.ciphertext) throw Error('Missing Web3 encryption.')
+  chmodSync(file,0o600)
+}
+
+async function createAccount(name,password) {
+  const file = directory+'/'+name
+  const addressFile = file+'.address'
+  if (existsSync(file)) {
+    assertKeystore(file)
+    if (!existsSync(addressFile)) throw Error('Existing keystore has no verified public address.')
+    return getAddress(readFileSync(addressFile,'utf8').trim())
+  }
+  const output = await run('./node_modules/.bin/cast',['wallet','new',directory,name,'--json'],
+    {env:{...process.env,CAST_PASSWORD:password}})
+  assertKeystore(file)
+  const [{address:publicAddress}] = JSON.parse(output)
+  const address = getAddress(publicAddress)
+  writeFileSync(addressFile,address+'\n',{flag:'wx',mode:0o600})
+  return address
+}
+
 const server = createServer(async (request,response) => {
   response.setHeader('Content-Type','text/html; charset=utf-8')
   response.setHeader('Cache-Control','no-store')
@@ -31,11 +72,16 @@ const server = createServer(async (request,response) => {
     return
   }
   if (request.method === 'GET') {
-    response.end(`<!doctype html><meta charset="utf-8"><title>LastDrop signer</title><h1>Create the LastDrop signer</h1>
-      <p>Choose a unique passphrase and save it in your password manager. It stays on this computer.</p>
-      <form method="post"><input type="hidden" name="csrf" value="${csrf}"><p><label>New passphrase <input name="passphrase" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label></p>
-      <p><label>Confirm passphrase <input name="confirm" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label></p>
-      <button>Create encrypted keystore</button></form>`)
+    const title = release ? 'Verify LastDrop release signers' : 'Create the LastDrop signer'
+    const fields = release
+      ? '<p><label>Existing deployment passphrase <input name="deployment" type="password" autocomplete="current-password" required maxlength="128"></label></p>'
+      : ''
+    response.end(`<!doctype html><meta charset="utf-8"><title>${title}</title><h1>${title}</h1>
+      <p>${release ? 'Sign a local test message with the existing deployment signer and create encrypted holder and buyer wallets. No transaction will be sent.' : 'Choose a unique passphrase and save it in your password manager.'}</p>
+      <form method="post"><input type="hidden" name="csrf" value="${csrf}">${fields}
+      <p><label>${release ? 'New demo wallets passphrase' : 'New passphrase'} <input name="passphrase" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label></p>
+      <p><label>Confirm new passphrase <input name="confirm" type="password" autocomplete="new-password" required minlength="16" maxlength="128"></label></p>
+      <button>${release ? 'Verify and prepare wallets' : 'Create encrypted keystore'}</button></form>`)
     return
   }
   const reject = (status, reason) => {
@@ -68,33 +114,38 @@ const server = createServer(async (request,response) => {
     response.writeHead(400).end('Use matching passphrases of at least 16 characters. Go back and try again.')
     return
   }
-  if (creating || existsSync(path)) {
+  if (creating || (!release && existsSync(path))) {
     response.writeHead(409).end('A signer is already being created.')
     return
   }
   creating = true
-  const cast = spawn('./node_modules/.bin/cast',['wallet','new',directory,account,'--json'],
-    {env:{...process.env,CAST_PASSWORD:passphrase},stdio:['ignore','pipe','ignore']})
-  let identity = ''
-  cast.stdout.setEncoding('utf8').on('data',chunk=>{ identity += chunk })
-  cast.once('error',()=>{ console.error('Signer setup could not start Foundry.') })
-  cast.once('close',code=>{
-    if (code !== 0) { creating=false; response.writeHead(500).end('Foundry could not create the signer.'); return }
-    try {
-      const keystore = JSON.parse(readFileSync(path,'utf8'))
-      chmodSync(path,0o600)
-      if (keystore.version !== 3 || !keystore.crypto?.ciphertext) throw Error('Missing Web3 encryption.')
-      const [{address:publicAddress}] = JSON.parse(identity)
-      const address = getAddress(publicAddress)
-      writeFileSync(path+'.address',address+'\n',{flag:'wx',mode:0o600})
+  try {
+    if (release) {
+      const deployment = data.get('deployment')
+      if (!deployment || deployment.includes('\0') || deployment === passphrase) throw Error('Use a distinct demo passphrase.')
+      assertKeystore(path)
+      const signature = await run('python3',['scripts/sign-release-challenge.py',path,challenge],{input:deployment})
+      const recovered = await recoverMessageAddress({message:challenge,signature})
+      if (recovered !== expected) throw Error('The deployment signature does not match the expected public address.')
+      const wallets = {deployment:recovered, holder:await createAccount(roles[0],passphrase), buyer:await createAccount(roles[1],passphrase)}
+      for (const [role,address] of Object.entries(wallets).filter(([role])=>role!=='deployment')) {
+        const signature = await run('python3',['scripts/sign-release-challenge.py',directory+'/lastdrop-'+role,challenge],{input:passphrase})
+        if (await recoverMessageAddress({message:challenge,signature}) !== address) throw Error('Demo signer verification failed.')
+      }
+      console.log(JSON.stringify({verified:true,...wallets}))
+      response.setHeader('Content-Type','text/plain; charset=utf-8')
+      response.end(Object.entries(wallets).map(([role,address])=>role+': '+address).join('\n'))
+    } else {
+      const address = await createAccount(account,passphrase)
       response.end('Public LastDrop deployment address: '+address)
       console.log(address)
-      server.close()
-    } catch {
-      response.writeHead(500).end('Could not validate the encrypted keystore.')
-      server.close()
     }
-  })
+    server.close()
+  } catch {
+    creating = false
+    response.writeHead(400).end('Local verification failed. Check the passphrases and use a different passphrase for the demo wallets, then go back and retry.')
+  }
+
 })
 const expiry = setTimeout(() => { if (!creating) server.close() }, 30 * 60 * 1000)
 expiry.unref()

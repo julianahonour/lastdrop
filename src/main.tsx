@@ -158,6 +158,8 @@ function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Addr
   return <Section title={'Day pass #' + id}><Query state={state}>{lot => {
     const active = lot.now < lot.expiry && lot.remaining > 0
     const movable = active && lot.transferable && lot.used < lot.limit
+    const transferStatus = lot.now >= lot.expiry ? 'Expired' : lot.remaining === 0 ? 'No days left'
+      : !lot.transferable ? 'Disabled by the original package' : 'Transfer limit reached for this issuance'
     const cap = Math.min(lot.remaining, lot.maximum)
     const selected = Math.min(quantity, cap)
     const owner = same(account,lot.owner)
@@ -168,7 +170,7 @@ function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Addr
       <dt>Original package</dt><dd>{lot.units} days</dd><dt>Outstanding across issuance</dt><dd>{lot.units-lot.redeemed} days</dd><dt>Policy version</dt><dd>Package #{String(lot.packageId)}</dd>
       <dt>Issued as</dt><dd>Root #{String(lot.root)}{lot.parent ? `, split from #${lot.parent}` : ''}</dd>
       <dt>Transfers used</dt><dd>{lot.used} of {lot.limit} across this issuance</dd>
-      <dt>Transfer eligibility</dt><dd>{movable ? `Up to ${cap} days per transfer` : 'Unavailable'}</dd>
+      <dt>Transfer eligibility</dt><dd>{movable ? `Up to ${cap} days per transfer` : transferStatus}</dd>
       <dt>Resale</dt><dd>{lot.resale ? `Allowed with a ${lot.feeBps/100}% merchant fee` : 'Disabled'}</dd>
       <dt>Recovery estimate</dt><dd>{lot.resale ? 'Depends on your offer and buyer acceptance' : 'Unavailable'}</dd></dl>
       <a href={'/activity?lot='+lot.id}>View recent pass history</a>
