@@ -1,0 +1,13 @@
+# Build status
+
+## Verified local and fork checkpoint
+
+- Phase 0: controlling directive preserved verbatim. Competition terms checked, multiple submissions unresolved. Market policy samples and competitor leads recorded. Public signed-free RPC reads verified Cerebr AND vectors at block 77680227.
+- Phases 1–3: immutable entitlement packages, partial transfer, owner-authorized redemption and atomic exact-token resale implemented. Foundry local unit, fuzz and root conservation tests, plus real TapeOut fork gating and rollback checks.
+- Phases 4–5: public tour, wallet, pass detail, merchant issuance, buyer link, redemption, activity and proof. Browser journey with three controlled wallets and desktop, tablet and mobile captures. The app uses React, Vite and viem.
+- Phase 6: read-only X Layer preflight generated exact unsigned NAND mint and circuit registration calldata. Public circuit, ledger, controlled receipts, and hosting remain pending.
+- Phases 7–8: [submission draft](SUBMISSION.md) and testing guide prepared. Live owner acceptance, final demo and submission are pending.
+
+Commands and evidence: [README](README.md) and [evidence](evidence). The block-pinned fork package is reproducible via `npm run test:fork`. Activity is a 100-block event window. There is no hosted indexer, merchant pilot, customer validation or independent audit. Target exclusions and security trade-offs are in [DECISIONS.md](DECISIONS.md) and [SECURITY.md](SECURITY.md).
+
+Resume at [DEPLOYMENT.md](DEPLOYMENT.md). Establish a dedicated secure signer and get permission for the current mint and circuit registration estimate, ledger deployment, controlled demo transactions and hosting. Organizer confirmation is needed before assuming independent Revora and LastDrop submissions are eligible.

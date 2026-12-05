@@ -1,0 +1,19 @@
+No files changed, compilation skipped
+
+Ran 1 test for contracts/test/LastDrop.t.sol:XLayerForkTest
+[FAIL: supply cap] testActualTapeOut() (gas: 98251)
+Logs:
+  NAND purchase value in wei: 5610000000000000
+  TapeOut registration value in wei: 1300000000000000
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 20.76s (15.67s CPU time)
+
+Ran 1 test suite in 21.31s (20.76s CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in contracts/test/LastDrop.t.sol:XLayerForkTest
+[FAIL: supply cap] testActualTapeOut() (gas: 98251)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

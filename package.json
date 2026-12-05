@@ -1,0 +1,32 @@
+{
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@foundry-rs/cast": "1.7.1",
+    "@foundry-rs/forge": "1.7.1",
+    "@playwright/test": "1.65.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "solc": "0.8.39",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "name": "lastdrop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:contracts": "forge test --no-match-contract XLayerForkTest",
+    "test:browser": "playwright test",
+    "contracts:abi": "forge build && node scripts/export-abi.mjs",
+    "test:fork": "forge test --fork-url https://rpc.xlayer.tech --fork-block-number 77680227 --match-contract XLayerForkTest -vv",
+    "rehearsal": "forge build && node scripts/local-rehearsal.mjs"
+  }
+}

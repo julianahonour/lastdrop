@@ -1,0 +1,39 @@
+{
+  "chainId": 196,
+  "blockNumber": "77680227",
+  "address": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "circuitId": "1",
+  "info": [
+    2,
+    1,
+    0,
+    2
+  ],
+  "factory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+  "transistors": "0x84b5a5c6fE305319458113b87c09a2A241427D2D",
+  "feeWei": "1300000000000000",
+  "netlist": "0x0000000300000200000004000004",
+  "netlistHash": "0x04669453a8027de5f595aa0edb7ecde0ceeeeb53fa00d00d726ee64082e46be3",
+  "processorCodeHash": "0x57aa306fd0be97087da3534e03398f5ff4efd533b5be4e45a405ce86fa6717d5",
+  "beacon": "0xf70d1ed4f62cf3780157b0b421b7e2f45bd0991c",
+  "implementation": "0x977f217887E085D298Cb3819cDAD5A0ee35F29B2",
+  "implementationCodeHash": "0x7a15c353205e5245f40f5f5524542a982a4bb3b9a28476e4f10845163f941b30",
+  "vectors": [
+    {
+      "input": "0x00",
+      "output": "0x00"
+    },
+    {
+      "input": "0x01",
+      "output": "0x00"
+    },
+    {
+      "input": "0x02",
+      "output": "0x00"
+    },
+    {
+      "input": "0x03",
+      "output": "0x01"
+    }
+  ]
+}

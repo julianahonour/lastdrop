@@ -1,0 +1,9 @@
+http://127.0.0.1:5173
+  REFLEX 44c :1 [1440px] hero ends at 707px of a 900px screen | fix: Fill the first screen with the visual or the headline, not with copy
+  REFLEX 79 :1 [1440px] 193px of nothing between the hero's last content (y 707) and the fold | fix: Centre the content in the screen and grow the visual or the head (layout.md § 6); never fill it with copy
+  WARN 58 :1 [1440px] 91 words on one screen (from y=1050) | fix: Close to the 80-word screen budget
+  WARN 77 :1 [1440px] 4 sections, hero and footer included | fix: A landing strip, not a page: six to nine sections, five on a thin prompt (layout.md § 3)
+src/main.tsx
+  WARN 70 :1 a script prints success ("ticket confirmed") with no request behind it | fix: No success state until the form posts somewhere; an empty data-endpoint and a handoff note
+  WARN F4 :50 two filled buttons side by side in the hero: "Open my wallet" and "Explore a pass" | fix: One filled primary per screen; the second action is outlined or a typographic link
+sloplint: 0 FAIL, 2 REFLEX, 4 WARN across 3 file(s) and 1 URL(s).

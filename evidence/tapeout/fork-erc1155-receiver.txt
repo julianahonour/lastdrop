@@ -1,0 +1,21 @@
+Compiling 1 files with Solc 0.8.28
+Solc 0.8.28 finished in 1.83s
+Compiler run successful!
+
+Ran 1 test for contracts/test/LastDrop.t.sol:XLayerForkTest
+[FAIL: custom error 0x57f447ce: 0000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e1496] testActualTapeOut() (gas: 145365)
+Logs:
+  NAND purchase value in wei: 50160000000000000
+  TapeOut registration value in wei: 1300000000000000
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 9.65s (9.65s CPU time)
+
+Ran 1 test suite in 10.75s (9.65s CPU time): 0 tests passed, 1 failed, 0 skipped (1 total tests)
+
+Failing tests:
+Encountered 1 failing test in contracts/test/LastDrop.t.sol:XLayerForkTest
+[FAIL: custom error 0x57f447ce: 0000000000000000000000007fa9385be102ac3eac297483dd6233d62b3e1496] testActualTapeOut() (gas: 145365)
+
+Encountered a total of 1 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test

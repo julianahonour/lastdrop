@@ -1,0 +1,104 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const rpc = 'http://127.0.0.1:18545'
+
+async function accounts(): Promise<string[]> {
+  const response = await fetch(rpc, {method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',method:'eth_accounts',params:[],id:1})})
+  return (await response.json()).result
+}
+
+async function useWallet(page:Page, account:string) {
+  await page.addInitScript(({account,rpc}) => {
+    Object.defineProperty(window,'ethereum',{value:{
+      on() {}, removeListener() {},
+      async request({method,params=[]}:{method:string;params:unknown[]}) {
+        if (method === 'eth_accounts' || method === 'eth_requestAccounts') return [account]
+        const response=await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})})
+        const result=await response.json()
+        if (result.error) throw Object.assign(Error(result.error.message),{code:result.error.code})
+        return result.result
+      },
+    }})
+  },{account,rpc})
+}
+
+function localDate(offsetDays:number) {
+  return new Date(Date.now()+offsetDays*86400000).toISOString().slice(0,16)
+}
+
+test('local merchant, customer and recipient complete the 3-of-6 journey',async ({browser})=>{
+  const [merchant,seller,buyer]=await accounts()
+  const operator=await browser.newPage({timezoneId:'UTC'})
+  const holder=await browser.newPage({timezoneId:'UTC'})
+  const recipient=await browser.newPage({timezoneId:'UTC'})
+  await Promise.all([useWallet(operator,merchant),useWallet(holder,seller),useWallet(recipient,buyer)])
+  await operator.goto('/merchant')
+  await operator.getByLabel('Public merchant name').fill('Desk House')
+  await operator.getByRole('button',{name:'Register merchant'}).click()
+  await expect(operator.getByText('Signed in as')).toBeVisible()
+  await operator.getByLabel('Public service name').fill('Desk day')
+  await operator.getByRole('button',{name:'Define service'}).click()
+  await expect(operator.getByText('Service #1 created.')).toBeVisible()
+  await operator.getByLabel('Service ID').fill('1')
+  await operator.getByLabel('Original expiry').fill(localDate(10))
+  await operator.getByRole('button',{name:'Create package'}).click()
+  await expect(operator.getByText('Package #1 created.')).toBeVisible()
+  await operator.getByLabel('Package ID',{exact:true}).fill('1')
+  await operator.getByLabel('Customer wallet').fill(seller)
+  await operator.getByRole('button',{name:'Issue package'}).click()
+  await expect(operator.getByRole('link',{name:'Open confirmed record'})).toHaveAttribute('href','/passes/1')
+  await holder.goto('/wallet')
+  await holder.getByRole('link',{name:'View pass #1'}).click()
+  await holder.getByRole('spinbutton',{name:'Days to redeem'}).fill('4')
+  await holder.getByRole('button',{name:'Request redemption'}).click()
+  await expect(holder.getByRole('link',{name:'Open confirmed record'})).toHaveAttribute('href','/redeem?request=1')
+  await operator.goto('/redeem?request=1')
+  await operator.getByRole('button',{name:'Confirm redemption'}).click()
+  await expect(operator.getByText('Transaction confirmed.')).toBeVisible()
+  await holder.reload()
+  await expect(holder.getByRole('img',{name:'4 used or moved, 5 retained, 1 selected'})).toBeVisible()
+  await holder.getByRole('slider',{name:'Days to transfer'}).focus()
+  await holder.keyboard.press('ArrowRight')
+  await holder.keyboard.press('ArrowRight')
+  await expect(holder.getByText('You keep 3. The recipient gets 3.')).toBeVisible()
+  await holder.getByLabel('Recipient wallet').fill(buyer)
+  await holder.getByRole('button',{name:'Transfer days'}).click()
+  await expect(holder.getByRole('link',{name:'Open confirmed record'})).toHaveAttribute('href','/passes/2')
+  await expect(holder.getByRole('img',{name:'7 used or moved, 0 retained, 3 selected'})).toBeVisible()
+  await recipient.goto('/passes/2')
+  await expect(recipient.getByText('Root #1, split from #1')).toBeVisible()
+  await recipient.getByRole('spinbutton',{name:'Days to redeem'}).fill('1')
+  await recipient.getByRole('button',{name:'Request redemption'}).click()
+  await expect(recipient.getByRole('link',{name:'Open confirmed record'})).toHaveAttribute('href','/redeem?request=2')
+  await operator.goto('/redeem?request=2')
+  await operator.getByRole('button',{name:'Confirm redemption'}).click()
+  await expect(operator.getByText('Transaction confirmed.')).toBeVisible()
+  await recipient.reload()
+  await expect(recipient.locator('.balance strong')).toHaveText('2')
+  await operator.goto('/activity')
+  await expect(operator.getByRole('listitem').filter({hasText:'Moved'})).toHaveCount(1)
+  await expect(operator.getByRole('listitem').filter({hasText:'Redeemed'})).toHaveCount(2)
+})
+
+for (const [label,width,height] of [['desktop',1440,900],['tablet',768,1024],['mobile',390,844]] as const) {
+  test(`public experience is usable on ${label}`, async({page})=>{
+    await page.setViewportSize({width,height})
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.goto('/')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(page.getByRole('heading',{name:'Good days don’t go to waste.'})).toBeVisible()
+    await page.screenshot({path:`evidence/visual/landing-${label}.png`,fullPage:true})
+    await page.getByRole('link',{name:'Explore a pass'}).click()
+    await page.getByRole('slider',{name:'Days to pass on'}).focus()
+    await page.keyboard.press('End')
+    await expect(page.getByText('You keep 0. The recipient gets 6')).toBeVisible()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    expect(await page.locator('html').evaluate(element=>getComputedStyle(element).scrollBehavior)).toBe('auto')
+    await page.getByRole('link',{name:'View technical proof'}).click()
+    await expect(page.getByRole('heading',{name:'Public X Layer read'})).toBeVisible()
+  })
+}
