@@ -23,3 +23,7 @@ Both RPCs simulated ledger creation with circuit 24 at 2,981,409 gas. Batch 2 an
 ## Mainnet ledger checkpoint
 
 Ledger and policy adapter deployed at X Layer block 77797355. Both official RPCs verified receipt, bytecode, circuit configuration, allow and deny results, native USDC configuration and per-wallet balances. OKLink verified both Solidity sources. Vercel has the receipt-derived ledger address and deployment block. Mainnet customer transactions and site publication await separate approvals. [Ledger evidence](evidence/tapeout/mainnet-ledger.json)
+
+## Batch 3 recovery checkpoint
+
+At X Layer block 77798279 both official RPCs confirmed exactly three successful release transactions. No ledger logs were found from deployment through that block. The operator, seller and buyer latest and pending nonces were 3, 0 and 0, and balances were unchanged from Batch 2. The checkout contained no Batch 3 journal or summary. The first merchant registration call estimated at 47,660 gas on both RPCs. The held balance and the existing approval cover the planned batch. Capture the signing terminal's public output before diagnosing any local failure. [Receipt and recovery evidence](evidence/tapeout/mainnet-batch3-recovery.json)

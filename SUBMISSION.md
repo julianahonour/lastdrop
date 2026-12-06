@@ -33,3 +33,7 @@ Before finalizing, confirm organizer rules and multiple-entry eligibility, autho
 The expanded [22-step fork rehearsal](evidence/tapeout/fork-expanded-receipts.json) covers prepaid recovery, a separate no-payment gift and merchant policy protection. Public exploration includes `/cases`, `/activity` and `/proof`. Mainnet samples and the Vercel URL remain pending. [Vercel release](docs/VERCEL.md)
 
 Mainnet NAND preparation succeeded at X Layer block 77746514. This is a TapeOut setup receipt. Registration and application receipts remain pending. [Verified mint](evidence/tapeout/mainnet-mint.json)
+
+## Current release evidence
+
+Confirmed mainnet stages are the NAND mint, circuit 24 registration and ledger deployment. Both contract sources passed OKLink verification. The three customer cases, including the 0.405/0.045 USDC split, remain verified on a fork. At the mainnet recovery checkpoint there were no customer ledger logs. [Mainnet receipt index](evidence/tapeout/mainnet-batch3-recovery.json) · [Fork cases](evidence/tapeout/fork-mainnet-journeys.json) · [Browser QA](docs/VISUAL-QA.md) · [Vercel configuration](docs/VERCEL.md)

@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://rpc.xlayer.tech",
+    "checkpoint": "77798279",
+    "blockHash": "0x401148d19222b8582a3079b7e0f80dd1553b7b22db29a463f94930ba6476619b",
+    "logs": 0,
+    "gas": "47660",
+    "price": "20000001",
+    "estimatedOkb": "0.00000095320004766",
+    "receipts": [
+      {
+        "hash": "0x652e3cd6d72fdb3372ed1b5b50617ab808f6d6583cf78d2050642ab598b3761d",
+        "block": "77746514",
+        "status": "success"
+      },
+      {
+        "hash": "0xac00fea640c0b61a21f9a734759896f99a395f5e3adf4595373e60cee7164691",
+        "block": "77796449",
+        "status": "success"
+      },
+      {
+        "hash": "0x7bceeff211fd5a0bc174756d0bbde0b2a8beed397bbe0b13af8b1e44208b5bac",
+        "block": "77797355",
+        "status": "success"
+      }
+    ]
+  },
+  {
+    "url": "https://xlayerrpc.okx.com",
+    "checkpoint": "77798279",
+    "blockHash": "0x401148d19222b8582a3079b7e0f80dd1553b7b22db29a463f94930ba6476619b",
+    "logs": 0,
+    "gas": "47660",
+    "price": "20000001",
+    "estimatedOkb": "0.00000095320004766",
+    "receipts": [
+      {
+        "hash": "0x652e3cd6d72fdb3372ed1b5b50617ab808f6d6583cf78d2050642ab598b3761d",
+        "block": "77746514",
+        "status": "success"
+      },
+      {
+        "hash": "0xac00fea640c0b61a21f9a734759896f99a395f5e3adf4595373e60cee7164691",
+        "block": "77796449",
+        "status": "success"
+      },
+      {
+        "hash": "0x7bceeff211fd5a0bc174756d0bbde0b2a8beed397bbe0b13af8b1e44208b5bac",
+        "block": "77797355",
+        "status": "success"
+      }
+    ]
+  }
+]
