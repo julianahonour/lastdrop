@@ -10,7 +10,9 @@ LastDrop is a Vite static application. Use project `lastdrop`, repository `julia
 | `VITE_RPC_URL` | `https://rpc.xlayer.tech` |
 | `VITE_LEDGER_ADDRESS` | `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` |
 | `VITE_LEDGER_DEPLOYMENT_BLOCK` | `77797355` |
-| `VITE_VERIFIED_CASES` | Optional JSON object described in the [case manifest reference](RENDER.md#dashboard-settings-after-approval). Provide only verified mainnet hashes. |
+| `VITE_VERIFIED_CASES` | [Verified case manifest](../evidence/tapeout/mainnet-case-manifest.json) as compact JSON |
+| `VITE_VERIFIED_CASE_START_BLOCK` | `77800745` |
+| `VITE_VERIFIED_CASE_BLOCK` | `77800872` |
 | `VERCEL_GIT_COMMIT_SHA` | Vercel system variable for Git builds, with system variables exposed |
 | `LASTDROP_BUILD_COMMIT` | Full checked-out Git SHA for local prebuilt packaging |
 
@@ -22,6 +24,12 @@ To keep local signer tooling outside Vercel's upload, publish a prebuilt artifac
 
 ```sh
 npm ci --include=dev
+export LASTDROP_BUILD_COMMIT="$(git rev-parse HEAD)"
+export VITE_CHAIN_ID=196 VITE_RPC_URL=https://rpc.xlayer.tech
+export VITE_LEDGER_ADDRESS=0x57A7885A4E35449a08f257beEF27EC2501BcBc2d
+export VITE_LEDGER_DEPLOYMENT_BLOCK=77797355
+export VITE_VERIFIED_CASE_START_BLOCK=77800745 VITE_VERIFIED_CASE_BLOCK=77800872
+export VITE_VERIFIED_CASES="$(node -p "JSON.stringify(require('./evidence/tapeout/mainnet-case-manifest.json'))")"
 npm run build:vercel
 node scripts/package-vercel.mjs /tmp/lastdrop-approved-vercel
 ```

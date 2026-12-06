@@ -7,7 +7,7 @@ export const chain = defineChain({
   id: chainId, name: chainId === 196 ? 'X Layer' : 'Local rehearsal',
   nativeCurrency: { name: chainId === 196 ? 'OKB' : 'Test ether', symbol: chainId === 196 ? 'OKB' : 'ETH', decimals: 18 },
   rpcUrls: { default: { http: [rpc] } },
-  ...(chainId === 196 ? { blockExplorers: { default: { name: 'X Layer Explorer', url: 'https://www.okx.com/web3/explorer/xlayer' } } } : {}),
+  ...(chainId === 196 ? { blockExplorers: { default: { name: 'X Layer Explorer', url: 'https://www.oklink.com/x-layer/evm' } } } : {}),
 })
 
 const configured = import.meta.env.VITE_LEDGER_ADDRESS || ''

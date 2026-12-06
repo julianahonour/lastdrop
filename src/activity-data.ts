@@ -100,15 +100,18 @@ async function canonical(blockNumber:bigint,hash:Hash) {
   if ((await reader.getBlock({blockNumber})).hash !== hash) throw Error('The chain reorganized while loading. Refresh to try again.')
 }
 
-export async function activityPage(through:string, lot:string) {
+export async function activityPage(through:string, lot:string, releaseStart?:bigint) {
   const anchor = await activityAnchor()
   if (anchor.confirmed < anchor.start) return {items:[],head:anchor.head}
   const requested = /^\d{1,18}$/.test(through) ? BigInt(through) : anchor.confirmed
   const to = requested < anchor.confirmed ? requested : anchor.confirmed
   if (to < anchor.start) return {items:[],head:anchor.head}
-  const from = to-anchor.start < WINDOW ? anchor.start : to-WINDOW+1n
+  const from = releaseStart !== undefined && releaseStart >= anchor.start && releaseStart <= to && to-releaseStart<2n*WINDOW
+    ? releaseStart : to-anchor.start < WINDOW ? anchor.start : to-WINDOW+1n
   const hash=(await reader.getBlock({blockNumber:to})).hash
-  const rows = await logs(from,to)
+  const firstEnd = from+WINDOW-1n < to ? from+WINDOW-1n : to
+  const rows = await logs(from,firstEnd)
+  if(firstEnd<to) rows.push(...await logs(firstEnd+1n,to))
   const items = await timestamps(rows.filter(row=>!lot || row.related.some(id=>String(id)===lot)).reverse())
   await canonical(to,hash)
   return {items,from,to,head:anchor.head,earlier:from>anchor.start ? from-1n : undefined}
@@ -131,15 +134,18 @@ async function rootBalances(blockNumber:bigint) {
   return {issued,redeemed}
 }
 
-export async function activityMetrics() {
+export async function activityMetrics(release?:{from:bigint; through:bigint}) {
   const anchor = await activityAnchor()
   if (anchor.confirmed < anchor.start) return null
-  const fullHistory=anchor.confirmed-anchor.start+1n<=MAX_HISTORY
-  const from=fullHistory ? anchor.start : anchor.confirmed-WINDOW+1n
+  const historical = !!release && release.from >= anchor.start && release.through <= anchor.confirmed
+    && release.through >= release.from && release.through-release.from<2n*WINDOW
+  const through = historical ? release.through : anchor.confirmed
+  const fullHistory = !historical && through-anchor.start+1n<=MAX_HISTORY
+  const from = historical ? release.from : fullHistory ? anchor.start : through-WINDOW+1n
+  const hash = historical ? (await reader.getBlock({blockNumber:through})).hash : anchor.hash
   const rows:ActivityItem[] = []
-  for(let block=from; block<=anchor.confirmed; block+=WINDOW*4n) {
-    const starts = [block,block+WINDOW,block+WINDOW*2n,block+WINDOW*3n].filter(start=>start<=anchor.confirmed)
-    rows.push(...(await Promise.all(starts.map(start=>logs(start,start+WINDOW-1n<anchor.confirmed ? start+WINDOW-1n : anchor.confirmed)))).flat())
+  for(let block=from; block<=through; block+=WINDOW) {
+    rows.push(...await logs(block,block+WINDOW-1n<through ? block+WINDOW-1n : through))
   }
   const total = {issued:0n,redeemed:0n,transferred:0n,resold:0n,gross:0n,fee:0n}
   for(const row of rows) {
@@ -147,10 +153,10 @@ export async function activityMetrics() {
     total.gross+=row.gross ?? 0n
     total.fee+=row.fee ?? 0n
   }
-  const balances=fullHistory ? {issued:total.issued,redeemed:total.redeemed} : await rootBalances(anchor.confirmed)
-  await canonical(anchor.confirmed,anchor.hash)
+  const balances=fullHistory ? {issued:total.issued,redeemed:total.redeemed} : await rootBalances(through)
+  await canonical(through,hash)
   const customer = rows.filter(row=>row.metric || ['Resale offered','Offer canceled','Redemption requested','Redemption canceled'].includes(row.title))
-  return {...total,balances,fullHistory,from,through:anchor.confirmed,customerTransactions:new Set(customer.map(row=>row.hash)).size}
+  return {...total,balances,fullHistory,historical,from,through,customerTransactions:new Set(customer.map(row=>row.hash)).size}
 }
 
 export async function caseReceipts(hashes:Hash[]) {

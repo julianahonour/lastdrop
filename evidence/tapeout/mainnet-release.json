@@ -1,0 +1,673 @@
+{
+  "chainId": 196,
+  "ledger": "0x57A7885A4E35449a08f257beEF27EC2501BcBc2d",
+  "adapter": "0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967",
+  "processor": "0x7335a50819d44402e3D5E00239bBB80A13E7308F",
+  "circuitId": 24,
+  "netlistHash": "0x74c60980dd72a8555fcefa863f60058b4ea7f6ee357ad9a3f8a9d9712c5133f0",
+  "deploymentBlock": "77797355",
+  "rpcs": [
+    "https://rpc.xlayer.tech",
+    "https://xlayerrpc.okx.com"
+  ],
+  "snapshot": "77801445",
+  "cumulativeOkb": "0.002192080151604007",
+  "batchOkb": "0.000138749166937458",
+  "remainingOkb": "0.000307919848395993",
+  "settlement": {
+    "buyer": "0.45",
+    "holder": "0.405",
+    "merchant": "0.045",
+    "token": "0xB6CEceAB302E2E4948951eE7843FC24E92933061"
+  },
+  "cases": {
+    "recovery": {
+      "rootId": "1",
+      "transactions": [
+        "0x410345653673ddd0634caa7259f10532428758a1d5dc5efd841b1452b4808e2a",
+        "0x7971c04f6dc0a2b09aca9783f0c0cd1ee17e49f35ef419d33281a664c6d0d08d",
+        "0x5f7ce01972ae5217dac8f3220a5c146f6ea0e1f916a2abaaf34264076d7e9e78",
+        "0x0cb68935aa33a4334cbd2185dd5921cf5ad61bb8150e379d526ffdce8ca773aa",
+        "0x174713a636b6354bd93ebe7d0f20421bb9d755acdc520a2c71b2a3ed7e25e326",
+        "0x990eae865be66afed4b9045616d8fc86d92731772c60f3a6fc6fc1e236fe10b7",
+        "0xfc1ce18559b91d6cabe07ecfc47c4d054ef8bb064d917cef088cbb606883b748",
+        "0xfe968c6396c66634926f951eaf2eb3938573fcf0a2da52406d1ff0394db0919b",
+        "0x103563ed56daaff2031938d6777a0a9f215241108ed42c76792050035ae51640",
+        "0x45d5ef302e5a76910b29f34aaded51418ba2b1a03b721b56e452359f2c17fb37",
+        "0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930",
+        "0xb9cb8658ec1d38086f8caadfedc8355300e975b7584d3b288414c94fdcbfcb8e",
+        "0x5277aae07a010f60db9b9783008ac2c6e7625e408800e6f3dff596a6086f01f3"
+      ]
+    },
+    "gift": {
+      "rootId": "4",
+      "transactions": [
+        "0x1a1128aa51ec8c6a5f8e16502995713601dd2a3cd1381b74c5eb8046f22d8a32",
+        "0x1378095b0281d9d0e5fe654055cf8ff45f95194aec2cb9e9b0c028c3e5689f6b",
+        "0x503a3a7900671f504b16b7532f57593f37edcc6e3dc57f44261c44a08bdcd012",
+        "0xfb5046f5baf8208e52aee71967007bcf285fa67b1aaade4de6ac6635085249a6",
+        "0x79f0fa8a6c88e3bb42fea843346a17c0421c207ff9c17dfadb2ab1aa70ea3fae"
+      ]
+    },
+    "protection": {
+      "transactions": [
+        "0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930",
+        "0x503a3a7900671f504b16b7532f57593f37edcc6e3dc57f44261c44a08bdcd012"
+      ]
+    }
+  },
+  "snapshotHash": "0x5c514b8ad7fb08062068c8d7ebd10e27ff196706541eb141c0ed9e953ea810f5",
+  "receipts": [
+    {
+      "name": "mint",
+      "hash": "0x652e3cd6d72fdb3372ed1b5b50617ab808f6d6583cf78d2050642ab598b3761d",
+      "block": "77746514",
+      "blockHash": "0x24b312651b46ecfbd52edaf46d83233537678632af0b9486e54fe8824e052bc9",
+      "timestamp": "1796515550",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0xe45d5a9b01582204f597eb0be44d6e0a335ca6db",
+      "status": "success",
+      "gasUsed": "83611",
+      "okb": "0.000661672220083611",
+      "cost": "661672220083611",
+      "events": []
+    },
+    {
+      "name": "register",
+      "hash": "0xac00fea640c0b61a21f9a734759896f99a395f5e3adf4595373e60cee7164691",
+      "block": "77796449",
+      "blockHash": "0x1f2eef59ffdc006c42c7398ab60b0858a69a9d0356d135af41be29c2a1228b75",
+      "timestamp": "1796565485",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x7335a50819d44402e3d5e00239bbb80a13e7308f",
+      "status": "success",
+      "gasUsed": "1626163",
+      "okb": "0.001332523261626163",
+      "cost": "1332523261626163",
+      "events": []
+    },
+    {
+      "name": "deploy",
+      "hash": "0x7bceeff211fd5a0bc174756d0bbde0b2a8beed397bbe0b13af8b1e44208b5bac",
+      "block": "77797355",
+      "blockHash": "0xa1f2879006bb128af2fd6bf5dab78d98475c9451a7096b53d97feafc329c65ed",
+      "timestamp": "1796566391",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": null,
+      "status": "success",
+      "gasUsed": "2956775",
+      "okb": "0.000059135502956775",
+      "cost": "59135502956775",
+      "events": []
+    },
+    {
+      "name": "merchant",
+      "hash": "0x410345653673ddd0634caa7259f10532428758a1d5dc5efd841b1452b4808e2a",
+      "block": "77800745",
+      "blockHash": "0x97fcaa3461770eca403f1e977fb7f7bc44b8a78206995d1421c7a7d9d8c36a97",
+      "timestamp": "1796569781",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "47276",
+      "okb": "0.000000945520047276",
+      "cost": "945520047276",
+      "events": [
+        {
+          "eventName": "MerchantRegistered",
+          "args": {
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "name": "LastDrop controlled demo"
+          }
+        }
+      ]
+    },
+    {
+      "name": "service",
+      "hash": "0x7971c04f6dc0a2b09aca9783f0c0cd1ee17e49f35ef419d33281a664c6d0d08d",
+      "block": "77800751",
+      "blockHash": "0xd6cb3929c30a196798a6f920cd6818d8dd2103bed1a7a9101d3728223e0165dd",
+      "timestamp": "1796569787",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "93315",
+      "okb": "0.000001866300093315",
+      "cost": "1866300093315",
+      "events": [
+        {
+          "eventName": "ServiceCreated",
+          "args": {
+            "serviceId": "1",
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426"
+          }
+        }
+      ]
+    },
+    {
+      "name": "package-10",
+      "hash": "0x5f7ce01972ae5217dac8f3220a5c146f6ea0e1f916a2abaaf34264076d7e9e78",
+      "block": "77800756",
+      "blockHash": "0x07831a37c7e76facceb5c98abbfab8e896b2d7da58799ba149a4f354ae2383f3",
+      "timestamp": "1796569792",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "97221",
+      "okb": "0.000001944420097221",
+      "cost": "1944420097221",
+      "events": [
+        {
+          "eventName": "PackageCreated",
+          "args": {
+            "packageId": "1",
+            "serviceId": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue-10",
+      "hash": "0x0cb68935aa33a4334cbd2185dd5921cf5ad61bb8150e379d526ffdce8ca773aa",
+      "block": "77800765",
+      "blockHash": "0x4df13767729e907e7159da70f0fcce066d9bf7ff32b708a478242c4486b38c1a",
+      "timestamp": "1796569801",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "188924",
+      "okb": "0.000003778480188924",
+      "cost": "3778480188924",
+      "events": [
+        {
+          "eventName": "Issued",
+          "args": {
+            "lotId": "1",
+            "packageId": "1",
+            "owner": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+            "units": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "request-4",
+      "hash": "0x174713a636b6354bd93ebe7d0f20421bb9d755acdc520a2c71b2a3ed7e25e326",
+      "block": "77800771",
+      "blockHash": "0x726c9b7ee5c8b360ed611df8a9e7602e82010da783e881ef91b835684d4c44fa",
+      "timestamp": "1796569807",
+      "from": "0x9f543006fe7f1e38af4117692768a21ff40c87d9",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "99417",
+      "okb": "0.000001988340099417",
+      "cost": "1988340099417",
+      "events": [
+        {
+          "eventName": "RedemptionRequested",
+          "args": {
+            "requestId": "1",
+            "lotId": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "redeem-4",
+      "hash": "0x990eae865be66afed4b9045616d8fc86d92731772c60f3a6fc6fc1e236fe10b7",
+      "block": "77800777",
+      "blockHash": "0x9e3381d39e6311868ff19f1f8ebcf55d8bc62a05b0cae62625b339533eaaa56a",
+      "timestamp": "1796569813",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "72971",
+      "okb": "0.000001459420072971",
+      "cost": "1459420072971",
+      "events": [
+        {
+          "eventName": "Redeemed",
+          "args": {
+            "requestId": "1",
+            "lotId": "1",
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "units": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "transfer-3",
+      "hash": "0xfc1ce18559b91d6cabe07ecfc47c4d054ef8bb064d917cef088cbb606883b748",
+      "block": "77800782",
+      "blockHash": "0x1ad38074791f671924d6484304a572bb192416a5a2ffc36fb4359fa450194b5b",
+      "timestamp": "1796569818",
+      "from": "0x9f543006fe7f1e38af4117692768a21ff40c87d9",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "1399816",
+      "okb": "0.000027996321399816",
+      "cost": "27996321399816",
+      "events": [
+        {
+          "eventName": "Moved",
+          "args": {
+            "source": "1",
+            "destination": "2",
+            "recipient": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "units": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "request-direct",
+      "hash": "0xfe968c6396c66634926f951eaf2eb3938573fcf0a2da52406d1ff0394db0919b",
+      "block": "77800788",
+      "blockHash": "0xc90470f9c6a473f57d6c0a6a42692a00b5c87fedaa88110f1388c04265ff4554",
+      "timestamp": "1796569824",
+      "from": "0x32d29d8acfe73e66db6cb9f893900b5c45a56da6",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "82317",
+      "okb": "0.000001646340082317",
+      "cost": "1646340082317",
+      "events": [
+        {
+          "eventName": "RedemptionRequested",
+          "args": {
+            "requestId": "2",
+            "lotId": "2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "redeem-direct",
+      "hash": "0x103563ed56daaff2031938d6777a0a9f215241108ed42c76792050035ae51640",
+      "block": "77800795",
+      "blockHash": "0xb8e18e5b6fff9a621cf2373711e01fca76bef9e2f6ccbd71cc58250e815d3fbf",
+      "timestamp": "1796569831",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "55871",
+      "okb": "0.000001117420055871",
+      "cost": "1117420055871",
+      "events": [
+        {
+          "eventName": "Redeemed",
+          "args": {
+            "requestId": "2",
+            "lotId": "2",
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "units": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "offer",
+      "hash": "0x45d5ef302e5a76910b29f34aaded51418ba2b1a03b721b56e452359f2c17fb37",
+      "block": "77800804",
+      "blockHash": "0x8b6490434f2d4f1ef537ef364cabc0e1e4f23b33db97e87ba71729b78f633c51",
+      "timestamp": "1796569840",
+      "from": "0x9f543006fe7f1e38af4117692768a21ff40c87d9",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "1342385",
+      "okb": "0.000026847701342385",
+      "cost": "26847701342385",
+      "events": [
+        {
+          "eventName": "OfferCreated",
+          "args": {
+            "offerId": "1",
+            "lotId": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "approve",
+      "hash": "0xb02ef808f565de9f2f3931ec1ece2ede9ec9994bf96314ab8aae788eb05438f1",
+      "block": "77800812",
+      "blockHash": "0x11db3f8fae74964e69eb646433a7a68e54f1934dd3f0171a929bf767da22d8b8",
+      "timestamp": "1796569848",
+      "from": "0x32d29d8acfe73e66db6cb9f893900b5c45a56da6",
+      "to": "0xb6ceceab302e2e4948951ee7843fc24e92933061",
+      "status": "success",
+      "gasUsed": "55437",
+      "okb": "0.000001108740055437",
+      "cost": "1108740055437",
+      "events": [
+        {
+          "eventName": "Approval",
+          "args": {
+            "owner": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "spender": "0x57A7885A4E35449a08f257beEF27EC2501BcBc2d",
+            "value": "450000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "accept",
+      "hash": "0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930",
+      "block": "77800821",
+      "blockHash": "0x76c8530a32556af05b814de37b33757584ed642e4ae5e2bb3bb0ad3bbf09bbe0",
+      "timestamp": "1796569857",
+      "from": "0x32d29d8acfe73e66db6cb9f893900b5c45a56da6",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "1491787",
+      "okb": "0.000029835741491787",
+      "cost": "29835741491787",
+      "events": [
+        {
+          "eventName": "Moved",
+          "args": {
+            "source": "1",
+            "destination": "3",
+            "recipient": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "units": 3
+          }
+        },
+        {
+          "eventName": "Sold",
+          "args": {
+            "offerId": "1",
+            "lotId": "3",
+            "buyer": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "price": "450000",
+            "merchantFee": "45000"
+          }
+        },
+        {
+          "eventName": "Transfer",
+          "args": {
+            "from": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "to": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+            "value": "405000"
+          }
+        },
+        {
+          "eventName": "Transfer",
+          "args": {
+            "from": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "to": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "value": "45000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "request-purchased",
+      "hash": "0xb9cb8658ec1d38086f8caadfedc8355300e975b7584d3b288414c94fdcbfcb8e",
+      "block": "77800829",
+      "blockHash": "0x6179b9144c194fb39f0551d8037c1aecc4f67998e0022a06ba26824b81fcff9c",
+      "timestamp": "1796569865",
+      "from": "0x32d29d8acfe73e66db6cb9f893900b5c45a56da6",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "82317",
+      "okb": "0.000001646340082317",
+      "cost": "1646340082317",
+      "events": [
+        {
+          "eventName": "RedemptionRequested",
+          "args": {
+            "requestId": "3",
+            "lotId": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "redeem-purchased",
+      "hash": "0x5277aae07a010f60db9b9783008ac2c6e7625e408800e6f3dff596a6086f01f3",
+      "block": "77800835",
+      "blockHash": "0x086bea2e3cad17a4ad3462fa3e98f6756badac37b22ec8c8f7ffdc29b3668ef3",
+      "timestamp": "1796569871",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "55871",
+      "okb": "0.000001117420055871",
+      "cost": "1117420055871",
+      "events": [
+        {
+          "eventName": "Redeemed",
+          "args": {
+            "requestId": "3",
+            "lotId": "3",
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "units": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "package-5",
+      "hash": "0x1a1128aa51ec8c6a5f8e16502995713601dd2a3cd1381b74c5eb8046f22d8a32",
+      "block": "77800843",
+      "blockHash": "0x0c304f135f3c88d6667fb61156d1f7a2d8f9fa5bfd554b5607371a55dc0bd595",
+      "timestamp": "1796569879",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "80052",
+      "okb": "0.000001601040080052",
+      "cost": "1601040080052",
+      "events": [
+        {
+          "eventName": "PackageCreated",
+          "args": {
+            "packageId": "2",
+            "serviceId": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue-5",
+      "hash": "0x1378095b0281d9d0e5fe654055cf8ff45f95194aec2cb9e9b0c028c3e5689f6b",
+      "block": "77800848",
+      "blockHash": "0x8d0b0d01d40ca01a1b83d1e9f67ea6534bb2ede928175e4bb30c6e829a1f533f",
+      "timestamp": "1796569884",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "154724",
+      "okb": "0.000003094480154724",
+      "cost": "3094480154724",
+      "events": [
+        {
+          "eventName": "Issued",
+          "args": {
+            "lotId": "4",
+            "packageId": "2",
+            "owner": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+            "units": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "gift-2",
+      "hash": "0x503a3a7900671f504b16b7532f57593f37edcc6e3dc57f44261c44a08bdcd012",
+      "block": "77800856",
+      "blockHash": "0xb9e6497b52586537bbc71a96ae4448b3235bda7e31cd53ffc6566eb88cb88b34",
+      "timestamp": "1796569892",
+      "from": "0x9f543006fe7f1e38af4117692768a21ff40c87d9",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "1399569",
+      "okb": "0.000027991381399569",
+      "cost": "27991381399569",
+      "events": [
+        {
+          "eventName": "Moved",
+          "args": {
+            "source": "4",
+            "destination": "5",
+            "recipient": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+            "units": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "request-gift",
+      "hash": "0xfb5046f5baf8208e52aee71967007bcf285fa67b1aaade4de6ac6635085249a6",
+      "block": "77800866",
+      "blockHash": "0x7bece6be9d2a6a4f39b9bcf98928a53d837bb268907185065feebc6d6bd8492c",
+      "timestamp": "1796569902",
+      "from": "0x32d29d8acfe73e66db6cb9f893900b5c45a56da6",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "82317",
+      "okb": "0.000001646340082317",
+      "cost": "1646340082317",
+      "events": [
+        {
+          "eventName": "RedemptionRequested",
+          "args": {
+            "requestId": "4",
+            "lotId": "5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "redeem-gift",
+      "hash": "0x79f0fa8a6c88e3bb42fea843346a17c0421c207ff9c17dfadb2ab1aa70ea3fae",
+      "block": "77800872",
+      "blockHash": "0xa34b318f279cbf0948ec48269daa7f0c3c3d64b84169fe574686c27ef7c5f904",
+      "timestamp": "1796569908",
+      "from": "0x2dfa9a152f2c9441e96ed5307733f717e3165426",
+      "to": "0x57a7885a4e35449a08f257beef27ec2501bcbc2d",
+      "status": "success",
+      "gasUsed": "55871",
+      "okb": "0.000001117420055871",
+      "cost": "1117420055871",
+      "events": [
+        {
+          "eventName": "Redeemed",
+          "args": {
+            "requestId": "4",
+            "lotId": "5",
+            "merchant": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+            "units": 1
+          }
+        }
+      ]
+    }
+  ],
+  "wallets": [
+    {
+      "role": "operator",
+      "address": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+      "okb": "0.000128627094431355",
+      "usdc": "0.045",
+      "nonce": 13
+    },
+    {
+      "role": "holder",
+      "address": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+      "okb": "0.000095176255758813",
+      "usdc": "0.405",
+      "nonce": 4
+    },
+    {
+      "role": "recipient",
+      "address": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+      "okb": "0.000114116498205825",
+      "usdc": "0.011324",
+      "nonce": 5
+    }
+  ],
+  "lots": [
+    {
+      "rootId": "1",
+      "packageId": "1",
+      "issued": 10,
+      "redeemed": 6,
+      "expiry": "1796828973",
+      "terms": [
+        "1",
+        "1796828973",
+        10,
+        6,
+        1000,
+        2,
+        true,
+        true
+      ],
+      "balances": [
+        0,
+        2,
+        2
+      ]
+    },
+    {
+      "rootId": "4",
+      "packageId": "2",
+      "issued": 5,
+      "redeemed": 1,
+      "expiry": "1796828973",
+      "terms": [
+        "1",
+        "1796828973",
+        5,
+        2,
+        0,
+        1,
+        true,
+        false
+      ],
+      "balances": [
+        3,
+        1
+      ]
+    }
+  ],
+  "policyChecks": [
+    {
+      "label": "Insufficient balance",
+      "block": "77800795",
+      "error": "PolicyDenied",
+      "execution": "mainnet read-only"
+    },
+    {
+      "label": "Restricted buyer",
+      "block": "77800804",
+      "error": "Unauthorized",
+      "execution": "mainnet read-only"
+    },
+    {
+      "label": "Transfer budget exhausted",
+      "block": "77800821",
+      "error": "PolicyDenied",
+      "execution": "mainnet read-only"
+    },
+    {
+      "label": "Double redemption",
+      "block": "77800835",
+      "error": "Invalid",
+      "execution": "mainnet read-only"
+    },
+    {
+      "label": "Transfer cap",
+      "block": "77800848",
+      "error": "PolicyDenied",
+      "execution": "mainnet read-only"
+    },
+    {
+      "label": "Zero quantity",
+      "block": "77800848",
+      "error": "PolicyDenied",
+      "execution": "mainnet read-only"
+    }
+  ]
+}

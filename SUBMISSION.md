@@ -9,31 +9,23 @@ LastDrop gives independent coworking operators a way to issue time-limited prepa
 ## Technical evidence
 
 - Chain and payment asset: X Layer chain ID 196 with Circle native USDC. [Deployment details](DEPLOYMENT.md)
-- Selected processor verified on a fork: `0x7335a50819d44402e3D5E00239bBB80A13E7308F`.
+- Mainnet TapeOut processor #180: `0x7335a50819d44402e3D5E00239bBB80A13E7308F`.
 - Circuit ID: 24 on X Layer mainnet. Circuit 21 was used in the selected processor fork rehearsal. [Registration and verification evidence](evidence/tapeout/mainnet-registration.json)
 - Circuit specification: 65 pins and 495 NAND gates comparing requested units against the balance, a per-transfer cap and the available transfer budget. The immutable ledger requires a canonical allow bit plus its own access and accounting checks. [Specification and reproducibility](docs/TAPEOUT-INTEGRATION.md)
-- X Layer ledger `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` and policy adapter `0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967` deployed at block 77797355. [Creation receipt and bytecode evidence](evidence/tapeout/mainnet-ledger.json). Customer journey receipts await Batch 3. The complete release includes a controlled 0.45 native USDC purchase with a 10% merchant fee, with all receipt and balance checks defined in the [deployment runbook](DEPLOYMENT.md).
-- Public checks available now: deployed Cerebr AND evaluation used to establish the ABI, plus LastDrop-policy fork logs. [RPC evidence](evidence/tapeout/xlayer-cerebr-1.json) · [Fork evidence](evidence/tapeout/fork-test.txt)
+- X Layer ledger `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` and policy adapter `0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967` deployed at block 77797355. OKLink verified both sources. [Deployment and verification](DEPLOYMENT.md)
+- Both official RPCs confirmed all 22 transactions. Three are infrastructure transactions. Batch 3 contains 18 ledger transactions and the USDC approval. [Receipt index and decoded events](evidence/tapeout/mainnet-release.json)
 - Product URL: pending authorized hosting.
 - Repository remote: [julianahonour/lastdrop](https://github.com/julianahonour/lastdrop). Public visibility and checkpoint availability must be confirmed.
 - Demo video: pending owner approval and real deployment evidence.
 
 ## Judge walkthrough
 
-Start with the no-wallet tour and change the number of days in the preview. Inspect `/proof` for public Circuit #1 outputs and the distinct LastDrop authorization proof. Use the [local walkthrough](README.md) to run the controlled issuer, holder and recipient journey. [Desktop](evidence/visual/landing-desktop.png) · [Tablet](evidence/visual/landing-tablet.png) · [Mobile](evidence/visual/landing-mobile.png)
+Open the homepage and change the number of days in the transfer preview. Open `/cases#recovery` for the ten-day issue, four-day redemption, three-day direct transfer and three-day restricted resale. The buyer paid 0.45 native USDC, the seller received 0.405 and the merchant received 0.045. The two recipient lots each held two days after redemption. Open `/cases#gift` for the five-day issue and two-day gift with no payment. The holder retained three days and the recipient retained one after redemption. Both issued packages conserved their units and their transferred lots inherited the original December 9 expiry and policy.
 
-The repository includes unit, fuzz, invariant and X Layer fork tests with 3-of-6 partial transfer. Browser coverage exercises controlled issuance, consumption, transfer and redemption plus responsive and keyboard checks. The implementation has no independent audit. Resale is verified in the local browser rehearsal and with synthetic native USDC on the isolated X Layer fork. Public activity requires a deployed ledger. Merchant adoption and regulatory review remain open.
+Open `/cases#protection` for successful policy-controlled actions and six mainnet read-only denials. Transfer and redemption after expiry were tested on a fork. Visit `/activity?through=77800872` for the controlled release receipts, `/passes/3` for the purchased pass and `/claim/1` for the completed offer. On `/proof`, inspect the deployed adapter, processor and circuit 24. The judge walkthrough requires no wallet.
+
+The repository includes unit, fuzz, invariant, mainnet-fork and Playwright tests. The implementation has no independent audit. All demonstration wallets are controlled verification wallets. Merchant adoption and regulatory review remain open. [Security](SECURITY.md) · [Browser QA](docs/VISUAL-QA.md)
 
 Third-party runtime packages are pinned in the lockfile. Original assets include an AI-generated coworking illustration and the LastDrop pass mark. Repository materials use the license preserved in [LICENSE](LICENSE). Reference implementations are credited in [the TapeOut notes](docs/TAPEOUT-INTEGRATION.md).
 
-Before finalizing, confirm organizer rules and multiple-entry eligibility, authorize deployment and the final demo, and fill all pending fields with independently inspectable evidence.
-
-[Desktop preview](evidence/visual/landing-desktop.png) · [Laptop preview](evidence/visual/landing-laptop.png) · [Tablet preview](evidence/visual/landing-tablet.png) · [Mobile preview](evidence/visual/landing-mobile.png) · [Video readiness](docs/VIDEO-READINESS.md)
-
-The expanded [22-step fork rehearsal](evidence/tapeout/fork-expanded-receipts.json) covers prepaid recovery, a separate no-payment gift and merchant policy protection. Public exploration includes `/cases`, `/activity` and `/proof`. Mainnet samples and the Vercel URL remain pending. [Vercel release](docs/VERCEL.md)
-
-Mainnet NAND preparation succeeded at X Layer block 77746514. This is a TapeOut setup receipt. Registration and application receipts remain pending. [Verified mint](evidence/tapeout/mainnet-mint.json)
-
-## Current release evidence
-
-Confirmed mainnet stages are the NAND mint, circuit 24 registration and ledger deployment. Both contract sources passed OKLink verification. The three customer cases, including the 0.405/0.045 USDC split, remain verified on a fork. At the mainnet recovery checkpoint there were no customer ledger logs. [Mainnet receipt index](evidence/tapeout/mainnet-batch3-recovery.json) · [Fork cases](evidence/tapeout/fork-mainnet-journeys.json) · [Browser QA](docs/VISUAL-QA.md) · [Vercel configuration](docs/VERCEL.md)
+The organizer lists December 7, 2026 at 23:59 UTC, provisionally. Multiple submissions by one participant remain unconfirmed. Final demo production and submission await owner authorization. [Compliance and organizer links](MASTER-COMPLIANCE.md) · [Vercel release](docs/VERCEL.md) · [Video readiness](docs/VIDEO-READINESS.md)

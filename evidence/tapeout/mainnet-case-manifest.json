@@ -1,0 +1,41 @@
+{
+  "chainId": 196,
+  "ledger": "0x57A7885A4E35449a08f257beEF27EC2501BcBc2d",
+  "cases": {
+    "recovery": {
+      "rootId": "1",
+      "transactions": [
+        "0x410345653673ddd0634caa7259f10532428758a1d5dc5efd841b1452b4808e2a",
+        "0x7971c04f6dc0a2b09aca9783f0c0cd1ee17e49f35ef419d33281a664c6d0d08d",
+        "0x5f7ce01972ae5217dac8f3220a5c146f6ea0e1f916a2abaaf34264076d7e9e78",
+        "0x0cb68935aa33a4334cbd2185dd5921cf5ad61bb8150e379d526ffdce8ca773aa",
+        "0x174713a636b6354bd93ebe7d0f20421bb9d755acdc520a2c71b2a3ed7e25e326",
+        "0x990eae865be66afed4b9045616d8fc86d92731772c60f3a6fc6fc1e236fe10b7",
+        "0xfc1ce18559b91d6cabe07ecfc47c4d054ef8bb064d917cef088cbb606883b748",
+        "0xfe968c6396c66634926f951eaf2eb3938573fcf0a2da52406d1ff0394db0919b",
+        "0x103563ed56daaff2031938d6777a0a9f215241108ed42c76792050035ae51640",
+        "0x45d5ef302e5a76910b29f34aaded51418ba2b1a03b721b56e452359f2c17fb37",
+        "0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930",
+        "0xb9cb8658ec1d38086f8caadfedc8355300e975b7584d3b288414c94fdcbfcb8e",
+        "0x5277aae07a010f60db9b9783008ac2c6e7625e408800e6f3dff596a6086f01f3"
+      ]
+    },
+    "gift": {
+      "rootId": "4",
+      "transactions": [
+        "0x1a1128aa51ec8c6a5f8e16502995713601dd2a3cd1381b74c5eb8046f22d8a32",
+        "0x1378095b0281d9d0e5fe654055cf8ff45f95194aec2cb9e9b0c028c3e5689f6b",
+        "0x503a3a7900671f504b16b7532f57593f37edcc6e3dc57f44261c44a08bdcd012",
+        "0xfb5046f5baf8208e52aee71967007bcf285fa67b1aaade4de6ac6635085249a6",
+        "0x79f0fa8a6c88e3bb42fea843346a17c0421c207ff9c17dfadb2ab1aa70ea3fae"
+      ]
+    },
+    "protection": {
+      "transactions": [
+        "0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930",
+        "0x503a3a7900671f504b16b7532f57593f37edcc6e3dc57f44261c44a08bdcd012"
+      ]
+    }
+  },
+  "approval": "0xb02ef808f565de9f2f3931ec1ece2ede9ec9994bf96314ab8aae788eb05438f1"
+}

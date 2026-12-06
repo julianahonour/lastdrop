@@ -14,6 +14,11 @@ import './styles.css'
 type Send = (name: string, args: readonly unknown[], approval?: {value: bigint; token: Address}) => Promise<void>
 const path = location.pathname.replace(/\/$/, '') || '/'
 const params = new URLSearchParams(location.search)
+const casePayload = import.meta.env.VITE_VERIFIED_CASES || ''
+const caseWindow = /^\d{1,18}$/.test(import.meta.env.VITE_VERIFIED_CASE_BLOCK || '')
+  ? import.meta.env.VITE_VERIFIED_CASE_BLOCK : undefined
+const caseStart = /^\d{1,18}$/.test(import.meta.env.VITE_VERIFIED_CASE_START_BLOCK || '')
+  ? BigInt(import.meta.env.VITE_VERIFIED_CASE_START_BLOCK) : undefined
 const routeId = (prefix: string) => {
   const value = path.slice(prefix.length + 1)
   return /^\d{1,30}$/.test(value) ? BigInt(value) : 0n
@@ -316,8 +321,10 @@ function Activity({revision}: {revision:number}) {
   const [refresh,setRefresh] = useState(0)
   const through = params.get('through') || ''
   const lot = params.get('lot') || ''
-  const page = useQuery(()=>activityPage(through,lot),[revision,refresh])
-  const totals = useQuery(()=>lot ? Promise.resolve(null) : activityMetrics(),[revision,refresh,lot])
+  const page = useQuery(()=>activityPage(through,lot,chain.id===196 && through===caseWindow ? caseStart : undefined),[revision,refresh])
+  const totals = useQuery(()=>lot ? Promise.resolve(null) : activityMetrics(
+    chain.id===196 && through===caseWindow && caseStart!==undefined ? {from:caseStart,through:BigInt(through)} : undefined
+  ),[revision,refresh,lot,through])
   const asset = chain.id === 196 ? 'USDC' : 'test USDC'
   return <Section title="Live activity" intro="Inspect the ledger’s issuance, redemption, transfer and resale receipts.">
     {!deployment ? <p className="evidence-note">Mainnet activity will appear after the ledger is deployed and verified. The fork rehearsal is available in Verified cases.</p> : <>
@@ -325,7 +332,7 @@ function Activity({revision}: {revision:number}) {
         <button className="button secondary" onClick={()=>setRefresh(value=>value+1)}>Refresh activity</button></div>
       {!lot && <Query state={totals}>{data=>data===null
         ? <p className="evidence-note">Lifetime totals are unavailable outside the bounded full-history read. Individual receipts remain available.</p>
-        : <section className="protocol-totals" aria-labelledby="protocol-totals"><h2 id="protocol-totals">Ledger totals</h2>
+        : <section className="protocol-totals" aria-labelledby="protocol-totals"><h2 id="protocol-totals">{data.historical ? 'Controlled release totals' : 'Ledger totals'}</h2>
           <dl>{([
             ['Days issued',data.balances ? String(data.balances.issued) : 'Unavailable'],
             ['Days outstanding',data.balances ? String(data.balances.issued-data.balances.redeemed) : 'Unavailable'],
@@ -334,15 +341,17 @@ function Activity({revision}: {revision:number}) {
             ['Seller proceeds',formatUnits(data.gross-data.fee,6)+' '+asset], ['Merchant fees',formatUnits(data.fee,6)+' '+asset],
             ['Confirmed application transactions',String(data.customerTransactions)],
           ]).map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-          <p>{data.fullHistory ? 'All metrics cover the ledger history' : 'Transfers, resale and transaction counts cover the latest 100 confirmed blocks'}. Blocks {String(data.from)} to {String(data.through)}.
+          <p>{data.historical ? 'Metrics shown at the controlled release checkpoint' : data.fullHistory ? 'All metrics cover the ledger history' : 'Transfers, resale and transaction counts cover the latest 100 confirmed blocks'}. Blocks {String(data.from)} to {String(data.through)}.
             {' '}Outstanding includes expired, unredeemed days. Gifted and resold count moved units. Resale volume is gross buyer payment.
             {' '}Application transactions count distinct issuance, movement, sale, offer and redemption actions.</p></section>}</Query>}
       <Query state={page}>{data=><>
         <h2>{lot ? `Pass #${lot} activity` : 'Recent receipts'}</h2>
+        {chain.id===196 && through===caseWindow && <p className="evidence-label">Controlled verification wallets</p>}
         {data.from!==undefined && <p>Blocks {String(data.from)} to {String(data.to)}. Network head {String(data.head)}.</p>}
-        {data.items.length ? <EvidenceRows items={data.items}/> : <p>No matching confirmed receipts in this window.</p>}
+        {data.items.length ? <EvidenceRows items={data.items}/> : <p>No matching confirmed receipts in this window. <a href="/cases">Browse the recorded journeys</a>.</p>}
         <div className="actions">
           {data.earlier!==undefined && <a className="button secondary" href={'/activity?'+new URLSearchParams({through:String(data.earlier),...(lot?{lot}:{})})}>Earlier blocks</a>}
+          {caseWindow && chain.id===196 && through!==caseWindow && <a className="button secondary" href={'/activity?'+new URLSearchParams({through:caseWindow,...(lot?{lot}:{})})}>Controlled release receipts</a>}
           {through && <a className="button secondary" href={'/activity'+(lot?'?'+new URLSearchParams({lot}):'')}>Latest blocks</a>}
         </div>
       </>}</Query>
@@ -366,9 +375,8 @@ function VerifiedCase({entry}:{entry: typeof cases[number]}) {
     ? [...expandedFork.rows.slice(3),...expandedFork.optionalSale.rows]
     : entry.id==='gift' ? expandedFork.gift.rows : []
   const verification = useQuery(async ()=>{
-    const raw = import.meta.env.VITE_VERIFIED_CASES || ''
-    if (!raw || !deployment || chain.id!==196) return null
-    const manifest = JSON.parse(raw)
+    if (!casePayload || !deployment || chain.id!==196) return null
+    const manifest = JSON.parse(casePayload)
     if(manifest.chainId!==196 || typeof manifest.ledger!=='string' || manifest.ledger.toLowerCase()!==deployment.toLowerCase()) {
       throw Error('The case manifest does not match this deployment.')
     }
@@ -380,20 +388,23 @@ function VerifiedCase({entry}:{entry: typeof cases[number]}) {
     const rootId = published.rootId===undefined ? undefined : BigInt(published.rootId)
     const issued = rows.find(row=>row.metric==='issued' && row.related[0]===rootId)
     if(rootId!==undefined && !issued) throw Error('The case is missing its root issuance receipt.')
-    if(!issued || rootId===undefined) return {rows}
+    if(!issued || rootId===undefined) return {rows,summary:undefined}
+    const approval = entry.id==='recovery' && isHash(manifest.approval || '') ? String(manifest.approval) : undefined
     const blockNumber = rows.reduce((latest,row)=>row.block>latest?row.block:latest,issued.block)
     const related = [...new Set(rows.flatMap(row=>row.related))]
     const lots = await Promise.all(related.map(async id=>({id,lot:await reader.readContract({...contract(),functionName:'lots',args:[id],blockNumber})})))
     const root = lots.find(row=>row.id===rootId)?.lot
     if(!root || lots.some(row=>row.lot[2]!==rootId || row.lot[1]!==root[1])) throw Error('Case lots do not share the original issuance and policy.')
     const terms = await reader.readContract({...contract(),functionName:'packages',args:[root[1]],blockNumber})
-    return {rows,summary:{lots,terms,blockNumber}}
+    return {rows,summary:{lots,terms,blockNumber,approval}}
   },[entry.id])
   return <section className="verified-case" id={entry.id}><h2>{entry.title}</h2><p>{entry.problem}</p>
     <Query state={verification}>{live=>live ? <>
       <p className="evidence-label">Confirmed X Layer activity · controlled verification wallets</p>
-      {live.summary && <p>Original package: {live.summary.terms[2]} days, expires {date(live.summary.terms[1])}. Policy: max {live.summary.terms[3]} days per move, {live.summary.terms[5]} total moves, {live.summary.terms[4]/100}% merchant resale fee.
-        {' '}At block {String(live.summary.blockNumber)}, {live.summary.lots.map(row=>`pass #${row.id} held ${row.lot[5]} days`).join('; ')}.</p>}
+      {live.summary && <p>Original package: {live.summary.terms[2]} days, expires {date(live.summary.terms[1])}. Policy: max {live.summary.terms[3]} days per move, {live.summary.terms[5]} total moves, {live.summary.terms[7] ? `${live.summary.terms[4]/100}% merchant resale fee` : 'resale disabled'}.
+        {' '}At the case checkpoint, {live.summary.lots.map(row=>`pass #${row.id} held ${row.lot[5]} days`).join(', ')}. These are historical balances.</p>}
+      {live.summary?.approval && <p><a href={chain.blockExplorers?.default.url+'/tx/'+live.summary.approval}>View exact 0.45 USDC approval</a></p>}
+      {entry.id==='protection' && <p>These receipts show successful moves. <a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/mainnet-release.json">Inspect the separate mainnet read-only rejection tests</a>.</p>}
       <EvidenceRows items={live.rows}/></> : <>
       <p className="evidence-label">X Layer fork rehearsal · no mainnet case published</p><p>{entry.fork}</p>
       <details className="fork-details"><summary>{forkRows.length ? 'Show fork transaction hashes' : 'Show fork rejection checks'}</summary>
@@ -428,16 +439,16 @@ function ProofPage() {
   return <Section title="Proof of authorization" intro="A transfer depends on a circuit decision over current pass quantities and the merchant’s transfer limits.">
     <div className="proof-sections">
       <section><h2>Public X Layer read</h2><p>At block {proof.blockNumber}, Cerebr circuit #1 returned allow for <code>0x03</code> and deny for <code>0x01</code>. This AND circuit verifies the deployed evaluator and input format.</p>
-      <p><a href={'https://www.okx.com/web3/explorer/xlayer/address/'+proof.address}>{proof.address}</a></p>
+      <p><a href={'https://www.oklink.com/x-layer/evm/address/'+proof.address}>{proof.address}</a></p>
       <div className="receipt">{proof.vectors.map(vector=><div className="vector" key={vector.input}><code>{vector.input}</code><code>{vector.output}</code></div>)}</div></section>
       <section><h2>LastDrop entitlement policy</h2><p>{circuit.gateCount} NAND gates evaluate quantity, current balance, the per-transfer cap, and remaining transfer budget. The adapter pins the exact netlist and evaluator implementation. Expiry and accounting are enforced by the ledger.</p>
       <p className="hash"><code>{circuit.netlistHash}</code></p>
       <dl><dt>Mainnet circuit</dt><dd>Processor #180 · circuit #{registration.circuitId} · block {registration.block}</dd>
-      <dt>Registration receipt</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/tx/'+registration.hash}>View confirmed circuit registration</a></dd>
+      <dt>Registration receipt</dt><dd><a href={'https://www.oklink.com/x-layer/evm/tx/'+registration.hash}>View confirmed circuit registration</a></dd>
       <dt>Mainnet policy checks</dt><dd>Request 3 of 6: allow ({registration.allow.output}). Request 7 of 6: deny ({registration.deny.output}). These are direct processor reads.</dd>
-      <dt>Production ledger</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/address/'+mainnetLedger.ledger}>{mainnetLedger.ledger}</a></dd>
-      <dt>Mainnet policy adapter</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/address/'+mainnetLedger.adapter}>{mainnetLedger.adapter}</a></dd>
-      <dt>Ledger creation receipt</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/tx/'+mainnetLedger.hash}>Block {mainnetLedger.deploymentBlock}</a></dd>
+      <dt>Production ledger</dt><dd><a href={'https://www.oklink.com/x-layer/evm/address/'+mainnetLedger.ledger}>{mainnetLedger.ledger}</a></dd>
+      <dt>Mainnet policy adapter</dt><dd><a href={'https://www.oklink.com/x-layer/evm/address/'+mainnetLedger.adapter}>{mainnetLedger.adapter}</a></dd>
+      <dt>Ledger creation receipt</dt><dd><a href={'https://www.oklink.com/x-layer/evm/tx/'+mainnetLedger.hash}>Block {mainnetLedger.deploymentBlock}</a></dd>
       <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd>
       <dt>Replay evidence</dt><dd><a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/fork-release-receipts.json">Inspect fork receipts and USDC settlement</a></dd></dl>
       <Query state={state}>{live => live && <dl><dt>Production adapter</dt><dd>{live.engine}</dd><dt>Processor</dt><dd>{live.processor}</dd>

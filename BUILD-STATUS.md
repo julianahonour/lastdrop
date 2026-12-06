@@ -27,3 +27,7 @@ Ledger and policy adapter deployed at X Layer block 77797355. Both official RPCs
 ## Batch 3 recovery checkpoint
 
 At X Layer block 77798279 both official RPCs confirmed exactly three successful release transactions. No ledger logs were found from deployment through that block. The operator, seller and buyer latest and pending nonces were 3, 0 and 0, and balances were unchanged from Batch 2. The checkout contained no Batch 3 journal or summary. The first merchant registration call estimated at 47,660 gas on both RPCs. The held balance and the existing approval cover the planned batch. Capture the signing terminal's public output before diagnosing any local failure. [Receipt and recovery evidence](evidence/tapeout/mainnet-batch3-recovery.json)
+
+## Complete mainnet release
+
+Both official X Layer RPCs verified 22 receipts, ending at block 77800872. Batch 3 accounted for 19 transactions, including the native USDC approval. Cumulative cost was 0.002192080151604007 OKB. Receipt transfers and balances confirmed the 0.45 USDC payment, 0.405 seller proceeds and 0.045 merchant fee. The two issue roots conserve 15 days, with seven redeemed and eight outstanding. Six rejection simulations passed on mainnet. Expiry rejections remain fork evidence. [Receipt index](evidence/tapeout/mainnet-release.json)
