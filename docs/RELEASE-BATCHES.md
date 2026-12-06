@@ -30,3 +30,9 @@ Each step simulates on both official RPCs, enforces exact actor nonce and caps, 
 The batch commands write public summaries and the receipt-derived case manifest under the ignored keystore directory. Copy only reviewed public evidence into the repository. Keep keystore, passphrase and signer tooling out of the Vercel artifact.
 
 The three signing batches passed a signed full rehearsal on the isolated X Layer fork at block 77680227 with the verified gas quote. There were 21 successful post-mint transactions. The registration-only test replayed the completed step without a second broadcast. The full run validated real TapeOut decisions, the ledger adapter, exact settlement, conservation and expiry inheritance. Synthetic buyer funding exists only on the fork. [Registration signing test](../evidence/tapeout/fork-batch-registration.json) · [Full signed fork evidence](../evidence/tapeout/fork-batch-signing.json)
+
+## Batch 2 checkpoint after circuit registration
+
+Circuit 24 was verified on both official X Layer RPCs. The deployment transaction is contract creation from the operator at nonce 2 with zero native value and constructor arguments `(0x7335a50819d44402e3D5E00239bBB80A13E7308F, 24)`. Both RPCs estimated 2,981,409 gas at 20,000,001 wei per gas, or 0.000059628182981409 OKB. The batch limit is 3,300,000 gas and 0.0000660000033 OKB. The predicted ledger and adapter addresses in the evidence are for preflight comparison. Use receipt-derived deployment metadata for production.
+
+Reproduce the read-only checks with `node scripts/verify-mainnet-registration.mjs` before ledger deployment. After separate Batch 2 authorization, run `node scripts/run-release-batch.mjs deploy --execute` from the repository root and unlock the operator keystore through the hidden prompt. [Dual-RPC evidence](../evidence/tapeout/mainnet-registration.json)

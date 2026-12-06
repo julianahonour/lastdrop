@@ -10,7 +10,7 @@ npm run test:fork
 node scripts/deployment-quote.mjs
 ```
 
-The probe uses mainnet read-only RPC and verifies the four vectors of Cerebr circuit 1. The dedicated LastDrop circuit was registered only in a Foundry fork at block **77680227**. It received ID **5** in the fork. Production has no LastDrop circuit ID yet. [Public RPC evidence](../evidence/tapeout/xlayer-cerebr-1.json) · [Fork output](../evidence/tapeout/fork-test.txt)
+The probe uses mainnet read-only RPC and verifies the four vectors of Cerebr circuit 1. The dedicated LastDrop circuit was registered only in a Foundry fork at block **77680227**. It received ID **5** in the fork. The selected mainnet processor #180 now hosts LastDrop circuit #24. Both official RPCs confirmed its 495-gate netlist and allow and deny vectors. [Mainnet registration evidence](../evidence/tapeout/mainnet-registration.json) [Public RPC evidence](../evidence/tapeout/xlayer-cerebr-1.json) · [Fork output](../evidence/tapeout/fork-test.txt)
 
 The public Cerebr circuit is a two-input AND using two NAND gates. Its inputs are packed low-bit first with 0x03 yielding 0x01 and 0x01 yielding 0x00. This verifies the real ABI independently. The LastDrop adapter calls the compatible TapeID processor **0xA93E807fAB41431827EBBa57443Fb687a95E2AA3** after creating the exact LastDrop netlist in the fork. The test checks quantity, cap, zero, disabled and exhausted-budget vectors and exercises ledger allow, denial and malformed response rollback. Processor failure is also covered in the local ledger tests.
 

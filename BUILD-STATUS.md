@@ -13,3 +13,9 @@ The initial product and fork checkpoint is `2be6ae8`, pushed to `origin/main`. T
 Commands and evidence: [README](README.md) and [evidence](evidence). The block-pinned fork package is reproducible via `npm run test:fork`. Activity paginates confirmed receipts in 100-block windows. Ledger metrics and controlled cases are separately scoped. There is no hosted indexer, merchant pilot, customer validation or independent audit. Target exclusions and security trade-offs are in [DECISIONS.md](DECISIONS.md) and [SECURITY.md](SECURITY.md).
 
 Resume at [DEPLOYMENT.md](DEPLOYMENT.md). Use the verified signers and get permission for the current mint and circuit registration estimate, ledger deployment, controlled demo transactions and hosting. Organizer confirmation is needed before assuming independent Revora and LastDrop submissions are eligible.
+
+## Mainnet circuit checkpoint
+
+X Layer mainnet circuit 24 is registered on processor #180. Both official RPCs verified the successful receipt at block 77796449, the 495-NAND burn, the registered netlist and allow and deny outputs. Mint and registration cost 0.001994195481709774 OKB combined.
+
+Both RPCs simulated ledger creation with circuit 24 at 2,981,409 gas. Batch 2 and Batch 3 await separate approval. Vercel production configuration awaits the ledger receipt and publication approval. [Verification evidence](evidence/tapeout/mainnet-registration.json)

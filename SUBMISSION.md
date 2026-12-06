@@ -10,7 +10,7 @@ LastDrop gives independent coworking operators a way to issue time-limited prepa
 
 - Chain and payment asset: X Layer chain ID 196 with Circle native USDC. [Deployment details](DEPLOYMENT.md)
 - Selected processor verified on a fork: `0x7335a50819d44402e3D5E00239bBB80A13E7308F`.
-- Circuit ID: 21 for the selected processor in the fork. Public LastDrop circuit ID pending.
+- Circuit ID: 24 on X Layer mainnet. Circuit 21 was used in the selected processor fork rehearsal. [Registration and verification evidence](evidence/tapeout/mainnet-registration.json)
 - Circuit specification: 65 pins and 495 NAND gates comparing requested units against the balance, a per-transfer cap and the available transfer budget. The immutable ledger requires a canonical allow bit plus its own access and accounting checks. [Specification and reproducibility](docs/TAPEOUT-INTEGRATION.md)
 - LastDrop public contracts and transaction hashes: pending authorized deployment. The complete release includes a controlled 0.45 native USDC purchase with a 10% merchant fee, with all receipt and balance checks defined in the [deployment runbook](DEPLOYMENT.md).
 - Public checks available now: deployed Cerebr AND evaluation used to establish the ABI, plus LastDrop-policy fork logs. [RPC evidence](evidence/tapeout/xlayer-cerebr-1.json) · [Fork evidence](evidence/tapeout/fork-test.txt)

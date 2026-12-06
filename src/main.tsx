@@ -1,3 +1,4 @@
+import registration from '../evidence/tapeout/mainnet-registration.json'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { decodeEventLog, formatUnits, getAddress, isHash, parseAbi, parseUnits, zeroAddress, type Address, type Hash, type Abi } from 'viem'
@@ -430,7 +431,10 @@ function ProofPage() {
       <div className="receipt">{proof.vectors.map(vector=><div className="vector" key={vector.input}><code>{vector.input}</code><code>{vector.output}</code></div>)}</div></section>
       <section><h2>LastDrop entitlement policy</h2><p>{circuit.gateCount} NAND gates evaluate quantity, current balance, the per-transfer cap, and remaining transfer budget. The adapter pins the exact netlist and evaluator implementation. Expiry and accounting are enforced by the ledger.</p>
       <p className="hash"><code>{circuit.netlistHash}</code></p>
-      <dl><dt>Production ledger</dt><dd>{deployment && chain.id === 196 ? deployment : 'Awaiting authorized deployment'}</dd>
+      <dl><dt>Mainnet circuit</dt><dd>Processor #180 · circuit #{registration.circuitId} · block {registration.block}</dd>
+      <dt>Registration receipt</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/tx/'+registration.hash}>View confirmed circuit registration</a></dd>
+      <dt>Mainnet policy checks</dt><dd>Request 3 of 6: allow ({registration.allow.output}). Request 7 of 6: deny ({registration.deny.output}). These are direct processor reads.</dd>
+      <dt>Production ledger</dt><dd>{deployment && chain.id === 196 ? deployment : 'Awaiting authorized deployment'}</dd>
       <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd>
       <dt>Replay evidence</dt><dd><a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/fork-release-receipts.json">Inspect fork receipts and USDC settlement</a></dd></dl>
       <Query state={state}>{live => live && <dl><dt>Production adapter</dt><dd>{live.engine}</dd><dt>Processor</dt><dd>{live.processor}</dd>
