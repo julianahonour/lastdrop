@@ -21,3 +21,5 @@ Nigeria is an operational hypothesis. The FCCPC lists disclosure, advance-bookin
 The published organizer page was rechecked for the expanded release. It still lists December 7, 2026 at 23:59 UTC. The page did not resolve whether one participant can submit Revora and LastDrop independently. Organizer confirmation remains outstanding. [Organizer page](https://web3.okx.com/xlayer/build-x-series)
 
 Rechecked December 6, 2026. The organizer page still lists December 7, 2026 at 23:59 UTC, provisionally. Its rules and FAQ do not resolve Revora and LastDrop eligibility under one entrant. The linked form could not be read through web retrieval. [Official event and terms](https://web3.okx.com/xlayer/build-x-series)
+
+The official form redirected to Google Forms and returned HTTP 401 during the production release check. The organizer page still provides the public entry requirements. It does not confirm whether one entrant may submit both projects. [Submission form](https://forms.gle/EoDNbxQ65dev1wFd9) · [Organizer requirements](https://web3.okx.com/xlayer/build-x-series)

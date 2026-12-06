@@ -2,7 +2,7 @@
 
 The shared Hackathon Video Studio is present and its README, capture and render entry points were inspected. FFmpeg, FFprobe and eSpeak NG are installed. This repository's Playwright and Chromium work. The studio did not have installed Remotion or Kokoro dependencies. No local official Remotion skill file or separate Hackathon Video Studio SKILL.md was discovered. The upstream Remotion skills are available separately. [Remotion agent skills](https://www.remotion.dev/docs/agents/skills)
 
-The event page recommends a demo of no more than three minutes covering the problem, core features, target users, business model and TapeOut integration. The 1920 × 1080 static brand plate is ready for use once production is approved. Voice A will cover the merchant and pass-holder journey. Voice B will show the evaluator, controlled execution, denied action and settlement evidence. Production captures require approved public deployment and public receipts. No narration, video render or paid service was started. [Official event page](https://web3.okx.com/xlayer/build-x-series)
+The event page recommends a demo of no more than three minutes covering the problem, core features, target users, business model and TapeOut integration. The 1920 × 1080 static brand plate is ready for use once production is approved. The original two-voice calibration was a tooling check. The current launch film uses a single male narrator throughout. [Current narration and storyboard](DEMO-VIDEO.md) Production captures require approved public deployment and public receipts. No narration, video render or paid service was started. [Official event page](https://web3.okx.com/xlayer/build-x-series)
 
 ## Expanded-release tool check
 

@@ -1,6 +1,6 @@
 # Vercel release
 
-LastDrop is a Vite static application. Use project `lastdrop`, repository `julianahonour/lastdrop`, production branch `main`, framework preset **Vite**, and the repository root. The settings in `vercel.json` install with `npm ci --include=dev`, build with `npm run build:vercel`, and serve `dist`. The SPA rewrites include activity, cases, proof, wallet, merchant, redemption, pass and claim links. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
+LastDrop is a Vite static application. Use project `lastdrop`, repository `julianahonour/lastdrop`, production branch `main`, framework preset **Vite**, and the repository root. The settings in `vercel.json` install with `npm ci --include=dev`, build with `npm run build:vercel`, and serve `dist`. The SPA rewrites include activity, cases, proof, wallet, merchant, redemption, demo, pass and claim links. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
 
 ## Public build variables
 
@@ -36,10 +36,16 @@ node scripts/package-vercel.mjs /tmp/lastdrop-approved-vercel
 
 The staging directory contains only `.vercel/output/config.json` and `.vercel/output/static`. Connect that staging directory to the approved Vercel project after authorization, then publish with `vercel deploy --prebuilt --prod` from the staging directory. Keep Git-driven publication disabled when using this artifact-only workflow. The tracked Vite configuration also documents the dashboard settings. [Vercel Build Output API](https://vercel.com/docs/build-output-api)
 
-After publication, compare `/build-info.json` with the approved commit and ledger. Run `node scripts/production-smoke.mjs https://<site>.vercel.app <full-commit-sha> <ledger-address>`. Verify controlled receipt links and wallet flows, inspect desktop, tablet and mobile screenshots, and reconcile case balances with mainnet receipts. The production site remains unpublished.
+## Current production deployment
 
-## Account check
+The dedicated LastDrop project is in the authenticated Vercel Hobby workspace. Production uses static prebuilt artifacts from an isolated directory containing the verified ledger configuration and receipt manifest. The site serves frontend assets and public reads. No signer, journal, private configuration, or wallet credentials were included.
 
-Vercel CLI authentication succeeded in the accessible Hobby workspace. The checkout has no local project link and the workspace project inventory contains no LastDrop project. No project was linked, created or deployed. Confirm the intended project or authorize creating it when approving publication.
+The public alias is [lastdrop-eosin.vercel.app](https://lastdrop-eosin.vercel.app). The artifact reports source checkpoint `8883ae0` through [build-info.json](https://lastdrop-eosin.vercel.app/build-info.json). The production deployment ID is `dpl_FZP3QYBzS94ENYhDGkgxmBq6daS4`.
 
-When the ledger and case receipts are verified and publication is separately approved, recheck the Hobby workspace for the intended project before creation. If it is still absent, the authenticated project command is `vercel project create lastdrop --scope julianahonour20-8470s-projects`. Link only the public artifact staging directory using `vercel link --yes --project lastdrop --scope julianahonour20-8470s-projects` from that staging directory. Recheck the resulting project name and scope before any publish command. Keep this source checkout and its excluded signer files outside the upload directory.
+The public acceptance command enables the case, pass and resale checks.
+
+```sh
+LASTDROP_REQUIRE_CASES=1 LASTDROP_PASS_ID=3 LASTDROP_OFFER_ID=1 \
+  node scripts/production-smoke.mjs https://lastdrop-eosin.vercel.app \
+  "$(git rev-parse 8883ae0)" 0x57A7885A4E35449a08f257beEF27EC2501BcBc2d
+```

@@ -1,5 +1,7 @@
 # LastDrop
 
+[Production website](https://lastdrop-eosin.vercel.app) · [Wallet-free interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified mainnet cases](https://lastdrop-eosin.vercel.app/cases)
+
 **Use it. Transfer it. Don't lose it.**
 
 LastDrop is a wallet for prepaid coworking days. Operators fix the rules at issuance. Customers can use a portion, then transfer or resell eligible days with the original expiry intact.

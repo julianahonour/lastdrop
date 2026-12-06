@@ -13,3 +13,9 @@ Proposed runtime is 120 seconds at 1080p and 30 fps. Use one professionally deli
 | 105–120 | Cases and merchant workspace | Customers can recover value from unused days. Workspaces keep the limits they chose and can collect a resale fee. Open LastDrop and try these journeys without connecting a wallet. |
 
 Capture the homepage, both guided cases, checkout, policy rejection, proof and the verified settlement receipt from the published site. Generate an original branded poster frame from the opening capture. Export an MP4 and WebVTT captions. Attach the final film only after the owner approves the site and narrator.
+
+## Owner review preview
+
+A 10.13-second preview was rendered from production checkpoint `8883ae0`. It uses actual 1920 × 1080 Chromium footage, one locally synthesized Kokoro Michael voice, normalized audio, caption overlays and an accompanying WebVTT file. Remotion produced 30 fps H.264 video and AAC audio. FFprobe checked the streams and FFmpeg decoded the full clip successfully.
+
+The local review bundle lives in `~/hackathon-video-studio/renders/lastdrop-owner-review-8883ae0`. It contains the MP4, poster, editable Remotion composition, captions, source WebM and narration. Review the voice before recording the full film. The website's Watch demo action currently leads to the interactive replay. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Remotion guidance](https://www.remotion.dev/docs/agents/skills)

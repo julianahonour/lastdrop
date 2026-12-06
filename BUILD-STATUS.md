@@ -31,3 +31,7 @@ At X Layer block 77798279 both official RPCs confirmed exactly three successful 
 ## Complete mainnet release
 
 Both official X Layer RPCs verified 22 receipts, ending at block 77800872. Batch 3 accounted for 19 transactions, including the native USDC approval. Cumulative cost was 0.002192080151604007 OKB. Receipt transfers and balances confirmed the 0.45 USDC payment, 0.405 seller proceeds and 0.045 merchant fee. The two issue roots conserve 15 days, with seven redeemed and eight outstanding. Six rejection simulations passed on mainnet. Expiry rejections remain fork evidence. [Receipt index](evidence/tapeout/mainnet-release.json)
+
+## Fintech frontend and public production
+
+Redesign resumed from Git checkpoint `6e2d4e3` and preserved the verified 22-transaction release. The published static artifact is based on `8883ae0` in the Vercel Hobby project. It includes the actual receipt manifest, the complete archived ledger interval and a wallet-free demo. The recovery replay follows the recorded direct redemption before resale. The six local browser regression tests passed. Final video and entry submission await approval. [Production](https://lastdrop-eosin.vercel.app) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Mainnet evidence](evidence/tapeout/mainnet-release.json)
