@@ -9,7 +9,8 @@ const journeys=[
  {title:'Recover prepaid value',steps:[
   ['Your ten-day package','The operator issued ten coworking days with a fixed expiry.','Use four days','issue-10'],
   ['Six days left','Four days were redeemed. The remaining six can move under the original rules.','Transfer three days','redeem-4'],
-  ['Three days transferred','The recipient gets three days and the original holder keeps three.','List the remaining days','transfer-3'],
+  ['Three days transferred','The recipient gets three days and the original holder keeps three.','Redeem one transferred day','transfer-3'],
+  ['Two transferred days left','The recipient used one day from the direct transfer. The original holder still has three days to list.','List the remaining days','redeem-direct'],
   ['A private offer','Only the named buyer can accept this three-day offer.','Review buyer checkout','offer'],
   ['Review the payment split','Three days cost 0.45 USDC. The buyer approves the exact amount.','Replay purchase','approve'],
   ['Purchase confirmed in the original run','The buyer received three days, and both payments settled in the same transaction.','Review final ownership','accept'],
@@ -82,8 +83,8 @@ export function Demo({embedded=false}:{embedded?:boolean}){
   const timer=setTimeout(next,2600)
   return ()=>clearTimeout(timer)
  },[step,playing,started,finished,selected])
- const units=selected===0?[10,6,3,3,3,0,0][step]:[5,3,3][step]
- const received=selected===0?[0,0,3,3,3,6,4][step]:[0,2,1][step]
+ const units=selected===0?[10,6,3,3,3,3,0,0][step]:[5,3,3][step]
+ const received=selected===0?[0,0,3,2,2,2,5,4][step]:[0,2,1][step]
  return <section className={embedded?'demo-shell':'wrap demo-shell standalone'} id="demo" aria-labelledby="demo-heading">
   <div className="demo-title">{embedded?<h2 id="demo-heading">Try LastDrop yourself.</h2>:<h1 id="demo-heading">Try the interactive demo.</h1>}<p>Replay a controlled mainnet case without a wallet or payment.</p></div>
   <div className="demo-tabs" role="group" aria-label="Choose a case">{journeys.map((journey,index)=><button type="button" key={journey.title} aria-pressed={selected===index} onClick={()=>{setSelected(index);reset()}}>{journey.title}</button>)}</div>
@@ -93,7 +94,7 @@ export function Demo({embedded=false}:{embedded?:boolean}){
     : <div className="demo-step" key={selected+'-'+step}>
      <div aria-live="polite"><p className="step-index">{finished?'Replay complete':`Step ${step+1} of ${current.steps.length}`}</p><h3>{item[0]}</h3><p>{item[1]}</p></div>
      <div className="demo-balances"><div><small>Original holder</small><strong>{units} days</strong><Credits count={units} total={selected===0?10:5}/></div><div><small>Recipient</small><strong>{received} days</strong><Credits count={received} total={selected===0?6:2}/></div></div>
-     {selected===0&&step>=4&&<Settlement/>}
+     {selected===0&&step>=5&&<Settlement/>}
      <a className="step-receipt" href={explorer+receipt(item[3]).hash}>Open verified receipt</a>
      {!finished && <button type="button" className="button primary" onClick={next}>{item[2]}</button>}
      {finished&&<a className="button primary" href={selected===0?'/cases#recovery':'/cases#gift'}>Open full verified case</a>}

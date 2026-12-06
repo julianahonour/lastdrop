@@ -102,10 +102,11 @@ for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['t
     await page.screenshot({path:`/tmp/lastdrop-browser-${label}.png`})
     await page.getByRole('link',{name:'Try interactive demo'}).click()
     await page.getByRole('button',{name:'Start demo'}).click()
-    for(const name of ['Use four days','Transfer three days','List the remaining days','Review buyer checkout','Replay purchase']) {
+    for(const name of ['Use four days','Transfer three days','Redeem one transferred day','List the remaining days','Review buyer checkout','Replay purchase']) {
       await page.getByRole('button',{name,exact:true}).click()
     }
     await expect(page.getByRole('heading',{name:'Purchase confirmed in the original run'})).toBeVisible()
+    await expect(page.getByRole('img',{name:'5 of 6 days available'})).toBeVisible()
     await expect(page.locator('.demo-body .payment-split')).toContainText('0.405 USDC')
     await expect(page.getByRole('link',{name:'Open verified receipt'})).toHaveAttribute('href',/oklink.*0x/)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)

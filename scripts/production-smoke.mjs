@@ -29,8 +29,9 @@ try {
       await page.getByRole('heading',{level:1,name:new RegExp(title,'i')}).waitFor()
       if(route==='/demo') {
         await page.getByRole('button',{name:'Start demo'}).click()
-        for(const name of ['Use four days','Transfer three days','List the remaining days','Review buyer checkout','Replay purchase','Review final ownership','Finish replay']){
+        for(const name of ['Use four days','Transfer three days','Redeem one transferred day','List the remaining days','Review buyer checkout','Replay purchase','Review final ownership','Finish replay']){
           await page.getByRole('button',{name,exact:true}).click()
+          if(name==='Replay purchase') await page.getByRole('img',{name:'5 of 6 days available'}).waitFor()
         }
         await page.getByRole('link',{name:'Open full verified case'}).waitFor()
         await page.getByRole('button',{name:'Test merchant protections'}).click()
