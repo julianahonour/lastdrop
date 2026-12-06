@@ -358,6 +358,12 @@ function VerifiedCase({entry}:{entry: typeof cases[number]}) {
       <p className="evidence-label">Confirmed X Layer activity · controlled verification wallets</p>
       {live.summary && <p>Original package: {live.summary.terms[2]} days, expires {date(live.summary.terms[1])}. Policy: max {live.summary.terms[3]} days per move, {live.summary.terms[5]} total moves, {live.summary.terms[7] ? `${live.summary.terms[4]/100}% merchant resale fee` : 'resale disabled'}.
         {' '}At the case checkpoint, {live.summary.lots.map(row=>`pass #${row.id} held ${row.lot[5]} days`).join(', ')}. These are historical balances.</p>}
+      {live.summary && <dl className="case-outcomes">
+        <div><dt>Days issued</dt><dd>{live.summary.terms[2]}</dd></div>
+        <div><dt>Days redeemed</dt><dd>{live.rows.reduce((sum,row)=>sum+(row.metric==='redeemed'?Number(row.units ?? 0n):0),0)}</dd></div>
+        <div><dt>Days at case checkpoint</dt><dd>{live.summary.lots.reduce((sum,row)=>sum+row.lot[5],0)}</dd></div>
+        {live.rows.filter(row=>row.metric==='resold').map(row=><div key={row.key}><dt>Resale settled</dt><dd>{formatUnits(row.gross ?? 0n,6)} USDC</dd></div>)}
+      </dl>}
       {live.summary?.approval && <p><a href={chain.blockExplorers?.default.url+'/tx/'+live.summary.approval}>View exact 0.45 USDC approval</a></p>}
       {entry.id==='protection' && <p>These receipts show successful moves. <a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/mainnet-release.json">Inspect the separate mainnet read-only rejection tests</a>.</p>}
       <EvidenceRows items={live.rows}/></> : <>

@@ -59,7 +59,7 @@ function HeroFlow(){
     <p className="flow-policy">Original expiry and operator rules preserved</p>
    </div>
    <div className={'flow-finance stage-'+stage}><Settlement/></div>
-   <div className="flow-caption"><a href={explorer+receipt('accept').hash}>Verified mainnet sale</a><button type="button" onClick={()=>setReplay(value=>value+1)}>Replay settlement</button></div>
+   <div className="flow-caption"><a href={explorer+receipt('accept').hash}>Verified mainnet sale replay</a><button type="button" onClick={()=>setReplay(value=>value+1)}>Replay settlement</button></div>
  </div>
 }
 
@@ -112,7 +112,7 @@ export function ProductHome(){
  return <div className="product-home">
   <div className="hero-band"><section className="wrap fintech-hero">
    <div className="fintech-copy"><h1>Sell or gift unused coworking days.</h1><p>Already paid for a coworking bundle? Pass the days you can’t use to someone who can. The workspace’s original rules stay in place.</p>
-    <div className="actions"><a className="button primary" href="#demo">Try interactive demo</a><a className="button secondary" href="#watch">Watch LastDrop in action</a></div>
+    <div className="actions"><a className="button primary" href="#demo">Try interactive demo</a><a className="button secondary" href="#watch">Watch demo</a></div>
    </div><HeroFlow/>
   </section></div>
   <section className="wrap evidence-band" aria-label="Controlled mainnet release">
