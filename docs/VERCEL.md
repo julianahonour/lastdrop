@@ -33,3 +33,5 @@ After publication, compare `/build-info.json` with the approved commit and ledge
 ## Account check
 
 Vercel CLI authentication succeeded in the accessible Hobby workspace. The checkout has no local project link and the workspace project inventory contains no LastDrop project. No project was linked, created or deployed. Confirm the intended project or authorize creating it when approving publication.
+
+When the ledger and case receipts are verified and publication is separately approved, recheck the Hobby workspace for the intended project before creation. If it is still absent, the authenticated project command is `vercel project create lastdrop --scope julianahonour20-8470s-projects`. Link only the public artifact staging directory using `vercel link --yes --project lastdrop --scope julianahonour20-8470s-projects` from that staging directory. Recheck the resulting project name and scope before any publish command. Keep this source checkout and its excluded signer files outside the upload directory.

@@ -6,3 +6,9 @@
 /broadcast
 /test-results
 /evidence/visual
+/scripts/broadcast-approved-mint.mjs
+/scripts/run-release-batch.mjs
+/scripts/release-wallet-session.mjs
+/scripts/release-batch-engine.mjs
+/scripts/release-batches.mjs
+/scripts/test-release-batches-on-fork.mjs

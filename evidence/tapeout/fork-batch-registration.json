@@ -1,0 +1,22 @@
+{
+  "scope": "Isolated X Layer fork only",
+  "block": "77680227",
+  "signedTransactionsAfterMint": 1,
+  "quotedGasPriceWei": "20000001",
+  "duplicateRegistrationPrevented": true,
+  "circuitId": "21",
+  "totalIncludingMintOkb": "0.001994195481709774",
+  "summaries": [
+    {
+      "batch": "register",
+      "okb": "0.001332523261626163",
+      "byRole": {
+        "operator": "0.001332523261626163"
+      }
+    }
+  ],
+  "reports": [
+    "register expected hash 0x938936f1db4a4ea224e53c6f413695b63bb578049e04544e555ca08a3cafd18c; maximum 0.0013360000018 OKB",
+    "register confirmed at 77680229; paid 0.001332523261626163 OKB"
+  ]
+}

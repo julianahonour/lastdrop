@@ -1,0 +1,158 @@
+{
+  "scope": "Isolated X Layer fork only",
+  "block": "77680227",
+  "signedTransactionsAfterMint": 21,
+  "quotedGasPriceWei": "20000001",
+  "duplicateRegistrationPrevented": true,
+  "circuitId": "21",
+  "ledger": "0x1500f2079c1a511d2879f4e57ba49157d4b5dca0",
+  "policyAdapter": "0x513d56dBf045aDeE928322C218DF56F9CBf2eE25",
+  "totalIncludingMintOkb": "0.002192079911603995",
+  "summaries": [
+    {
+      "batch": "register",
+      "okb": "0.001332523261626163",
+      "byRole": {
+        "operator": "0.001332523261626163"
+      }
+    },
+    {
+      "batch": "deploy",
+      "okb": "0.000059135502956775",
+      "byRole": {
+        "operator": "0.000059135502956775"
+      }
+    },
+    {
+      "batch": "journeys",
+      "okb": "0.000138748926937446",
+      "byRole": {
+        "operator": "0.000018041920902096",
+        "holder": "0.000084823744241187",
+        "recipient": "0.000035883261794163"
+      }
+    }
+  ],
+  "caseProof": {
+    "cases": {
+      "recovery": {
+        "rootId": "1",
+        "transactions": [
+          "0x1cf298c47f634253b976c030f40d5cb6b2433acd90028f0ecd850c85a77e4e2b",
+          "0x56db8a5b5cb45cb157fc70f477a1c80bb8cdda5c34f8c3ae7a3d9fedde947e39",
+          "0x84fe7154fb716c19137f1f74924f8084373861e57271fa2c5c546d978f48af89",
+          "0x5bdd84436f3333fb2e6d7a89600a3ea7ed3a96ddd4b8c01fb9cd83c50a526eef",
+          "0xd521b5ae135b500b5fae91edfe8beb7e83632fddb368f54c53b9723b22138869",
+          "0x815b832c70fa3679e32046935f4fef78dc521f1584bdecfb28ff4c760b16bff2",
+          "0x8800ec8e506f872d436cd2f42f3b2c5fab113e73bc9e5ea9fe38ca974c17e916",
+          "0xc01009b05f83fb7c39e23b8144453ba44d93f8cc3af882a0c19d7f3a39fa790b",
+          "0xf2be8c5c27192ad980b694fca5139e95049ddb02f3c78a530ef8d7bdabf7da13",
+          "0x20c16325bcc8ad9485431b8a3f6193f1a91cb7adedab25ba6e3a6a4062430b78",
+          "0x20ad41ce7bb28ed8e7b5565ce12baf62201eb02a3e4ee7051102eb9f041a7dfc",
+          "0x7e27dd41bc1f966ef1b7f3e8248dd874cd32462b552dba87e4c546a30277daa4",
+          "0xdf6c2219d198e48749df0b4074dd92c985fede5b2aa57a005558ec4a9d836c40"
+        ]
+      },
+      "gift": {
+        "rootId": "4",
+        "transactions": [
+          "0xe74f35222eb50cded9e07a8b884c6179150421c90d3380f32c41eba0dfdeb139",
+          "0xd9b67ebf5414d0dc52ef263601c03bb434d9621e6e9c0ee4b779f9595cbf388e",
+          "0x8e39e8f84d1532c4a2e0305ba6b8623fb9e1ce53ab24311009caecd4735b0b4d",
+          "0xa079c8a7909d2dca31969ae3d7ce2486c934eb1f1ceb031719884d0b9501d27c",
+          "0x0e989b3f544b3968cac1f10e0be9c5f8cee9d359246b4a8c47e7d893ce14dbb6"
+        ]
+      },
+      "protection": {
+        "transactions": [
+          "0x20ad41ce7bb28ed8e7b5565ce12baf62201eb02a3e4ee7051102eb9f041a7dfc",
+          "0x8e39e8f84d1532c4a2e0305ba6b8623fb9e1ce53ab24311009caecd4735b0b4d"
+        ]
+      }
+    },
+    "policyChecks": [
+      {
+        "label": "Insufficient balance",
+        "error": "PolicyDenied",
+        "execution": "read-only"
+      },
+      {
+        "label": "Restricted buyer",
+        "error": "Unauthorized",
+        "execution": "read-only"
+      },
+      {
+        "label": "Transfer budget exhausted",
+        "error": "PolicyDenied",
+        "execution": "read-only"
+      },
+      {
+        "label": "Double redemption",
+        "error": "Invalid",
+        "execution": "read-only"
+      },
+      {
+        "label": "Transfer cap",
+        "error": "PolicyDenied",
+        "execution": "read-only"
+      },
+      {
+        "label": "Zero quantity",
+        "error": "PolicyDenied",
+        "execution": "read-only"
+      }
+    ],
+    "expiry": "1796708519",
+    "lastBlock": "77680251",
+    "settlement": {
+      "buyer": "0.45",
+      "holder": "0.405",
+      "merchant": "0.045",
+      "token": "0xB6CEceAB302E2E4948951eE7843FC24E92933061"
+    }
+  },
+  "reports": [
+    "register expected hash 0x8858b75a5da541f4e2c242b51c5ce77197765b11bc0f5cdec68c4362e8f58c48; maximum 0.0013360000018 OKB",
+    "register confirmed at 77680231; paid 0.001332523261626163 OKB",
+    "deploy expected hash 0xa3dcc7e046b74a0867e48702bf49c928be9ce7ce404744b8283fd5ddeb6d1b0c; maximum 0.0000660000033 OKB",
+    "deploy confirmed at 77680232; paid 0.000059135502956775 OKB",
+    "merchant expected hash 0x1cf298c47f634253b976c030f40d5cb6b2433acd90028f0ecd850c85a77e4e2b; maximum 0.000001087360054368 OKB",
+    "merchant confirmed at 77680233; paid 0.000000945520047276 OKB",
+    "service expected hash 0x56db8a5b5cb45cb157fc70f477a1c80bb8cdda5c34f8c3ae7a3d9fedde947e39; maximum 0.000002146260107313 OKB",
+    "service confirmed at 77680234; paid 0.000001866300093315 OKB",
+    "package-10 expected hash 0x84fe7154fb716c19137f1f74924f8084373861e57271fa2c5c546d978f48af89; maximum 0.000002249140112457 OKB",
+    "package-10 confirmed at 77680235; paid 0.000001944420097221 OKB",
+    "issue-10 expected hash 0x5bdd84436f3333fb2e6d7a89600a3ea7ed3a96ddd4b8c01fb9cd83c50a526eef; maximum 0.000004345260217263 OKB",
+    "issue-10 confirmed at 77680236; paid 0.000003778480188924 OKB",
+    "request-4 expected hash 0xd521b5ae135b500b5fae91edfe8beb7e83632fddb368f54c53b9723b22138869; maximum 0.00000228660011433 OKB",
+    "request-4 confirmed at 77680237; paid 0.000001988340099417 OKB",
+    "redeem-4 expected hash 0x815b832c70fa3679e32046935f4fef78dc521f1584bdecfb28ff4c760b16bff2; maximum 0.000001678340083917 OKB",
+    "redeem-4 confirmed at 77680238; paid 0.000001459420072971 OKB",
+    "transfer-3 expected hash 0x8800ec8e506f872d436cd2f42f3b2c5fab113e73bc9e5ea9fe38ca974c17e916; maximum 0.00003270240163512 OKB",
+    "transfer-3 confirmed at 77680239; paid 0.000027996321399816 OKB",
+    "request-direct expected hash 0xc01009b05f83fb7c39e23b8144453ba44d93f8cc3af882a0c19d7f3a39fa790b; maximum 0.000001893300094665 OKB",
+    "request-direct confirmed at 77680240; paid 0.000001646340082317 OKB",
+    "redeem-direct expected hash 0xf2be8c5c27192ad980b694fca5139e95049ddb02f3c78a530ef8d7bdabf7da13; maximum 0.000001285040064252 OKB",
+    "redeem-direct confirmed at 77680241; paid 0.000001117420055871 OKB",
+    "offer expected hash 0x20c16325bcc8ad9485431b8a3f6193f1a91cb7adedab25ba6e3a6a4062430b78; maximum 0.000030888121544406 OKB",
+    "offer confirmed at 77680242; paid 0.000026847701342385 OKB",
+    "approve expected hash 0x4fe951c3837e7727a0ebfdb79a2b81442bc0585e7a0d4302bfe22660b60a35f9; maximum 0.000001283580064179 OKB",
+    "approve confirmed at 77680243; paid 0.000001108500055425 OKB",
+    "accept expected hash 0x20ad41ce7bb28ed8e7b5565ce12baf62201eb02a3e4ee7051102eb9f041a7dfc; maximum 0.000034928021746401 OKB",
+    "accept confirmed at 77680244; paid 0.000029835741491787 OKB",
+    "request-purchased expected hash 0x7e27dd41bc1f966ef1b7f3e8248dd874cd32462b552dba87e4c546a30277daa4; maximum 0.000001893300094665 OKB",
+    "request-purchased confirmed at 77680245; paid 0.000001646340082317 OKB",
+    "redeem-purchased expected hash 0xdf6c2219d198e48749df0b4074dd92c985fede5b2aa57a005558ec4a9d836c40; maximum 0.000001285040064252 OKB",
+    "redeem-purchased confirmed at 77680246; paid 0.000001117420055871 OKB",
+    "package-5 expected hash 0xe74f35222eb50cded9e07a8b884c6179150421c90d3380f32c41eba0dfdeb139; maximum 0.000001854240092712 OKB",
+    "package-5 confirmed at 77680247; paid 0.000001601040080052 OKB",
+    "issue-5 expected hash 0xd9b67ebf5414d0dc52ef263601c03bb434d9621e6e9c0ee4b779f9595cbf388e; maximum 0.000003558660177933 OKB",
+    "issue-5 confirmed at 77680248; paid 0.000003094480154724 OKB",
+    "gift-2 expected hash 0x8e39e8f84d1532c4a2e0305ba6b8623fb9e1ce53ab24311009caecd4735b0b4d; maximum 0.000032696721634836 OKB",
+    "gift-2 confirmed at 77680249; paid 0.000027991381399569 OKB",
+    "request-gift expected hash 0xa079c8a7909d2dca31969ae3d7ce2486c934eb1f1ceb031719884d0b9501d27c; maximum 0.000001893300094665 OKB",
+    "request-gift confirmed at 77680250; paid 0.000001646340082317 OKB",
+    "redeem-gift expected hash 0x0e989b3f544b3968cac1f10e0be9c5f8cee9d359246b4a8c47e7d893ce14dbb6; maximum 0.000001285040064252 OKB",
+    "redeem-gift confirmed at 77680251; paid 0.000001117420055871 OKB"
+  ]
+}
