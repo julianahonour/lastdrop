@@ -37,3 +37,11 @@ The standard JSON exports were checked with Solidity `0.8.28+commit.7893614a`, o
 ```sh
 forge verify-contract --compiler-version v0.8.28+commit.7893614a --show-standard-json-input "$LEDGER_ADDRESS" contracts/src/LastDrop.sol:LastDrop
 ```
+
+## Verified mainnet ledger
+
+X Layer mainnet block 77797355 contains the successful deployment of ledger `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` and policy adapter `0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967`. Both official RPCs matched creation calldata and deployed runtime against the pinned build. The adapter uses processor #180, circuit 24 and the registered 495-gate netlist. Its allow and deny calls passed. The ledger payment asset is native USDC.
+
+OKLink returned `Pass - Verified` for both contracts using Foundry's OKLink verifier. [Ledger source](https://www.oklink.com/x-layer/address/0x57A7885A4E35449a08f257beEF27EC2501BcBc2d#contract) · [Adapter source](https://www.oklink.com/x-layer/address/0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967#contract) · [Dual-RPC evidence](evidence/tapeout/mainnet-ledger.json)
+
+Batch 2 cost 0.000059135502956775 OKB. The cumulative release cost is 0.002053330984666549 OKB and the remaining approved envelope is 0.000446669015333451 OKB. Batch 3 requires separate approval.

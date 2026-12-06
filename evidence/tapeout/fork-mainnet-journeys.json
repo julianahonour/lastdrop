@@ -1,0 +1,233 @@
+{
+  "scope": "Isolated loopback fork using deployed mainnet ledger and funded wallet state",
+  "block": "77797522",
+  "ledger": "0x57A7885A4E35449a08f257beEF27EC2501BcBc2d",
+  "gasPriceWei": "20000001",
+  "byRole": {
+    "operator": "0.000018041920902096",
+    "holder": "0.000084823744241187",
+    "recipient": "0.000035883501794175"
+  },
+  "totalOkb": "0.000138749166937458",
+  "receipts": [
+    {
+      "key": "merchant",
+      "role": "operator",
+      "hash": "0xf588131fcaeb07d87497d936d9ff8afbbf34f6109474c0064bd142c4faeb6c92",
+      "block": "77797523",
+      "gasUsed": "47276"
+    },
+    {
+      "key": "service",
+      "role": "operator",
+      "hash": "0x502afa481db545db6840c21aa8c1c044216f3ead0a4268d6c0838d5af1b2b772",
+      "block": "77797524",
+      "gasUsed": "93315"
+    },
+    {
+      "key": "package-10",
+      "role": "operator",
+      "hash": "0x35a86a8fa34f89e75a6bfbddd05fd19aa6202b2f3fcf1b3fd4543230cae7f23a",
+      "block": "77797525",
+      "gasUsed": "97221"
+    },
+    {
+      "key": "issue-10",
+      "role": "operator",
+      "hash": "0x2bc653d201ab4619abebbf0a72854c04659626fd0d41159df77483584e869be3",
+      "block": "77797526",
+      "gasUsed": "188924"
+    },
+    {
+      "key": "request-4",
+      "role": "holder",
+      "hash": "0x2cabd4b36fd9a0bfea17d2e2be51add02f8201b980a83dbcd5b8bc8eeda53dd1",
+      "block": "77797527",
+      "gasUsed": "99417"
+    },
+    {
+      "key": "redeem-4",
+      "role": "operator",
+      "hash": "0xdae9205217795d462200de2b30f91a5b9f7f7820b96e847e4dc7a83297ac7307",
+      "block": "77797528",
+      "gasUsed": "72971"
+    },
+    {
+      "key": "transfer-3",
+      "role": "holder",
+      "hash": "0x622614238ce8fafc739939da3fa2f63b0ed788b75179371cf536fa3c9b3c40c5",
+      "block": "77797529",
+      "gasUsed": "1399816"
+    },
+    {
+      "key": "request-direct",
+      "role": "recipient",
+      "hash": "0x577df814b970404d1fecfb348331d40920b2c71fad96dccb51ca711ad4b71c57",
+      "block": "77797530",
+      "gasUsed": "82317"
+    },
+    {
+      "key": "redeem-direct",
+      "role": "operator",
+      "hash": "0xc1ef579baaf5068a5ad0013b746c69cd35b7caa105b6b45bcba50e35382831c8",
+      "block": "77797531",
+      "gasUsed": "55871"
+    },
+    {
+      "key": "offer",
+      "role": "holder",
+      "hash": "0xbfed5afe3460ded281638952f000ef6d454afe94e51e7a096651ac14e8d3f7b5",
+      "block": "77797532",
+      "gasUsed": "1342385"
+    },
+    {
+      "key": "approve",
+      "role": "recipient",
+      "hash": "0x92d1b80f38215920c37f18e77aa23d56c38c600117871f64acbd4ee9cfdea9d5",
+      "block": "77797533",
+      "gasUsed": "55437"
+    },
+    {
+      "key": "accept",
+      "role": "recipient",
+      "hash": "0x08012dc2e766ac53201f83fac527ca28b7875fe63a39d9218db78709b2e748b0",
+      "block": "77797534",
+      "gasUsed": "1491787"
+    },
+    {
+      "key": "request-purchased",
+      "role": "recipient",
+      "hash": "0x2840289f43d6b8daa63dfaa37b327121eb00c31f98d4dad064ff9d207e8c8eb2",
+      "block": "77797535",
+      "gasUsed": "82317"
+    },
+    {
+      "key": "redeem-purchased",
+      "role": "operator",
+      "hash": "0xaade41153db0e6fbf4c1d2238ac96a8c09f1fa300a2b25e8854db324667bf419",
+      "block": "77797536",
+      "gasUsed": "55871"
+    },
+    {
+      "key": "package-5",
+      "role": "operator",
+      "hash": "0x7f07af82077aa261606a20ec5982c7a5b12c2760f1495ab67989d2c7c5f0f713",
+      "block": "77797537",
+      "gasUsed": "80052"
+    },
+    {
+      "key": "issue-5",
+      "role": "operator",
+      "hash": "0x742809af46c133e8de063f8c09ed6a31faf6f060431cd0c578b7eb31deb133f5",
+      "block": "77797538",
+      "gasUsed": "154724"
+    },
+    {
+      "key": "gift-2",
+      "role": "holder",
+      "hash": "0x35671eb2bbdd4edfd4c6f85e0f832223eb51723bc27beab93840d95ac23eb73f",
+      "block": "77797539",
+      "gasUsed": "1399569"
+    },
+    {
+      "key": "request-gift",
+      "role": "recipient",
+      "hash": "0x2f655afd46879d1f3d240110f69b183dc58c95c54647d08a8196bc5d44bbe2d7",
+      "block": "77797540",
+      "gasUsed": "82317"
+    },
+    {
+      "key": "redeem-gift",
+      "role": "operator",
+      "hash": "0x8f77c18ceb72f4a9c0c97c751f3a530c6c6e46bd225177b5ab0a5ba19a133d83",
+      "block": "77797541",
+      "gasUsed": "55871"
+    }
+  ],
+  "cases": {
+    "recovery": {
+      "rootId": "1",
+      "transactions": [
+        "0xf588131fcaeb07d87497d936d9ff8afbbf34f6109474c0064bd142c4faeb6c92",
+        "0x502afa481db545db6840c21aa8c1c044216f3ead0a4268d6c0838d5af1b2b772",
+        "0x35a86a8fa34f89e75a6bfbddd05fd19aa6202b2f3fcf1b3fd4543230cae7f23a",
+        "0x2bc653d201ab4619abebbf0a72854c04659626fd0d41159df77483584e869be3",
+        "0x2cabd4b36fd9a0bfea17d2e2be51add02f8201b980a83dbcd5b8bc8eeda53dd1",
+        "0xdae9205217795d462200de2b30f91a5b9f7f7820b96e847e4dc7a83297ac7307",
+        "0x622614238ce8fafc739939da3fa2f63b0ed788b75179371cf536fa3c9b3c40c5",
+        "0x577df814b970404d1fecfb348331d40920b2c71fad96dccb51ca711ad4b71c57",
+        "0xc1ef579baaf5068a5ad0013b746c69cd35b7caa105b6b45bcba50e35382831c8",
+        "0xbfed5afe3460ded281638952f000ef6d454afe94e51e7a096651ac14e8d3f7b5",
+        "0x08012dc2e766ac53201f83fac527ca28b7875fe63a39d9218db78709b2e748b0",
+        "0x2840289f43d6b8daa63dfaa37b327121eb00c31f98d4dad064ff9d207e8c8eb2",
+        "0xaade41153db0e6fbf4c1d2238ac96a8c09f1fa300a2b25e8854db324667bf419"
+      ]
+    },
+    "gift": {
+      "rootId": "4",
+      "transactions": [
+        "0x7f07af82077aa261606a20ec5982c7a5b12c2760f1495ab67989d2c7c5f0f713",
+        "0x742809af46c133e8de063f8c09ed6a31faf6f060431cd0c578b7eb31deb133f5",
+        "0x35671eb2bbdd4edfd4c6f85e0f832223eb51723bc27beab93840d95ac23eb73f",
+        "0x2f655afd46879d1f3d240110f69b183dc58c95c54647d08a8196bc5d44bbe2d7",
+        "0x8f77c18ceb72f4a9c0c97c751f3a530c6c6e46bd225177b5ab0a5ba19a133d83"
+      ]
+    },
+    "protection": {
+      "transactions": [
+        "0x08012dc2e766ac53201f83fac527ca28b7875fe63a39d9218db78709b2e748b0",
+        "0x35671eb2bbdd4edfd4c6f85e0f832223eb51723bc27beab93840d95ac23eb73f"
+      ]
+    }
+  },
+  "policyChecks": [
+    {
+      "label": "Insufficient balance",
+      "error": "PolicyDenied",
+      "execution": "read-only"
+    },
+    {
+      "label": "Restricted buyer",
+      "error": "Unauthorized",
+      "execution": "read-only"
+    },
+    {
+      "label": "Transfer budget exhausted",
+      "error": "PolicyDenied",
+      "execution": "read-only"
+    },
+    {
+      "label": "Double redemption",
+      "error": "Invalid",
+      "execution": "read-only"
+    },
+    {
+      "label": "Transfer cap",
+      "error": "PolicyDenied",
+      "execution": "read-only"
+    },
+    {
+      "label": "Zero quantity",
+      "error": "PolicyDenied",
+      "execution": "read-only"
+    },
+    {
+      "label": "transfer after expiry",
+      "error": "Expired",
+      "execution": "fork read-only"
+    },
+    {
+      "label": "redeem after expiry",
+      "error": "Expired",
+      "execution": "fork read-only"
+    }
+  ],
+  "expiry": "1796825758",
+  "lastBlock": "77797541",
+  "settlement": {
+    "buyer": "0.45",
+    "holder": "0.405",
+    "merchant": "0.045",
+    "token": "0xB6CEceAB302E2E4948951eE7843FC24E92933061"
+  }
+}

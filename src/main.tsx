@@ -1,3 +1,4 @@
+import mainnetLedger from '../evidence/tapeout/mainnet-ledger.json'
 import registration from '../evidence/tapeout/mainnet-registration.json'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -434,7 +435,9 @@ function ProofPage() {
       <dl><dt>Mainnet circuit</dt><dd>Processor #180 · circuit #{registration.circuitId} · block {registration.block}</dd>
       <dt>Registration receipt</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/tx/'+registration.hash}>View confirmed circuit registration</a></dd>
       <dt>Mainnet policy checks</dt><dd>Request 3 of 6: allow ({registration.allow.output}). Request 7 of 6: deny ({registration.deny.output}). These are direct processor reads.</dd>
-      <dt>Production ledger</dt><dd>{deployment && chain.id === 196 ? deployment : 'Awaiting authorized deployment'}</dd>
+      <dt>Production ledger</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/address/'+mainnetLedger.ledger}>{mainnetLedger.ledger}</a></dd>
+      <dt>Mainnet policy adapter</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/address/'+mainnetLedger.adapter}>{mainnetLedger.adapter}</a></dd>
+      <dt>Ledger creation receipt</dt><dd><a href={'https://www.okx.com/web3/explorer/xlayer/tx/'+mainnetLedger.hash}>Block {mainnetLedger.deploymentBlock}</a></dd>
       <dt>Fork verification</dt><dd>Processor #180, shangpeng, circuit #21 registered on the fork at block 77680227. The split used the deployed TapeOut evaluator.</dd>
       <dt>Replay evidence</dt><dd><a href="https://github.com/julianahonour/lastdrop/blob/main/evidence/tapeout/fork-release-receipts.json">Inspect fork receipts and USDC settlement</a></dd></dl>
       <Query state={state}>{live => live && <dl><dt>Production adapter</dt><dd>{live.engine}</dd><dt>Processor</dt><dd>{live.processor}</dd>

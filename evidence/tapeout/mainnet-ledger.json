@@ -1,0 +1,55 @@
+{
+  "chainId": 196,
+  "rpcs": [
+    "https://rpc.xlayer.tech",
+    "https://xlayerrpc.okx.com"
+  ],
+  "status": "success",
+  "hash": "0x7bceeff211fd5a0bc174756d0bbde0b2a8beed397bbe0b13af8b1e44208b5bac",
+  "deploymentBlock": "77797355",
+  "blockHash": "0xa1f2879006bb128af2fd6bf5dab78d98475c9451a7096b53d97feafc329c65ed",
+  "ledger": "0x57A7885A4E35449a08f257beEF27EC2501BcBc2d",
+  "adapter": "0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967",
+  "signer": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+  "processor": "0x7335a50819d44402e3D5E00239bBB80A13E7308F",
+  "circuitId": "24",
+  "nativeUsdc": "0xB6CEceAB302E2E4948951eE7843FC24E92933061",
+  "netlistHash": "0x74c60980dd72a8555fcefa863f60058b4ea7f6ee357ad9a3f8a9d9712c5133f0",
+  "allow": true,
+  "deny": false,
+  "creationCalldataHash": "0xfc7f0ccaf8921e799b6a0cb5b39398720bb7dde32b28fd170d707b9e4673ee13",
+  "snapshot": "77797522",
+  "snapshotHash": "0x28f446b026d5acf4dff1e9a01a512842754863eb185736e5ecd1aeb49414e136",
+  "ledgerRuntimeHash": "0xb2513784fb47cbe06c32f4cebc5b0cb087948139ddb2eadf26190e1c6366bbb2",
+  "adapterRuntimeHash": "0xdbad8f92a05953d0dc0f6136862b0cbae2d03b960ca3705ef3a3d1c1ca072aee",
+  "wallets": [
+    {
+      "role": "operator",
+      "address": "0x2dFA9a152F2C9441e96Ed5307733F717E3165426",
+      "okb": "0.000146669015333451",
+      "usdc": "0",
+      "nonce": 3
+    },
+    {
+      "role": "holder",
+      "address": "0x9F543006fe7F1E38af4117692768A21ff40C87d9",
+      "okb": "0.00018",
+      "usdc": "0",
+      "nonce": 0
+    },
+    {
+      "role": "recipient",
+      "address": "0x32d29D8aCFE73E66DB6Cb9F893900B5c45A56DA6",
+      "okb": "0.00015",
+      "usdc": "0.461324",
+      "nonce": 0
+    }
+  ],
+  "cost": "59135502956775",
+  "gasPrice": "20000001",
+  "gasUsed": "2956775",
+  "effectiveGasPrice": "20000001",
+  "deploymentOkb": "0.000059135502956775",
+  "cumulativeOkb": "0.002053330984666549",
+  "remainingOkb": "0.000446669015333451"
+}

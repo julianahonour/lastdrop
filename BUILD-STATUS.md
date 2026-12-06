@@ -19,3 +19,7 @@ Resume at [DEPLOYMENT.md](DEPLOYMENT.md). Use the verified signers and get permi
 X Layer mainnet circuit 24 is registered on processor #180. Both official RPCs verified the successful receipt at block 77796449, the 495-NAND burn, the registered netlist and allow and deny outputs. Mint and registration cost 0.001994195481709774 OKB combined.
 
 Both RPCs simulated ledger creation with circuit 24 at 2,981,409 gas. Batch 2 and Batch 3 await separate approval. Vercel production configuration awaits the ledger receipt and publication approval. [Verification evidence](evidence/tapeout/mainnet-registration.json)
+
+## Mainnet ledger checkpoint
+
+Ledger and policy adapter deployed at X Layer block 77797355. Both official RPCs verified receipt, bytecode, circuit configuration, allow and deny results, native USDC configuration and per-wallet balances. OKLink verified both Solidity sources. Vercel has the receipt-derived ledger address and deployment block. Mainnet customer transactions and site publication await separate approvals. [Ledger evidence](evidence/tapeout/mainnet-ledger.json)

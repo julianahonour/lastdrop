@@ -36,3 +36,9 @@ The three signing batches passed a signed full rehearsal on the isolated X Layer
 Circuit 24 was verified on both official X Layer RPCs. The deployment transaction is contract creation from the operator at nonce 2 with zero native value and constructor arguments `(0x7335a50819d44402e3D5E00239bBB80A13E7308F, 24)`. Both RPCs estimated 2,981,409 gas at 20,000,001 wei per gas, or 0.000059628182981409 OKB. The batch limit is 3,300,000 gas and 0.0000660000033 OKB. The predicted ledger and adapter addresses in the evidence are for preflight comparison. Use receipt-derived deployment metadata for production.
 
 Reproduce the read-only checks with `node scripts/verify-mainnet-registration.mjs` before ledger deployment. After separate Batch 2 authorization, run `node scripts/run-release-batch.mjs deploy --execute` from the repository root and unlock the operator keystore through the hidden prompt. [Dual-RPC evidence](../evidence/tapeout/mainnet-registration.json)
+
+## Batch 3 checkpoint after ledger deployment
+
+The 19 customer-facing transactions passed on a localhost fork at block 77797522 using the deployed ledger, circuit 24 and the funded wallet state. The rehearsal used impersonation only on localhost. It verified conservation, inherited terms, the 0.45 USDC resale and the 0.405/0.045 USDC seller and merchant settlement. Eight read-only rejection checks passed, including transfer and redemption after expiry. The expiry fixture is outside the planned 19 transactions.
+
+The fork used 0.000138749166937458 OKB at the refreshed gas price, below the existing 0.00027 OKB Batch 3 maximum. Both official RPCs confirmed each wallet covers its role cap. After separate Batch 3 approval, use `node scripts/run-release-batch.mjs journeys --execute` with the deployment and shared demo passphrases at the hidden prompts. [Fork rehearsal evidence](../evidence/tapeout/fork-mainnet-journeys.json)

@@ -8,8 +8,8 @@ LastDrop is a Vite static application. Use project `lastdrop`, repository `julia
 | --- | --- |
 | `VITE_CHAIN_ID` | `196` |
 | `VITE_RPC_URL` | `https://rpc.xlayer.tech` |
-| `VITE_LEDGER_ADDRESS` | Verified creation receipt's ledger address |
-| `VITE_LEDGER_DEPLOYMENT_BLOCK` | Verified creation receipt's block number, in decimal |
+| `VITE_LEDGER_ADDRESS` | `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` |
+| `VITE_LEDGER_DEPLOYMENT_BLOCK` | `77797355` |
 | `VITE_VERIFIED_CASES` | Optional JSON object described in the [case manifest reference](RENDER.md#dashboard-settings-after-approval). Provide only verified mainnet hashes. |
 | `VERCEL_GIT_COMMIT_SHA` | Vercel system variable for Git builds, with system variables exposed |
 | `LASTDROP_BUILD_COMMIT` | Full checked-out Git SHA for local prebuilt packaging |
