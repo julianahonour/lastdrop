@@ -89,3 +89,7 @@ Follow-up token reads at block 77743719 found zero native USDC and zero on both 
 Both official RPCs agreed at block 77745358 on balances of 0.00220 OKB for the deployer, 0.00018 OKB for the holder, and 0.00015 OKB for the buyer. Buyer native USDC was 0.461324. The issued token and successful incoming receipt were independently checked at block 77745035. The release requires only 0.45 USDC and stays under the 0.00250 OKB spending cap. [Native USDC receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x1a232ad5507dfb1adccc91a37221cb5908cf37348089b1b766a49a2526c8b195) · [Funding inventory](../evidence/tapeout/mainnet-recovery.json)
 
 Owner approval covers the exact 495-NAND mint only. The interactive local signer flow checks live simulation, gas, both nonces, processor pins, fee and the recovered sender. The command records only the expected public transaction hash before any network submission. Use the journal to verify uncertain submissions before any repeat action.
+
+## Confirmed mainnet mint
+
+The approved 495-NAND transaction succeeded at block `77746514` and held the verified 495-NAND balance on both official RPCs. Native value was 0.00066 OKB. Execution used 83,611 gas at 20,000,001 wei per gas for actual total expenditure of **0.000661672220083611 OKB**. The overall release cap has **0.001838327779916389 OKB** remaining. [Mint receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x652e3cd6d72fdb3372ed1b5b50617ab808f6d6583cf78d2050642ab598b3761d) · [Cross-RPC evidence](../evidence/tapeout/mainnet-mint.json)
