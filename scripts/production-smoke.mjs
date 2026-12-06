@@ -19,7 +19,7 @@ try {
     const failures = []
     page.on('pageerror',error=>failures.push(error.message))
     for (const [route,title] of [
-      ['/','Good days'],['/merchant','Merchant workspace'],['/wallet','My day passes'],['/activity','Live activity'],
+      ['/','Sell or gift'],['/demo','Try the interactive demo'],['/merchant','Merchant workspace'],['/wallet','My day passes'],['/activity','Live activity'],
       ['/cases','Verified cases'],['/proof','Proof of authorization'],['/redeem','Redeem day passes'],
       ...(process.env.LASTDROP_PASS_ID ? [['/passes/'+process.env.LASTDROP_PASS_ID,'Day pass']] : []),
       ...(process.env.LASTDROP_OFFER_ID ? [['/claim/'+process.env.LASTDROP_OFFER_ID,'Resale offer']] : []),
@@ -27,6 +27,17 @@ try {
       const response = await page.goto(new URL(route,base).href)
       assert.ok(response?.ok(),route)
       await page.getByRole('heading',{level:1,name:new RegExp(title,'i')}).waitFor()
+      if(route==='/demo') {
+        await page.getByRole('button',{name:'Start demo'}).click()
+        for(const name of ['Use four days','Transfer three days','List the remaining days','Review buyer checkout','Replay purchase','Review final ownership','Finish replay']){
+          await page.getByRole('button',{name,exact:true}).click()
+        }
+        await page.getByRole('link',{name:'Open full verified case'}).waitFor()
+        await page.getByRole('button',{name:'Test merchant protections'}).click()
+        await page.getByRole('button',{name:'Start demo'}).click()
+        await page.getByRole('button',{name:'Transfer zero days'}).click()
+        await page.getByText('Request rejected',{exact:true}).waitFor()
+      }
       if (route==='/activity') {
         await page.getByRole('heading',{name:'Recent receipts'}).waitFor()
         assert.equal(await page.getByRole('alert').count(),0,'Activity RPC error')
@@ -58,7 +69,7 @@ try {
     }
     assert.deepEqual(failures,[])
     if(process.env.LASTDROP_SCREENSHOTS) {
-      for(const route of ['/cases','/activity','/proof']) {
+      for(const route of ['/','/demo','/cases','/activity','/proof']) {
         await page.goto(new URL(route,base).href)
         if(route==='/cases') await page.locator('#protection').getByText(/Confirmed X Layer activity/).waitFor()
         if(route==='/activity') {
@@ -66,7 +77,7 @@ try {
           await page.getByRole('heading',{name:'Controlled release totals'}).waitFor()
         }
         if(route==='/proof') await page.getByText('Production adapter',{exact:true}).waitFor()
-        await page.screenshot({path:process.env.LASTDROP_SCREENSHOTS+'/'+width+route.replace('/','-')+'.png',fullPage:true})
+        await page.screenshot({path:process.env.LASTDROP_SCREENSHOTS+'/'+width+(route==='/'?'-home':route.replace('/','-'))+'.png',fullPage:false})
       }
     }
     await page.close()

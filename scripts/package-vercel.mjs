@@ -11,7 +11,7 @@ mkdirSync(output,{recursive:true})
 cpSync('dist',join(output,'static'),{recursive:true})
 const routes = [
   {handle:'filesystem'},
-  {src:'/(wallet|merchant|proof|activity|redeem|cases)/?',dest:'/index.html'},
+  {src:'/(wallet|merchant|proof|activity|redeem|cases|demo)/?',dest:'/index.html'},
   {src:'/(passes|claim)/[0-9]+/?',dest:'/index.html'},
 ]
 writeFileSync(join(output,'config.json'),JSON.stringify({version:3,routes},null,2)+'\n')

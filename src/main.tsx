@@ -1,3 +1,4 @@
+import {Demo, ProductHome} from './product'
 import mainnetLedger from '../evidence/tapeout/mainnet-ledger.json'
 import registration from '../evidence/tapeout/mainnet-registration.json'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
@@ -48,52 +49,6 @@ function Ticket({title, total, remaining, reserved = 0, detail, label, confirmed
     <div className="ticket-foot"><span><i className="legend spent"/> Used or moved</span><span><i className="legend available"/> Available</span>
       {reserved > 0 && <span><i className="legend selected"/> Selected</span>}</div>
   </article>
-}
-
-const dollars = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
-
-function Home() {
-  const [quantity, setQuantity] = useState(3)
-  const total = quantity * 750
-  const fee = total / 10
-  return <>
-    <section className="hero wrap">
-      <div className="hero-copy"><h1>Good days <br/>don’t go to <br/>waste.</h1>
-        <p>Pass on prepaid coworking days under the operator’s original rules.</p>
-        <div className="actions"><a className="button primary" href="/wallet">Open my wallet</a><a className="button secondary" href="#tour">Explore a pass</a></div>
-      </div>
-      <div className="hero-pass">
-        <div className="hero-photo" role="img" aria-label="Sunlit shared coworking desk"/>
-        <Ticket title="Coworking day pass" total={10} remaining={6} reserved={quantity} detail="Illustrative pass" label="Workspace access"/>
-        <div className="hero-quantity"><div><strong>{quantity} of 6 days</strong><br/><span>Selected to pass on</span></div>
-          <div className="quantity-buttons" role="group" aria-label="Preview quantity">
-            <button type="button" aria-label="Select one fewer day" disabled={quantity===1} onClick={()=>setQuantity(quantity-1)}>−</button>
-            <button type="button" aria-label="Select one more day" disabled={quantity===6} onClick={()=>setQuantity(quantity+1)}>+</button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="tour" id="tour">
-      <div className="wrap tour-grid"><div>
-        <h2>Six days.<br/>Still yours to use.</h2>
-        <p>Start with ten days for $100. Use four. If your plans change, pass on the days you have left when your operator allows it.</p>
-        <div className="tour-control"><label htmlFor="preview-quantity">Days to pass on <strong>{quantity}</strong></label>
-          <input id="preview-quantity" type="range" min="1" max="6" value={quantity} onChange={e => setQuantity(Number(e.target.value))}/>
-        </div>
-        <p className="preview-result" aria-live="polite">You keep <strong>{6 - quantity}</strong>. The recipient gets <strong>{quantity}</strong> with the same expiry.</p>
-        <dl className="preview-policy"><div><dt>Original expiry</dt><dd>30 December 2026</dd></div><div><dt>Example policy</dt><dd>Up to 6 days per transfer</dd></div></dl>
-      </div><div>
-        <div className="split-preview" role="group" aria-label="Illustrative pass allocation">
-          <div><span>Your pass</span><strong>{6 - quantity}</strong><span>days retained</span></div>
-          <div><span>Recipient pass</span><strong>{quantity}</strong><span>days received</span></div>
-        </div>
-        <div className="receipt" aria-label="Illustrative resale estimate"><span>Estimated buyer payment</span><strong>{dollars.format(total/100)}</strong><span>Seller receives</span><strong>{dollars.format((total-fee)/100)}</strong><span>Operator receives at 10%</span><strong>{dollars.format(fee/100)}</strong></div>
-        <p className="receipt-note">Illustrative pricing at $7.50 per day, before gas.</p>
-      </div></div>
-    </section>
-    <section className="wrap proof-call proof-home"><div><h2>Good for the space, too.</h2><p>Operators set the transfer limits and expiry, and can earn a share of each resale. A transfer moves existing days between holders.</p><a className="button secondary" href="/merchant">Merchant workspace</a></div>
-      <div><h2>Follow the pass.</h2><p>TapeOut checks whether the requested days can move. View the public evaluator reads and the LastDrop fork rehearsal on X Layer.</p><a className="button secondary" href="/proof">View technical proof</a></div></section>
-  </>
 }
 
 function useQuery<T>(load: () => Promise<T>, dependencies: React.DependencyList) {
@@ -543,10 +498,11 @@ function App() {
 
   const wrongNetwork = network !== undefined && network !== chain.id
   const actionBusy = busy || wrongNetwork
-  const needsDeployment = !['/','/proof','/activity','/cases'].includes(path)
+  const needsDeployment = !['/','/proof','/activity','/cases','/demo'].includes(path)
   let content
-  if (needsDeployment && !deployment) content=<Section title="Live workspace unavailable" intro="LastDrop’s ledger address has not been configured."><div className="actions"><a href="/#tour" className="button primary">Explore a pass</a><a href="/proof" className="button secondary">View technical proof</a></div></Section>
-  else if (path==='/') content=<Home/>
+  if (needsDeployment && !deployment) content=<Section title="Live workspace unavailable" intro="LastDrop’s ledger address has not been configured."><div className="actions"><a href="/demo" className="button primary">Explore a pass</a><a href="/proof" className="button secondary">View technical proof</a></div></Section>
+  else if (path==='/') content=<ProductHome/>
+  else if (path==='/demo') content=<Demo/>
   else if (path==='/wallet') content=<WalletPage {...{account,revision}} connect={()=>void connect()}/>
   else if (path.startsWith('/passes/')) content=<PassPage id={routeId('/passes')} {...{account,revision,send}} busy={actionBusy}/>
   else if (path==='/merchant') content=<MerchantPage {...{account,revision,send}} busy={actionBusy}/>
@@ -559,8 +515,8 @@ function App() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="shell"><div className="wrap nav"><Mark/><nav aria-label="Main navigation">
-    {[['/wallet','Wallet'],['/merchant','For operators'],['/cases','Cases'],['/proof','Proof']].map(([href,label])=><a aria-current={path===href ? 'page':undefined} key={href} href={href}>{label}</a>)}</nav>
-    <button className="button secondary connect" onClick={()=>void connect(wrongNetwork)}>{wrongNetwork ? 'Switch network' : account ? short(account) : 'Connect wallet'}</button></div></header>
+    {(path==='/' || path==='/demo' ? [['/','Product'],['/#how','How it works'],['/demo','Demo'],['/cases','Cases'],['/activity','Activity'],['/proof','Proof']] : [['/wallet','Wallet'],['/merchant','For operators'],['/demo','Demo'],['/cases','Cases'],['/proof','Proof']]).map(([href,label])=><a aria-current={path===href ? 'page':undefined} key={href} href={href}>{label}</a>)}</nav>
+    {path==='/' || path==='/demo' ? <a href="/wallet" className="button primary connect">Launch app</a> : <button className="button secondary connect" onClick={()=>void connect(wrongNetwork)}>{wrongNetwork ? 'Switch network' : account ? short(account) : 'Connect wallet'}</button>}</div></header>
     <main id="main" tabIndex={-1}>
       {deployment && chain.id !== 196 && <div className="notice">Local rehearsal · test wallets and assets</div>}
       {status && <div className={'notice status'+(status.error?' error':'')} role={status.error?'alert':'status'}>{status.text}
@@ -568,7 +524,7 @@ function App() {
         {status.link && <a href={status.link}>Open confirmed record</a>}</div>}
       {content}
     </main>
-    <footer className="shell"><div className="wrap footer"><Mark/><p>Use it. Transfer it. Don’t lose it.</p><a href="/activity">Live activity</a><a href="/redeem">Redeem</a></div></footer>
+    <footer className="shell"><div className="wrap footer"><Mark/><p>Prepaid coworking days on X Layer.</p><a href="/activity">Live activity</a><a href="/proof">Contracts and proof</a><a href="https://github.com/julianahonour/lastdrop">GitHub</a></div></footer>
   </>
 }
 
