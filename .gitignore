@@ -163,3 +163,6 @@ vite.config.ts.timestamp-*
 /broadcast/
 /keystores/
 /.hallmark/
+
+# Local review recovery and generated rehearsal evidence
+/.lastdrop-review/

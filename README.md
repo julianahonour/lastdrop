@@ -8,6 +8,8 @@ LastDrop lets participating businesses issue credits that customers can redeem, 
 
 [Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
 
+[Redesigned preview (Vercel sign-in)](https://lastdrop-2gngkigjr-julianahonour20-8470s-projects.vercel.app) · [Review and testing guide](docs/PRODUCT-REVIEW.md)
+
 ![LastDrop homepage showing the verified credit and payment flow](evidence/visual/review-credit-flow-desktop.png)
 
 ## Built with X Layer and TapeOut

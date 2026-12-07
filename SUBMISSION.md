@@ -16,7 +16,7 @@ LastDrop gives independent coworking operators a way to issue time-limited prepa
 - Both official RPCs confirmed all 22 transactions. Three are infrastructure transactions. Batch 3 contains 18 ledger transactions and the USDC approval. [Receipt index and decoded events](evidence/tapeout/mainnet-release.json)
 - [Production website](https://lastdrop-eosin.vercel.app) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Controlled activity](https://lastdrop-eosin.vercel.app/activity?through=77800872).
 - Repository remote: [julianahonour/lastdrop](https://github.com/julianahonour/lastdrop). Public visibility and checkpoint availability must be confirmed.
-- Final demo video awaits owner acceptance of the deployed website and narrator. [Narration and storyboard](docs/DEMO-VIDEO.md)
+- A captioned narration preview is available for review. Final demonstration video is pending. [Narration and storyboard](docs/DEMO-VIDEO.md)
 
 ## Judge walkthrough
 
@@ -28,8 +28,8 @@ The repository includes unit, fuzz, invariant, mainnet-fork and Playwright tests
 
 Third-party runtime packages are pinned in the lockfile. Original assets include an AI-generated coworking illustration and the LastDrop pass mark. Repository materials use the license preserved in [LICENSE](LICENSE). Reference implementations are credited in [the TapeOut notes](docs/TAPEOUT-INTEGRATION.md).
 
-The organizer lists December 7, 2026 at 23:59 UTC, provisionally. Multiple submissions by one participant remain unconfirmed. Final demo production and submission await owner authorization. [Compliance and organizer links](MASTER-COMPLIANCE.md) · [Vercel release](docs/VERCEL.md) · [Video readiness](docs/VIDEO-READINESS.md)
+The organizer lists December 7, 2026 at 23:59 UTC, provisionally. Multiple submissions by one participant remain unconfirmed. The final demonstration video and submission are pending. [Compliance and organizer links](MASTER-COMPLIANCE.md) · [Vercel release](docs/VERCEL.md) · [Video readiness](docs/VIDEO-READINESS.md)
 
 [Desktop production screenshot](evidence/visual/production-home-desktop.png) · [Mobile production screenshot](evidence/visual/production-home-mobile.png) · [Verified recovery case screenshot](evidence/visual/production-verified-recovery.png)
 
-The public artifact reports source checkpoint `8883ae0`. Four-viewport production acceptance and six local Playwright regressions passed. The short captioned single-narrator preview is available for owner review. The final film awaits site and voice approval. [Acceptance results](docs/VISUAL-QA.md) · [Preview and narration](docs/DEMO-VIDEO.md)
+The public artifact reports source checkpoint `8883ae0`. Four-viewport production acceptance and six local Playwright regressions passed. The short captioned single-narrator preview is available for owner review. The final film is pending review of the site and narration. [Acceptance results](docs/VISUAL-QA.md) · [Preview and narration](docs/DEMO-VIDEO.md)
