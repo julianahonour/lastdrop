@@ -24,8 +24,8 @@ for index, scene in enumerate(timing, 1):
 # Inspect the right-hand video and still panels at four frames per second.
 # A white or black loading frame has almost no luminance spread across the crop.
 for label, start, length, crop in [
-    ("homepage", 27.16, 8.68, "800:450:1010:260"),
-    ("walkthrough", 44.16, 22.68, "690:375:1120:400"),
+    ("homepage", 27.00, 8.84, "800:450:1010:260"),
+    ("walkthrough", 44.00, 22.84, "690:375:1120:400"),
     ("gift", 82.64, 2.20, "750:380:1040:300"),
 ]:
     size = 32 * 18

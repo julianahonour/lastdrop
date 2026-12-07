@@ -10,7 +10,7 @@ Built on **X Layer** for verifiable ownership and native USDC settlement. **Tape
 
 [Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet activity](https://lastdrop-eosin.vercel.app/activity?through=77800872) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
 
-[Redesigned preview (Vercel sign-in)](https://lastdrop-2gngkigjr-julianahonour20-8470s-projects.vercel.app) · [Review and testing guide](docs/PRODUCT-REVIEW.md)
+[Redesigned preview (Vercel sign-in)](https://lastdrop-bwdfj207u-julianahonour20-8470s-projects.vercel.app) · [Captioned demonstration (Vercel sign-in)](https://lastdrop-bwdfj207u-julianahonour20-8470s-projects.vercel.app/#watch) · [Review and testing guide](docs/PRODUCT-REVIEW.md)
 
 ![LastDrop homepage showing the verified credit and payment flow](evidence/visual/review-credit-flow-desktop.png)
 
