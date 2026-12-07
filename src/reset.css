@@ -1,0 +1,62 @@
+/* Hallmark: prepaid value illustrated as credit and settlement paths. */
+/* Critique: use labelled actors and reserves, with different motion for units and payments. */
+:root{
+ --ld-paper:#f8f3e8;--ld-ivory:#fffaf1;--ld-ink:#241b2d;--ld-muted:#5c4b60;
+ --ld-plum:#39234b;--ld-purple:#563471;--ld-lilac:#d9c3eb;--ld-line:#d9cad9;
+ --ld-peach:#ffc28d;--ld-salmon:#b54b22;--ld-track:#a186ad;--ld-glow:#74588435;--ld-grid:#f0def140;
+}
+body:has(.product-home),body:has(.demo-shell.standalone),body:has(.workspace){
+ --paper:var(--ld-ivory);--paper-deep:var(--ld-paper);--ink:var(--ld-ink);--forest:var(--ld-purple);--forest-dark:var(--ld-ink);--muted:var(--ld-muted);--line:var(--ld-line);
+ --ft-white:var(--ld-ivory);--ft-navy:var(--ld-ink);--ft-secondary:var(--ld-muted);--ft-rule:var(--ld-line);--ft-ice:var(--ld-paper);--ft-sky:var(--ld-lilac);--ft-blue:var(--ld-purple);--ft-deep:var(--ld-plum);
+}
+.product-home .hero-band{background:linear-gradient(112deg,var(--ld-ivory) 48%,var(--ld-lilac))}
+.product-home .fintech-hero{padding-block:clamp(36px,5vw,72px);gap:clamp(24px,5vw,72px);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.fintech-copy h1{font-size:clamp(2.4rem,4.05vw,4.1rem);max-width:18ch;letter-spacing:-.05em;text-wrap:balance}
+.fintech-copy .product-position{margin-bottom:12px;font-size:.9rem;color:var(--ld-purple);font-weight:650}
+.replay-console{margin:0;background:var(--ld-plum);color:var(--ld-ivory);border-radius:12px;box-shadow:0 16px 48px var(--ld-glow);overflow:hidden}
+.replay-console figcaption,.replay-status,.replay-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px}
+.replay-console figcaption{font-size:.76rem;border-bottom:1px solid var(--ld-track)}
+.credit-map{display:block;width:100%;height:auto;background:var(--ld-plum);font-family:var(--ft-font);color:var(--ld-ivory)}
+.map-dot{fill:var(--ld-grid)} .motion-track{fill:none;stroke:var(--ld-track);stroke-width:1.4;stroke-dasharray:4 4}
+.motion-track.active{stroke:var(--ld-peach);stroke-width:2;stroke-dasharray:none}
+.map-node rect,.map-settlement rect{fill:var(--ld-ink);stroke:var(--ld-track)}
+.map-node text,.map-settlement text{fill:var(--ld-ivory)} .map-kicker,.map-detail,.map-settlement text{font-size:10px}
+.map-detail{fill:var(--ld-lilac)!important;font-size:8px} .map-value{font-size:15px;font-weight:700}
+.map-settlement text{text-anchor:middle}
+.travel{offset-distance:0%;opacity:0;animation:credit-travel 1.25s cubic-bezier(.18,.66,.31,1) both;offset-rotate:0deg}
+.travel.credit{fill:var(--ld-lilac)} .travel.money{fill:var(--ld-peach)}
+.travel.money:nth-of-type(2){animation-delay:350ms}
+@keyframes credit-travel{0%{offset-distance:0%;opacity:0}12%{opacity:1}88%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.replay-status{min-height:76px;border-top:1px solid var(--ld-track)}
+.replay-status p{font-variant-numeric:tabular-nums;margin:0;font-size:.78rem;color:var(--ld-lilac)} .replay-status a{font-variant-numeric:tabular-nums;color:var(--ld-ivory);white-space:nowrap;font-size:.78rem}
+.replay-controls{padding-block:0 8px}
+.replay-controls button{background:transparent;color:var(--ld-ivory);border:0;min-height:44px}
+.replay-steps{display:flex;flex:1;align-items:center}
+.replay-steps button{min-width:0;flex:1;position:relative;padding:0 2px}
+.replay-steps button::before{content:"";display:block;height:3px;background:var(--ld-track);border-radius:2px}
+.replay-steps button[aria-current]::before{background:var(--ld-peach)}
+.value-story,.workspace-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px);padding-block:clamp(36px,6vw,80px);border-bottom:1px solid var(--ld-line)}
+.value-story h2{font-size:clamp(2rem,4vw,3.5rem)}
+.value-ledger,.workspace-preview-copy{background:var(--ld-paper);padding:24px}
+.value-ledger dl,.workspace-preview-copy dl{margin:0 0 16px}
+.value-ledger dl div,.workspace-preview-copy dl div{padding:8px 0;border-bottom:1px solid var(--ld-line)}
+.value-ledger dd,.workspace-preview-copy dd{margin:0;color:var(--ld-muted)}
+.demo-transaction{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:center;margin-block:12px}
+.demo-transaction .credit-map,.workspace-preview-map .credit-map{border-radius:8px}
+.demo-transaction .demo-balances{grid-template-columns:minmax(0,1fr)}
+.workspace-preview{padding-block:16px 36px;align-items:start}
+.workspace-preview-map>p{margin:0 0 8px;color:var(--ld-muted);font-size:.85rem}
+.workspace-preview-map>a{display:inline-block;margin-top:12px}
+.release-receipts{margin-block:24px;border-block:1px solid var(--ld-line);padding-block:16px}
+.release-receipts summary{font-weight:700;cursor:pointer}
+.release-receipts ol{padding-inline-start:22px}
+.release-receipts li{padding-block:8px;border-bottom:1px solid var(--ld-line)}
+.release-receipts li>*{display:inline-block;margin-inline-end:12px}
+.release-receipts li span,.release-receipts time{font-size:.79rem;color:var(--ld-muted)}
+.watch-section video{color:var(--ld-ivory);display:block;width:100%;aspect-ratio:16/9;background:var(--ld-ink)}
+.credit-map :focus-visible,.replay-console :focus-visible{outline:2px solid var(--ld-peach);outline-offset:2px}
+@media(max-width:800px){.product-home .fintech-hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.value-story,.workspace-preview,.demo-transaction{grid-template-columns:minmax(0,1fr)}.demo-transaction .demo-balances{grid-template-columns:repeat(2,minmax(0,1fr))}.fintech-copy h1{font-size:clamp(2rem,8.5vw,2.65rem)}}
+@media(prefers-reduced-motion:reduce){.travel{animation:none}}
+
+.replay-console button:active{transform:translateY(1px)}

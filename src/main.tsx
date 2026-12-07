@@ -1,4 +1,4 @@
-import {Demo, ProductHome} from './product'
+import {Demo, ProductHome, ReleaseReceipts, WorkspacePreview} from './product'
 import mainnetLedger from '../evidence/tapeout/mainnet-ledger.json'
 import registration from '../evidence/tapeout/mainnet-registration.json'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
@@ -120,7 +120,7 @@ function WalletPage({account, revision, connect}: {account?:Address; revision:nu
     return Promise.all(ids.map(readLot))
   }, [account, revision, offset])
   return <Section title="My day passes" intro="See what you can still use, transfer or redeem.">
-    {!account ? <button className="button primary" onClick={connect}>Connect wallet</button> : <Query state={state}>{lots => <>
+    {!account ? <WorkspacePreview connect={connect}/> : <Query state={state}>{lots => <>
       {!lots.length && <p>No passes on this page.</p>}
       <div className="pass-list">{lots.map(lot => <div key={String(lot.id)}>
         <Ticket title={lot.service} total={lot.initial} remaining={lot.remaining} label={lot.merchantName} detail={lot.now >= lot.expiry ? 'Expired' : date(lot.expiry)}/>
@@ -180,10 +180,10 @@ function PassPage({id, account, revision, send, busy}: {id:bigint; account?:Addr
   }}</Query></Section>
 }
 
-function MerchantPage({account, send, busy, revision}: {account?:Address; send:Send; busy:boolean; revision:number}) {
+function MerchantPage({account, send, busy, revision, connect}: {account?:Address; send:Send; busy:boolean; revision:number; connect:()=>void}) {
   const state = useQuery(async () => account ? reader.readContract({...contract(),functionName:'merchants',args:[account]}) : '',[account,revision])
   return <Section title="Merchant workspace" intro="Issue prepaid coworking days with fixed rules. Merchant profiles identify the issuing wallet.">
-    {!account ? <p>Connect the issuing wallet to continue.</p> : <Query state={state}>{name => <>
+    {!account ? <WorkspacePreview merchant connect={connect}/> : <Query state={state}>{name => <>
       {name && <p>Signed in as <strong>{name}</strong> · {short(account)}</p>}
       <div className="forms work-forms">
         {!name && <Form title="Register merchant" busy={busy} submit={d => {void send('registerMerchant',[field(d,'name')])}} fields={<Field name="name" label="Public merchant name"/>}/>}
@@ -380,7 +380,7 @@ function CasesPage() {
   return <Section title="Verified cases" intro="Follow three controlled verification journeys. Mainnet receipts and fork rehearsals are labeled separately.">
     <nav className="actions" aria-label="Case navigation">{cases.map((entry,index)=><a key={entry.id} className="button secondary" href={'#'+entry.id}>Case {index+1}</a>)}</nav>
     {cases.map(entry=><VerifiedCase key={entry.id} entry={entry}/>)}
-    <a href="/activity">View live activity</a>
+    <ReleaseReceipts/><a href="/activity">View live activity</a>
   </Section>
 }
 
@@ -511,7 +511,7 @@ function App() {
   else if (path==='/demo') content=<Demo/>
   else if (path==='/wallet') content=<WalletPage {...{account,revision}} connect={()=>void connect()}/>
   else if (path.startsWith('/passes/')) content=<PassPage id={routeId('/passes')} {...{account,revision,send}} busy={actionBusy}/>
-  else if (path==='/merchant') content=<MerchantPage {...{account,revision,send}} busy={actionBusy}/>
+  else if (path==='/merchant') content=<MerchantPage {...{account,revision,send}} busy={actionBusy} connect={()=>void connect()}/>
   else if (path.startsWith('/claim/')) content=<ClaimPage id={routeId('/claim')} {...{account,revision,send}} busy={actionBusy}/>
   else if (path==='/redeem') content=<RedeemPage {...{account,revision,send}} busy={actionBusy}/>
   else if (path==='/activity') content=<Activity revision={revision}/>

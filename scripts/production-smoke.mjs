@@ -19,7 +19,7 @@ try {
     const failures = []
     page.on('pageerror',error=>failures.push(error.message))
     for (const [route,title] of [
-      ['/','Sell or gift'],['/demo','Try the interactive demo'],['/merchant','Merchant workspace'],['/wallet','My day passes'],['/activity','Live activity'],
+      ['/','Stop losing money'],['/demo','Try the interactive demo'],['/merchant','Merchant workspace'],['/wallet','My day passes'],['/activity','Live activity'],
       ['/cases','Verified cases'],['/proof','Proof of authorization'],['/redeem','Redeem day passes'],
       ...(process.env.LASTDROP_PASS_ID ? [['/passes/'+process.env.LASTDROP_PASS_ID,'Day pass']] : []),
       ...(process.env.LASTDROP_OFFER_ID ? [['/claim/'+process.env.LASTDROP_OFFER_ID,'Resale offer']] : []),

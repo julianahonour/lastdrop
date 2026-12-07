@@ -1,6 +1,8 @@
 import {useEffect,useState} from 'react'
 import release from '../evidence/tapeout/mainnet-release.json'
 import './fintech.css'
+import './reset.css'
+import {CreditMap,CreditReplay} from './credit-motion'
 
 const explorer='https://www.oklink.com/x-layer/evm/tx/'
 const receipt=(name:string)=>release.receipts.find(row=>row.name===name)!
@@ -37,33 +39,6 @@ function Credits({count,total}:{count:number;total:number}){
  return <div className="credit-strip" role="img" aria-label={count+' of '+total+' days available'}>{Array.from({length:total},(_,index)=><i key={index} className={index<count?'available-credit':''}/>)}</div>
 }
 
-function HeroFlow(){
- const [stage,setStage]=useState(2)
- const [replay,setReplay]=useState(1)
- useEffect(()=>{
-  if(!replay) return
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-  if(reduced){setStage(2);return}
-  setStage(0)
-  const transfer=setTimeout(()=>setStage(1),850)
-  const settled=setTimeout(()=>setStage(2),1800)
-  return ()=>{clearTimeout(transfer);clearTimeout(settled)}
- },[replay])
- return <div className="flow-stage">
-   <div className="flow-main">
-    <div className="flow-heading"><div><p>Coworking day passes</p><h2>Three days, passed on.</h2></div><span className="state-chip">{['Offer ready','Allocating days','Resale settled'][stage]}</span></div>
-    <div className="flow-ownership">
-     <div><small>Original holder</small><strong>{stage===0?3:0} days</strong><Credits count={stage===0?3:0} total={3}/></div>
-     <div className={'flow-connector stage-'+stage} aria-hidden="true"><span/><b>→</b></div>
-     <div><small>Buyer</small><strong>{stage===0?0:3} days</strong><Credits count={stage===0?0:3} total={3}/></div>
-    </div>
-    <p className="flow-policy">Original expiry and operator rules preserved</p>
-   </div>
-   <div className={'flow-finance stage-'+stage}><Settlement/></div>
-   <div className="flow-caption"><a href={explorer+receipt('accept').hash}>Verified mainnet sale replay</a><button type="button" onClick={()=>setReplay(value=>value+1)}>Replay settlement</button></div>
- </div>
-}
-
 export function Demo({embedded=false}:{embedded?:boolean}){
  const [selected,setSelected]=useState(0)
  const [step,setStep]=useState(0)
@@ -93,7 +68,7 @@ export function Demo({embedded=false}:{embedded?:boolean}){
     : selected===2 ? <div className="policy-demo"><h3>Choose a request to test</h3><div className="policy-options">{policy.map(([label],i)=><button type="button" key={label} aria-pressed={check===i} onClick={()=>setCheck(i)}>{label}</button>)}</div>{check!==undefined && <div className="policy-result" role="status"><strong>Request rejected</strong><p>{policy[check][1]}</p><p>This replay matches a read-only mainnet check. Valid transfers need TapeOut approval, plus the ledger’s buyer, redemption and expiry checks.</p><a href="/cases#protection">Open verified protection case</a></div>}</div>
     : <div className="demo-step" key={selected+'-'+step}>
      <div aria-live="polite"><p className="step-index">{finished?'Replay complete':`Step ${step+1} of ${current.steps.length}`}</p><h3>{item[0]}</h3><p>{item[1]}</p></div>
-     <div className="demo-balances"><div><small>Original holder</small><strong>{units} days</strong><Credits count={units} total={selected===0?10:5}/></div><div><small>Recipient</small><strong>{received} days</strong><Credits count={received} total={selected===0?6:2}/></div></div>
+     <div className="demo-transaction"><CreditMap gift={selected===1} stage={selected===0?[0,1,2,3,4,4,6,7][step]:step}/><div className="demo-balances"><div><small>Original holder</small><strong>{units} days</strong><Credits count={units} total={selected===0?10:5}/></div><div><small>Recipient</small><strong>{received} days</strong><Credits count={received} total={selected===0?6:2}/></div></div></div>
      {selected===0&&step>=5&&<Settlement/>}
      <a className="step-receipt" href={explorer+receipt(item[3]).hash}>Open verified receipt</a>
      {!finished && <button type="button" className="button primary" onClick={next}>{item[2]}</button>}
@@ -112,20 +87,31 @@ export function ProductHome(){
  const stages=[['Receive prepaid days','A workspace issues a package to your wallet with a clear expiry.'],['Use what you need','Authorize only the days you want the operator to redeem.'],['Gift or resell the rest','Move the allowed quantity, with the fee shown before purchase.'],['Keep the original terms','The new holder gets the original expiry and the same restrictions.']]
  return <div className="product-home">
   <div className="hero-band"><section className="wrap fintech-hero">
-   <div className="fintech-copy"><h1>Sell or gift unused coworking days.</h1><p>Already paid for a coworking bundle? Pass the days you can’t use to someone who can. The workspace’s original rules stay in place.</p>
-    <div className="actions"><a className="button primary" href="#demo">Try interactive demo</a><a className="button secondary" href="#watch">Watch demo</a></div>
-   </div><HeroFlow/>
+   <div className="fintech-copy"><p className="product-position">Make prepaid service credits portable</p><h1>Stop losing money on services you have already paid for but cannot use.</h1><p>Gift or resell eligible prepaid service credits before they expire. Businesses keep control over how credits move and how they’re redeemed.</p>
+    <div className="actions"><a className="button primary" href="#demo">Try LastDrop</a><a className="button secondary" href="#watch">Watch demo</a><a href="#receipts">Explore verified transactions</a></div>
+   </div><CreditReplay/>
   </section></div>
   <section className="wrap evidence-band" aria-label="Controlled mainnet release">
-   <div><strong>{release.receipts.length-3}</strong><span>customer-journey transactions</span></div><div><strong>{release.lots.reduce((sum,lot)=>sum+lot.issued,0)}</strong><span>coworking days issued</span></div><div><strong>{settlement.buyer} <small>USDC</small></strong><span>verified resale payment</span></div>
+   <div><strong>{release.receipts.length}</strong><span>verified transactions across release setup and customer journeys</span></div><div><strong>{release.lots.reduce((sum,lot)=>sum+lot.issued,0)}</strong><span>coworking days issued</span></div><div><strong>{settlement.buyer} <small>USDC</small></strong><span>verified resale payment</span></div>
    <a href="/activity?through=77800872">See controlled mainnet activity</a>
   </section>
+  <section className="wrap value-story"><div><h2>Paid for up front.<br/>Left behind at expiry.</h2><p>Prepaid credits are units of a service, like a workspace day or a software usage allowance. When plans change, unused units can expire even though you already paid for them.</p></div><div className="value-ledger"><dl><div><dt>Coworking day bundles</dt><dd>Verified on mainnet</dd></div><div><dt>Software usage packages</dt><dd>Potential use</dd></div><div><dt>Other prepaid services</dt><dd>Potential use</dd></div></dl><a href="/cases#recovery">Follow the verified coworking example</a></div></section>
   <section className="wrap guide-section" id="how"><div><h2>Prepay once. Keep your options.</h2><p>LastDrop connects the person who bought the days, the person who can use them, and the business that issued them.</p><div className="guide-list">{stages.map(([title],i)=><button type="button" key={title} aria-pressed={guide===i} onClick={()=>setGuide(i)}><span>{i+1}</span>{title}</button>)}</div></div>
    <div className="guide-detail" key={guide}><h3>{stages[guide][0]}</h3><p>{stages[guide][1]}</p><strong>{[10,6,3,3][guide]} days</strong><Credits total={10} count={[10,6,3,3][guide]}/><a href={explorer+receipt(['issue-10','redeem-4','accept','gift-2'][guide]).hash}>View the recorded step</a></div>
   </section>
   <div className="demo-band"><div className="wrap"><Demo embedded/></div></div>
   <section className="wrap operator-section" id="operators"><div><h2>Your workspace, your rules.</h2><p>Decide which packages can move, how many days can change hands, and whether you collect a resale fee. LastDrop preserves the original expiry.</p><a className="button secondary" href="/merchant">Open merchant workspace</a></div>
   <div className="merchant-preview"><h3>Recorded coworking package</h3><dl>{[['Package size','10 days'],['Transfer cap','6 days per move'],['Transfer allowance','2 moves per issue'],['Resale fee','10%'],['Resale eligibility','Named buyer on the recorded offer']].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><a href="/cases#protection">See how rules are enforced</a></div></section>
-  <section className="wrap watch-section" id="watch"><div><h2>See LastDrop in action.</h2><p>Follow the verified resale, gift and policy checks in the guided replay.</p></div><div className="actions"><a className="button primary" href="/demo">Play the interactive demo</a><a className="button secondary" href="/wallet">Launch app</a></div></section>
+  <section className="wrap value-story"><div><h2>Rules that travel with the credit.</h2><p>X Layer records who holds and redeems credits and settles the resale. TapeOut checks the requested quantity, balance and transfer limits; the ledger enforces expiry, buyer eligibility, redemption and payment.</p><a href="/proof">Inspect circuit 24 and the deployed ledger</a></div><div><h3>Participation starts with the issuer.</h3><p>Eligible packages must be issued by a participating business. Existing third-party balances cannot be moved without issuer authorization. Refunds are outside the current release.</p><a href="/wallet">Launch customer workspace</a></div></section>
+  <div className="wrap"><ReleaseReceipts/></div>
+  <section className="wrap watch-section" id="watch"><div><h2>See LastDrop in action.</h2>{import.meta.env.VITE_DEMO_VIDEO ? <video controls preload="metadata" poster="/demo-poster.webp" src={import.meta.env.VITE_DEMO_VIDEO} aria-label="Narrated LastDrop product demonstration"><track kind="captions" src="/demo-captions.vtt" srcLang="en" label="English" default/></video> : <p>A narrated demonstration is in production. The guided product walkthrough is available below.</p>}</div><div className="actions"><a className="button primary" href="/demo">Play the interactive demo</a><a className="button secondary" href="/wallet">Launch app</a></div></section>
  </div>
+}
+
+export function WorkspacePreview({merchant=false,connect}:{merchant?:boolean;connect:()=>void}){
+ const rows=merchant?[['Define services','Set up a prepaid service customers can recognize.'],['Issue packages','Choose expiry, quantity limits and resale fees.'],['Redeem credits','Review customer requests and record service use.']]:[['Manage credits','See remaining units and the original expiry.'],['Gift or resell','Check eligibility and review the payment split.'],['Redeem a service','Authorize a redemption and inspect its receipt.']]
+ return <div className="workspace-preview"><div className="workspace-preview-copy"><p>Workspace preview</p><h2>{merchant?'Issue credits with clear rules.':'Keep track of prepaid value.'}</h2><dl>{rows.map(([label,detail])=><div key={label}><dt>{label}</dt><dd>{detail}</dd></div>)}</dl><button className="button primary" onClick={connect}>Connect wallet</button></div><div className="workspace-preview-map"><p>Historical coworking example</p><CreditMap stage={merchant?4:7} paused/><a href={merchant?'/cases#protection':'/cases#recovery'}>Inspect the verified case</a></div></div>
+}
+export function ReleaseReceipts(){
+ return <details className="release-receipts" id="receipts"><summary>All 22 release receipts</summary><p>Three infrastructure transactions and nineteen controlled journey transactions, including the native USDC approval.</p><ol>{release.receipts.map((row,index)=><li key={row.hash}><span>{index<3?'Infrastructure':row.name==='approve'?'USDC approval':'Customer journey'}</span><a href={explorer+row.hash}>{row.name.replaceAll('-',' ')}</a><time dateTime={new Date(Number(row.timestamp)*1000).toISOString()}>{new Date(Number(row.timestamp)*1000).toISOString().slice(0,16).replace('T',' ')} UTC</time><span>Confirmed</span></li>)}</ol></details>
 }

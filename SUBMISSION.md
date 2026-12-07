@@ -1,6 +1,6 @@
 # LastDrop submission draft
 
-**One-line pitch:** Recover value from prepaid coworking days you cannot use, under your workspace operator’s original rules.
+**One-line pitch:** Stop losing money on services you have already paid for but cannot use.
 
 LastDrop gives independent coworking operators a way to issue time-limited prepaid days. Customers use some days, then transfer or resell the unused quantity when the original policy allows it. The recipient gets the original expiry. Resale can route an optional merchant fee and seller proceeds in the same transaction.
 

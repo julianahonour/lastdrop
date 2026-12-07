@@ -97,10 +97,10 @@ for (const [label,width,height] of [['desktop',1440,900],['laptop',1280,800],['t
     await page.keyboard.press('Tab')
     await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused()
     await page.keyboard.press("Tab")
-    await expect(page.getByRole('heading',{name:'Sell or gift unused coworking days.'})).toBeVisible()
+    await expect(page.getByRole('heading',{name:'Stop losing money on services you have already paid for but cannot use.'})).toBeVisible()
     await page.locator('main').focus()
     await page.screenshot({path:`/tmp/lastdrop-browser-${label}.png`})
-    await page.getByRole('link',{name:'Try interactive demo'}).click()
+    await page.getByRole('link',{name:'Try LastDrop'}).click()
     await page.getByRole('button',{name:'Start demo'}).click()
     for(const name of ['Use four days','Transfer three days','Redeem one transferred day','List the remaining days','Review buyer checkout','Replay purchase']) {
       await page.getByRole('button',{name,exact:true}).click()

@@ -1,41 +1,87 @@
 # LastDrop
 
-[Production website](https://lastdrop-eosin.vercel.app) · [Wallet-free interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified mainnet cases](https://lastdrop-eosin.vercel.app/cases)
+Make prepaid service credits portable before they become worthless.
 
-**Use it. Transfer it. Don't lose it.**
+**Stop losing money on services you have already paid for but cannot use.**
 
-LastDrop is a wallet for prepaid coworking days. Operators fix the rules at issuance. Customers can use a portion, then transfer or resell eligible days with the original expiry intact.
+LastDrop lets participating businesses issue credits that customers can redeem, gift or resell under the business’s original conditions. The verified release demonstrates prepaid coworking days. The model can extend to other limited-duration services when their issuers participate.
 
-The core journey is implemented. A LastDrop-specific NAND circuit authorized a real ledger transfer on a pinned X Layer fork. Public deployment awaits authorization. The local browser rehearsal uses a local policy and test token.
+[Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
 
-## Run locally
+![LastDrop homepage showing the verified credit and payment flow](evidence/visual/review-credit-flow-desktop.png)
 
-Requires Node.js 24 or later. Foundry binaries are installed by npm on supported platforms. The first Foundry build downloads Solidity 0.8.28.
+## Built with X Layer and TapeOut
+
+**X Layer** records issuance, ownership changes and redemption, and settles native USDC in the same transaction that delivers resold credits. **TapeOut** evaluates the requested quantity, available balance, transfer limits and transfer eligibility using circuit 24. The [policy adapter](contracts/src/TapeOutPolicy.sol) pins the processor and netlist. The [ledger](contracts/src/LastDrop.sol) separately checks expiry, ownership, buyer eligibility, redemption authorization and payment. [Circuit specification and reproduction](docs/TAPEOUT-INTEGRATION.md)
+
+## The problem and solution
+
+Prepaid bundles save customers from buying each unit separately. A change of plans can leave paid units stranded at expiry. Instead of extending expiry or issuing extra units, LastDrop lets a business authorize eligible credits to move to another holder with the original rules attached.
+
+1. A merchant publishes a package and issues credits to a customer.
+2. The customer authorizes redemption of the units they use.
+3. The customer can gift eligible units or list a fixed-price sale with an optional named buyer.
+4. A recipient gets the original expiry and terms. A resale pays the seller and merchant together in native USDC.
+
+## Verified commercial demonstration
+
+The controlled ten-day bundle used four days, transferred three, and resold the last three. The buyer paid **0.45 USDC**, the seller received **0.405 USDC**, and the merchant received **0.045 USDC**. A separate five-day bundle demonstrated gifting and recipient redemption.
+
+Across **22 successful mainnet transactions**, including 19 customer-journey transactions, **15 credits were issued**, **7 redeemed**, and **8 remained outstanding** at the release checkpoint. Total gas and protocol expenditure was **0.002192080151604007 OKB**. These transactions demonstrate functionality using controlled wallets. [Full verified receipt index](evidence/tapeout/mainnet-release.json) · [Settlement receipt](https://www.oklink.com/x-layer/evm/tx/0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930)
+
+| Deployment | X Layer mainnet, chain ID 196 |
+| --- | --- |
+| Ledger | `0x57A7885A4E35449a08f257beEF27EC2501BcBc2d` |
+| Policy adapter | `0x7b079bc7a4A4056B35Ba63d6331C9ED815cE3967` |
+| TapeOut processor #180 | `0x7335a50819d44402e3D5E00239bBB80A13E7308F` |
+| Circuit | 24, 495 NAND gates |
+| Native USDC | `0xB6CEceAB302E2E4948951eE7843FC24E92933061` |
+| Deployment / final journey block | 77797355 / 77800872 |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Customer[Customer workspace] --> Ledger
+    Merchant[Merchant workspace] --> Ledger
+    subgraph XL[X Layer mainnet]
+        Ledger[LastDrop ledger] --> Adapter[Policy adapter]
+        Adapter --> Circuit["TapeOut processor #180 / circuit 24"]
+        Ledger --> USDC[Native USDC settlement]
+    end
+```
+
+The Vite application reads public state through Viem and uses an injected wallet for authorized writes. The browser demo replays verified historical events without a wallet. The ledger preserves issuance lineage and conserves units across partial transfers and redemption. [Architecture](ARCHITECTURE.md)
+
+## Use cases and business model
+
+Customers can recover some prepaid value or help someone else use credits before expiry. Independent coworking operators keep control of expiry and transfer rules, introduce new customers through eligible transfers, and can receive a resale fee. Merchant subscriptions and LastDrop transaction fees are proposed business models. The verified 0.045 USDC payout was the merchant’s fee.
+
+Coworking is the implemented release. Software usage packages and other prepaid services are potential extensions. A provider must participate and issue eligible credits. The release includes no refund mechanism or automatic portability for third-party balances.
+
+## Local setup and verification
+
+Use Node.js 24 or later and npm. Ordinary development requires no signing credentials.
 
 ```sh
 npm ci
-npm run rehearsal
+npm run dev
+npm run build
 ```
 
-Open `http://127.0.0.1:4174`. The rehearsal deploys to Anvil on port 18545, chain ID 31337. For a manual wallet walkthrough, configure a dedicated development wallet with disposable Anvil accounts from a local instance. Never use the local accounts on a public network. The browser suite connects controlled identities automatically.
-
-1. Register the operator, create a service, create a 10-day package and issue it to a different wallet.
-2. Open the pass in the holder wallet, request redemption of four days, then open the confirmed request as the issuing merchant and redeem it.
-3. Open the holder's pass again, select three of the remaining six days and transfer them to a third wallet.
-4. Open the new pass. Confirm both wallets hold three before further consumption. Redeem one day as the recipient with the operator.
-5. Inspect `/activity` and `/proof` for the configured chain's receipts and the independently reproducible TapeOut evidence.
-
-`npm run dev` starts the no-wallet public tour and proof without requiring a deployment. For public reads, configure `.env.example` values in your environment using an independently verified ledger address.
-
-## Verify
+Use [.env.example](.env.example) to configure public mainnet reads. The demo works without a configured wallet. For a local ledger with disposable test accounts, use `npm run rehearsal`.
 
 ```sh
-npm run build
-npm run test:contracts
-npx playwright install chromium
+npm exec -- playwright install chromium
 npm run test:browser
-XLAYER_BLOCK=77680227 node scripts/tapeout-probe.mjs
+npm run test:contracts
 npm run test:fork
 ```
 
-The fork tests use public read RPCs and synthetic funds. They do not broadcast. See [TapeOut integration](docs/TAPEOUT-INTEGRATION.md), [deployment](DEPLOYMENT.md), [mainnet preflight](docs/MAINNET-PREFLIGHT.md), [architecture](ARCHITECTURE.md), and [build status](BUILD-STATUS.md).
+The npm scripts use the installed Foundry tools. The first build may download Solidity 0.8.28. Mainnet-fork tests use public RPC reads and synthetic fork balances. [Test and deployment notes](DEPLOYMENT.md)
+
+## Security and limitations
+
+The immutable ledger enforces authorization and conservation. A redemption records consumption of a credit on-chain. Physical delivery remains with the participating merchant. Source verification and reproducible tests are available. The contracts have no independent audit and the current release is designed for controlled verification. [Security details](SECURITY.md)
+
+Licensed under [MIT](LICENSE). Contributors and project history are recorded in the [repository](https://github.com/julianahonour/lastdrop).

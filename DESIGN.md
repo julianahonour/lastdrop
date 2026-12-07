@@ -7,3 +7,7 @@ Product pages use a two-column explanation and interface composition where space
 Motion shows a change of ownership before revealing settlement. The hero runs once and can be replayed. Demo progression is manual by default, with optional guided playback. Reduced-motion visitors see the same outcomes without animated transport or transition effects.
 
 The public demo reads immutable verification evidence supplied with the app. It has no wallet connection or transaction submission path. Receipt inspectors and live activity retain the verified X Layer read paths.
+
+## Prepaid credit replay
+
+The review design uses warm ivory surfaces, plum for the transaction canvas, lilac credit objects and peach payment markers. One connected diagram carries the sale through issuance, redemption, transfer, offer, policy check and settlement. The homepage states the wider prepaid-service problem, with coworking clearly marked as the verified example. Disconnected workspaces use the same diagram as a labeled historical preview. The archive groups all 22 receipts separately from current activity.

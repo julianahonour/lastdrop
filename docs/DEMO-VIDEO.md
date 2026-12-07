@@ -19,3 +19,7 @@ Capture the homepage, both guided cases, checkout, policy rejection, proof and t
 A 10.13-second preview was rendered from production checkpoint `8883ae0`. It uses actual 1920 × 1080 Chromium footage, one locally synthesized Kokoro Michael voice, normalized audio, caption overlays and an accompanying WebVTT file. Remotion produced 30 fps H.264 video and AAC audio. FFprobe checked the streams and FFmpeg decoded the full clip successfully.
 
 The local review bundle lives in `~/hackathon-video-studio/renders/lastdrop-owner-review-8883ae0`. It contains the MP4, poster, editable Remotion composition, captions, source WebM and narration. Review the voice before recording the full film. The website's Watch demo action currently leads to the interactive replay. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Remotion guidance](https://www.remotion.dev/docs/agents/skills)
+
+## Broader product opening
+
+Open on the verified credit-flow replay and the LastDrop name while the narrator says, “Stop losing money on services you’ve already paid for but cannot use.” Explain eligible prepaid credits before introducing the controlled coworking case. Show the path from issued units to redemption, gift, resale and settlement. Close on merchant-defined terms, then X Layer ownership and USDC settlement and TapeOut’s implemented quantity and transfer checks. The closing action leads to the wallet-free walkthrough.
