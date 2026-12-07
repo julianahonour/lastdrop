@@ -6,10 +6,13 @@ out=${2:?Pass the export directory}
 mkdir -p "$out"
 capture=${LASTDROP_RENDER_DIR:-"$work/final-render"}
 duration=$(<"$capture/duration.txt")
-visual="$capture/film-visual.webm"
-ffmpeg -hide_banner -i "$visual" -t 5 -vf 'blackdetect=d=0.20:pix_th=0.08:pic_th=0.98' -an -f null - >"$out/preroll-check.log" 2>&1
-offset=$(awk '/black_start:0[[:space:]]/ { for(i=1;i<=NF;i++) if($i ~ /^black_end:/) {sub("black_end:","",$i); print $i; exit} }' "$out/preroll-check.log")
-test -n "$offset"
+visual=${LASTDROP_ALIGNED_VISUAL:-"$capture/film-visual.webm"}
+offset=0
+if [[ -z ${LASTDROP_ALIGNED_VISUAL:-} ]]; then
+  ffmpeg -hide_banner -i "$visual" -t 5 -vf 'blackdetect=d=0.20:pix_th=0.08:pic_th=0.98' -an -f null - >"$out/preroll-check.log" 2>&1
+  offset=$(awk '/black_start:0[[:space:]]/ { for(i=1;i<=NF;i++) if($i ~ /^black_end:/) {sub("black_end:","",$i); print $i; exit} }' "$out/preroll-check.log")
+  test -n "$offset"
+fi
 printf 'Visual preroll %s seconds; authored duration %s seconds.\n' "$offset" "$duration"
 
 vf="subtitles=filename='$work/lastdrop.vtt':force_style='FontName=DejaVu Sans,FontSize=12,MarginV=9,BorderStyle=3,Outline=2,Shadow=0,PrimaryColour=&H00F1FAFF,BackColour=&H002D1B24,OutlineColour=&H002D1B24'"

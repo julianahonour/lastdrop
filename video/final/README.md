@@ -11,3 +11,5 @@ The approved [storyboard](STORYBOARD.md) and [narration](narration.json) drive t
 5. The review site accepts a compiled public video URL through `VITE_DEMO_VIDEO` and uses `/demo-poster.webp` and `/demo-captions.vtt`. The interactive route remains `/demo`.
 
 The rendered film is a historical controlled demonstration. The research figure concerns outstanding U.S. gift cards, vouchers and store credits. The alt.f terms are an independent example of commercial restrictions.
+
+A recovered recording can be assembled with `python3 video/final/align-scenes.py TIMING RANGES OUTPUT`. Supply a JSON array with one `[capture path, first frame, end frame]` entry per scene. The assembler aligns 25 fps capture segments to the authored timeline. Pass the resulting visual through `LASTDROP_ALIGNED_VISUAL` and the matching stills directory through `LASTDROP_RENDER_DIR` when calling `export.sh`. Run `verify-export.py` to extract transition frames and check the product footage regions.
