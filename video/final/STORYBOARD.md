@@ -1,0 +1,16 @@
+# LastDrop approved demonstration
+
+The approved narration lives in [narration.json](narration.json). The scene ordering and information are fixed. Natural narration may extend individual cuts while the complete film stays within three minutes.
+
+| Scene | Nominal cut | Picture and evidence |
+| --- | --- | --- |
+| 1. Immediate explanation | 0:00–0:05 | LastDrop and the original pitch appear on the first frame. Three animated credit objects move to a recipient with the issuing merchant’s rules attached. |
+| 2. Problem and research | 0:05–0:25 | Coworking, software usage and other prepaid examples are distinguished from planned integrations. An expiry meter runs down. Bankrate’s 2024 estimate is $27 billion in outstanding U.S. gift cards, vouchers and store credits. The same survey found 43% of U.S. adults held at least one unused balance. alt.f’s published On-The-Go terms illustrate fixed expiry, no rollover and restrictions on transfers to another company. |
+| 3. Solution | 0:25–0:42 | Actual homepage and customer workspace show issuer, holder, available units, original expiry and controlled portability by gift or resale. Participating issuers are required. |
+| 4. Actual working product | 0:42–1:15 | Ten issued, four redeemed, six left, three directly transferred, recipient uses one, holder lists the last three, named buyer accepts, three change hands. The 0.45 USDC sale pays 0.405 to seller and 0.045 to merchant. Recipient has five after settlement and four after the subsequent redemption. Hold the real settlement receipt. |
+| 5. Gift and protection | 1:15–1:35 | Five issued, two gifted, three retained, recipient redeems one and holds one, with original expiry and conditions. Show the merchant workspace and the insufficient-balance replay. List all six mainnet read-only denials and distinguish the fork expiry test from broadcast success and interactive simulation. |
+| 6. X Layer and TapeOut | 1:35–1:58 | Animate app → ledger → adapter → deployed processor and circuit 24. X Layer records issuance, ownership, transfers, redemption and native USDC settlement. TapeOut checks transferability, available balance, quantity, cap and allowance. Solidity handles expiry, ownership, buyer restrictions, redemption and payment. Show real allow/deny and the 495-gate proof. |
+| 7. Proof and commercial potential | 1:58–2:20 | Show 22 verified transactions, 19 journey and 3 infrastructure, 15 issued, 7 redeemed, 5 directly transferred and 3 resold, 0.45 USDC volume and exact split, deployment and final blocks, circuit 24 and 0.002192080151604007 OKB expenditure. Controlled wallets are labeled. Target independent coworking and flex operators, acquire through outreach, communities, associations and pilots, retain through repeated package use and management. Subscriptions and platform transaction fees are proposed. |
+| 8. Closing | 2:20–2:30 | LastDrop name and positioning, public website, GitHub, interactive demo and receipts. The frame identifies the existing public deployment while the redesigned release is in review. |
+
+[Bankrate press release, September 23, 2024](https://www.bankrate.com/f/102997/x/c53caa68d4/gift-card-survey-press-release.pdf) · [alt.f On-The-Go terms](https://products.altfcoworking.com/policies/on-the-go) · [Verified release ledger evidence](../../evidence/tapeout/mainnet-release.json)

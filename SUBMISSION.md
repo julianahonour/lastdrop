@@ -33,3 +33,12 @@ The organizer lists December 7, 2026 at 23:59 UTC, provisionally. Multiple submi
 [Desktop production screenshot](evidence/visual/production-home-desktop.png) · [Mobile production screenshot](evidence/visual/production-home-mobile.png) · [Verified recovery case screenshot](evidence/visual/production-verified-recovery.png)
 
 The public artifact reports source checkpoint `8883ae0`. Four-viewport production acceptance and six local Playwright regressions passed. The short captioned single-narrator preview is available for owner review. The final film is pending review of the site and narration. [Acceptance results](docs/VISUAL-QA.md) · [Preview and narration](docs/DEMO-VIDEO.md)
+
+
+## Evidence and commercial launch
+
+Bankrate estimated about $27 billion in outstanding unused U.S. gift cards, vouchers and store credits in September 2024. The same survey found 43% of U.S. adults held an unused balance. alt.f publishes a separate example of coworking credit expiry without rollover and restrictions on transfers between companies. [Bankrate release](https://www.bankrate.com/f/102997/x/c53caa68d4/gift-card-survey-press-release.pdf) · [alt.f policy](https://products.altfcoworking.com/policies/on-the-go)
+
+Begin with independent coworking operators and flexible workspace providers. Recruit limited pilots through direct outreach, communities and associations. Test whether customers buy packages repeatedly and use gifting, resale or redemption under their provider’s rules. Merchant subscriptions and platform transaction fees are proposed. The controlled release’s 0.045 USDC fee went to the merchant. [Verified receipts](evidence/tapeout/mainnet-release.json) · [Eight-scene film](video/final/STORYBOARD.md)
+
+Use the public product, interactive demo, GitHub and proof links above in the organizer’s form. Keep the recorded film separate from the wallet-free demonstration. [Official submission form](https://forms.gle/EoDNbxQ65dev1wFd9)

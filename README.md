@@ -6,11 +6,21 @@ Make prepaid service credits portable before they become worthless.
 
 LastDrop lets participating businesses issue credits that customers can redeem, gift or resell under the business’s original conditions. The verified release demonstrates prepaid coworking days. The model can extend to other limited-duration services when their issuers participate.
 
-[Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
+Built on **X Layer** for verifiable ownership and native USDC settlement. **TapeOut** powers the implemented transfer authorization mechanism.
+
+[Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet activity](https://lastdrop-eosin.vercel.app/activity?through=77800872) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
 
 [Redesigned preview (Vercel sign-in)](https://lastdrop-2gngkigjr-julianahonour20-8470s-projects.vercel.app) · [Review and testing guide](docs/PRODUCT-REVIEW.md)
 
 ![LastDrop homepage showing the verified credit and payment flow](evidence/visual/review-credit-flow-desktop.png)
+
+## Judge walkthrough
+
+1. Open the [public homepage](https://lastdrop-eosin.vercel.app) and see how eligible prepaid credits retain the issuer’s rules.
+2. Start the [wallet-free demo](https://lastdrop-eosin.vercel.app/demo) and replay the verified resale. Follow the **0.45 USDC** split to the seller and merchant.
+3. Try the separate gifting case and the merchant protection replay. The replay requires no wallet or on-chain action.
+4. Open the [verified cases](https://lastdrop-eosin.vercel.app/cases) and [receipt timeline](https://lastdrop-eosin.vercel.app/activity?through=77800872).
+5. Inspect [TapeOut circuit 24](https://lastdrop-eosin.vercel.app/proof) and the [approved eight-scene film storyboard](video/final/STORYBOARD.md).
 
 ## Built with X Layer and TapeOut
 
@@ -19,6 +29,8 @@ LastDrop lets participating businesses issue credits that customers can redeem, 
 ## The problem and solution
 
 Prepaid bundles save customers from buying each unit separately. A change of plans can leave paid units stranded at expiry. Instead of extending expiry or issuing extra units, LastDrop lets a business authorize eligible credits to move to another holder with the original rules attached.
+
+Bankrate’s September 2024 survey estimated about **$27 billion** in outstanding unused U.S. gift cards, vouchers and store credits. **43%** of U.S. adults reported holding one or more. Separately, alt.f’s published On-The-Go coworking terms illustrate expiry without rollover and restrictions on transfers to other companies. [Bankrate’s release](https://www.bankrate.com/f/102997/x/c53caa68d4/gift-card-survey-press-release.pdf) · [alt.f policy](https://products.altfcoworking.com/policies/on-the-go)
 
 1. A merchant publishes a package and issues credits to a customer.
 2. The customer authorizes redemption of the units they use.
@@ -58,6 +70,8 @@ The Vite application reads public state through Viem and uses an injected wallet
 ## Use cases and business model
 
 Customers can recover some prepaid value or help someone else use credits before expiry. Independent coworking operators keep control of expiry and transfer rules, introduce new customers through eligible transfers, and can receive a resale fee. Merchant subscriptions and LastDrop transaction fees are proposed business models. The verified 0.045 USDC payout was the merchant’s fee.
+
+Start with independent coworking and flexible workspace operators. Recruit small pilots through direct outreach, coworking communities and operator associations. Measure repeat package purchases, usage, transfers, and operator willingness to keep enabling portability.
 
 Coworking is the implemented release. Software usage packages and other prepaid services are potential extensions. A provider must participate and issue eligible credits. The release includes no refund mechanism or automatic portability for third-party balances.
 
