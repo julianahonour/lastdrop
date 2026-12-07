@@ -35,3 +35,7 @@ Both official X Layer RPCs verified 22 receipts, ending at block 77800872. Batch
 ## Fintech frontend and public production
 
 Redesign resumed from Git checkpoint `6e2d4e3` and preserved the verified 22-transaction release. The published static artifact is based on `8883ae0` in the Vercel Hobby project. It includes the actual receipt manifest, the complete archived ledger interval and a wallet-free demo. The recovery replay follows the recorded direct redemption before resale. The six local browser regression tests passed. Final video and entry submission await approval. [Production](https://lastdrop-eosin.vercel.app) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Mainnet evidence](evidence/tapeout/mainnet-release.json)
+
+## Production release
+
+The accepted redesign and 2:33 film are live on the public Vercel alias at artifact source `de2f476`. The previous production release used `8883ae0`. The signed-out production tests passed at four viewport widths, and the published video matched the approved web export. The wallet-free receipt verifier checked all 22 transactions and the native USDC split against both official RPCs. [Readiness and limitations](docs/RELEASE-READINESS.md) · [Production](https://lastdrop-eosin.vercel.app) · [Watch demo](https://lastdrop-eosin.vercel.app/#watch)
