@@ -8,19 +8,21 @@ LastDrop lets participating businesses issue credits that customers can redeem, 
 
 Built on **X Layer** for verifiable ownership and native USDC settlement. **TapeOut** powers the implemented transfer authorization mechanism.
 
-[Live application](https://lastdrop-eosin.vercel.app/wallet) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet activity](https://lastdrop-eosin.vercel.app/activity?through=77800872) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
-
-[Redesigned preview (Vercel sign-in)](https://lastdrop-bwdfj207u-julianahonour20-8470s-projects.vercel.app) · [Captioned demonstration (Vercel sign-in)](https://lastdrop-bwdfj207u-julianahonour20-8470s-projects.vercel.app/#watch) · [Review and testing guide](docs/PRODUCT-REVIEW.md)
+[Product](https://lastdrop-eosin.vercel.app) · [Launch app](https://lastdrop-eosin.vercel.app/wallet) · [Watch demo](https://lastdrop-eosin.vercel.app/#watch) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Mainnet activity](https://lastdrop-eosin.vercel.app/activity?through=77800872) · [Mainnet proof](https://lastdrop-eosin.vercel.app/proof)
 
 ![LastDrop homepage showing the verified credit and payment flow](evidence/visual/review-credit-flow-desktop.png)
 
-## Judge walkthrough
+## Evaluate LastDrop in 60 seconds
 
-1. Open the [public homepage](https://lastdrop-eosin.vercel.app) and see how eligible prepaid credits retain the issuer’s rules.
-2. Start the [wallet-free demo](https://lastdrop-eosin.vercel.app/demo) and replay the verified resale. Follow the **0.45 USDC** split to the seller and merchant.
-3. Try the separate gifting case and the merchant protection replay. The replay requires no wallet or on-chain action.
-4. Open the [verified cases](https://lastdrop-eosin.vercel.app/cases) and [receipt timeline](https://lastdrop-eosin.vercel.app/activity?through=77800872).
-5. Inspect [TapeOut circuit 24](https://lastdrop-eosin.vercel.app/proof) and the [approved eight-scene film storyboard](video/final/STORYBOARD.md).
+1. Open the [homepage](https://lastdrop-eosin.vercel.app) to see the pitch and how eligible paid credits move with their original rules.
+2. Start the [wallet-free demo](https://lastdrop-eosin.vercel.app/demo) and replay the purchase. Watch the 0.45 USDC payment split into 0.405 for the seller and 0.045 for the merchant.
+3. Try the [gifting case](https://lastdrop-eosin.vercel.app/cases#gift). Two of five days move without payment. In the demo, select **Test merchant protections** and attempt a zero-day transfer to see the rejection.
+4. Open the [settlement receipt](https://www.oklink.com/x-layer/evm/tx/0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930) and [TapeOut circuit 24 proof](https://lastdrop-eosin.vercel.app/proof).
+5. For the complete commercial and technical story, [watch the 2:33 narrated film](https://lastdrop-eosin.vercel.app/#watch).
+
+### Independently verify the settlement
+
+Open the settlement receipt and inspect its token transfers. The native USDC contract shown in the deployment table emitted two transfers from the buyer in that transaction. The raw amounts are 405000 and 45000 at six decimals, for 0.405 and 0.045 USDC. The same receipt contains the ledger's sale event. After installing dependencies, run `node scripts/verify-public-receipts.mjs` to check all 22 receipts and both transfers directly against both official X Layer RPCs. No wallet or funds are required. [Release manifest](evidence/tapeout/mainnet-release.json) · [Verification script](scripts/verify-public-receipts.mjs)
 
 ## Built with X Layer and TapeOut
 
@@ -73,6 +75,8 @@ Customers can recover some prepaid value or help someone else use credits before
 
 Start with independent coworking and flexible workspace operators. Recruit small pilots through direct outreach, coworking communities and operator associations. Measure repeat package purchases, usage, transfers, and operator willingness to keep enabling portability.
 
+Gift-card exchanges offer secondary resale, and coworking platforms manage packages. LastDrop combines merchant-authorized partial movement of previously used entitlements, inherited expiry and rules, and verifiable atomic settlement. [Competitive context](docs/MARKET-VALIDATION.md)
+
 Coworking is the implemented release. Software usage packages and other prepaid services are potential extensions. A provider must participate and issue eligible credits. The release includes no refund mechanism or automatic portability for third-party balances.
 
 ## Local setup and verification
@@ -98,6 +102,6 @@ The npm scripts use the installed Foundry tools. The first build may download So
 
 ## Security and limitations
 
-The immutable ledger enforces authorization and conservation. A redemption records consumption of a credit on-chain. Physical delivery remains with the participating merchant. Source verification and reproducible tests are available. The contracts have no independent audit and the current release is designed for controlled verification. [Security details](SECURITY.md)
+The immutable ledger enforces authorization and conservation. A redemption records consumption of a credit on-chain. Physical delivery remains with the participating merchant. Source verification and reproducible tests are available. The contracts have no independent audit and the current release is designed for controlled verification. [Security details](SECURITY.md) · [Six verified rejection checks](docs/RELEASE-READINESS.md#security-evidence)
 
 Licensed under [MIT](LICENSE). Contributors and project history are recorded in the [repository](https://github.com/julianahonour/lastdrop).

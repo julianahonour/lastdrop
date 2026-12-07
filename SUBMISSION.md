@@ -16,7 +16,7 @@ Make prepaid service credits portable before they become worthless. Participatin
 - Both official RPCs confirmed all 22 transactions. Three are infrastructure transactions. Batch 3 contains 18 ledger transactions and the USDC approval. [Receipt index and decoded events](evidence/tapeout/mainnet-release.json)
 - [Production website](https://lastdrop-eosin.vercel.app) · [Interactive demo](https://lastdrop-eosin.vercel.app/demo) · [Verified cases](https://lastdrop-eosin.vercel.app/cases) · [Controlled activity](https://lastdrop-eosin.vercel.app/activity?through=77800872).
 - Public repository: [julianahonour/lastdrop](https://github.com/julianahonour/lastdrop).
-- The eight-scene captioned demonstration runs 2:33. The film and redesign are staged for review. Add the signed-out production video URL after release acceptance. [Protected film review](https://lastdrop-bwdfj207u-julianahonour20-8470s-projects.vercel.app/#watch) · [Storyboard and composition](video/final/STORYBOARD.md)
+- The eight-scene captioned demonstration runs 2:33. [Watch demo](https://lastdrop-eosin.vercel.app/#watch) · [Direct video MP4](https://lastdrop-eosin.vercel.app/lastdrop-demo.mp4) · [Storyboard and composition](video/final/STORYBOARD.md)
 
 ## Judge walkthrough
 
@@ -32,7 +32,7 @@ The organizer lists December 7, 2026 at 23:59 UTC, provisionally. Multiple submi
 
 [Desktop production screenshot](evidence/visual/production-home-desktop.png) · [Mobile production screenshot](evidence/visual/production-home-mobile.png) · [Verified recovery case screenshot](evidence/visual/production-verified-recovery.png)
 
-The public artifact reports source checkpoint `8883ae0`. Four-viewport production acceptance and six local Playwright regressions passed. The redesigned player and the separate interactive demo passed Chromium checks at 1440, 1280, 768 and 390 pixels. [Acceptance results](docs/VISUAL-QA.md) · [Film and narration](video/final/README.md)
+The public artifact reports source checkpoint `de2f476`. Four-viewport production acceptance and six local Playwright regressions passed. The redesigned player and the separate interactive demo passed Chromium checks at 1440, 1280, 768 and 390 pixels. [Acceptance results](docs/VISUAL-QA.md) · [Film and narration](video/final/README.md)
 
 
 ## Evidence and commercial launch
@@ -42,3 +42,19 @@ Bankrate estimated about $27 billion in outstanding unused U.S. gift cards, vouc
 Begin with independent coworking operators and flexible workspace providers. Recruit limited pilots through direct outreach, communities and associations. Test whether customers buy packages repeatedly and use gifting, resale or redemption under their provider’s rules. Merchant subscriptions and platform transaction fees are proposed. The controlled release’s 0.045 USDC fee went to the merchant. [Verified receipts](evidence/tapeout/mainnet-release.json) · [Eight-scene film](video/final/STORYBOARD.md)
 
 Use the public product, interactive demo, GitHub and proof links above in the organizer’s form. Keep the recorded film separate from the wallet-free demonstration. [Official submission form](https://forms.gle/EoDNbxQ65dev1wFd9)
+
+## Manual submission fields
+
+| Field | Copy this value |
+| --- | --- |
+| Project name | LastDrop |
+| One-line pitch | Stop losing money on services you have already paid for but cannot use. |
+| Website | https://lastdrop-eosin.vercel.app |
+| Interactive demo | https://lastdrop-eosin.vercel.app/demo |
+| Demonstration video | https://lastdrop-eosin.vercel.app/lastdrop-demo.mp4 |
+| Repository | https://github.com/julianahonour/lastdrop |
+| Technical proof | https://lastdrop-eosin.vercel.app/proof |
+| Processor and circuit | 0x7335a50819d44402e3D5E00239bBB80A13E7308F, circuit 24 |
+| Mainnet settlement | https://www.oklink.com/x-layer/evm/tx/0xf3f963f459d1c13128d2aecfcf2b967758834e9deb056ca0ea3344455c3b9930 |
+
+Use the descriptive sections above for the product, market, implementation and commercial fields. Complete entrant-specific details and confirm eligibility directly in the organizer's form. If the form prompts for authentication, sign in to the appropriate Google account and check again. A signed-out HTTP 401 does not establish the submission window or the required permissions.
