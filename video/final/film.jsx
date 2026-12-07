@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {AbsoluteFill, Audio, Img, Html5Video, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion'
 import cues from './captions.json'
 import timing from './timing.json'
@@ -23,7 +23,16 @@ function Picture({asset,children,fit='cover'}){
  return <figure className="film-picture"><Img src={staticFile(asset+'.png')} style={{objectFit:fit}}/>{children&&<figcaption>{children}</figcaption>}</figure>
 }
 function Clip({asset,trim=0,children}){
- return <figure className="film-picture"><Html5Video pauseWhenBuffering={false} muted poster={staticFile(asset+'-poster.png')} src={staticFile(asset+'.mp4')} trimBefore={trim} style={{width:'100%',height:'100%',objectFit:'cover'}}/>{children&&<figcaption>{children}</figcaption>}</figure>
+ const [playing,setPlaying]=useState(false)
+ const poster=staticFile(asset+'-poster.png')
+ return <figure className="film-picture">
+  <Img src={poster}/>
+  <Html5Video pauseWhenBuffering={false} muted poster={poster} src={staticFile(asset+'.mp4')} trimBefore={trim}
+    onTimeUpdate={event=>setPlaying(!event.currentTarget.paused && event.currentTarget.currentTime>=.45)}
+    onPause={()=>setPlaying(false)} onWaiting={()=>setPlaying(false)} onError={()=>setPlaying(false)}
+    style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',opacity:playing?1:0}}/>
+  {children&&<figcaption>{children}</figcaption>}
+ </figure>
 }
 function Copy({heading,children,className=''}){
  return <div className={'film-copy '+className}><h1>{heading}</h1>{children}</div>
